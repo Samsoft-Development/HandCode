@@ -1,100 +1,102 @@
 # HandCode
 
-Бесплатное приложение для Android, которое учит программированию прямо на телефоне, без интернета: уроки, задачи с автоматической проверкой и настоящий Python внутри.
+A free Android app that teaches programming right on your phone, with no internet needed: lessons, exercises with automatic checking, and a real Python interpreter inside.
 
-**Состояние:** в разработке, будущая версия 0.1. Готовы этапы 1–4 из 9.
+**Status:** in development, upcoming version 0.1. Stages 1–4 of 9 are done.
 
-- Внутри приложения работает Python 3.11.
-- Песочница: свой редактор кода с подсветкой, номерами строк, автоотступами, строкой символов над клавиатурой и отменой правок. Программы сохраняются сами, их можно создавать, переименовывать и удалять. Программа отвечает на `input()`, останавливается кнопкой «Стоп», а ошибки объясняются на русском, с переходом к нужной строке.
-- Уроки: главный экран с продолжением курса, модули, уроки с примерами, которые можно запустить, задачи с автоматической проверкой, подсказками и решением (оно открывается после трёх неудачных проверок). Уроки открываются по порядку, прогресс и черновики решений хранятся только на телефоне.
-- Пока в курсе два пробных урока. Настоящие модули 0–4 появятся на этапе 5.
+- Python 3.11 runs inside the app.
+- Sandbox: a custom code editor with syntax highlighting, line numbers, auto-indent, a symbol bar above the keyboard, and undo/redo. Programs are saved automatically and can be created, renamed and deleted. A program can answer `input()`, can be stopped with the Stop button, and errors are explained in plain language, with a jump to the line that caused them.
+- Lessons: a home screen to continue the course, modules, lessons with runnable examples, and exercises with automatic checking, hints and a solution (it unlocks after three failed checks). Lessons open in order; progress and solution drafts are stored only on the phone.
+- The course currently has two sample lessons. The real modules 0–4 arrive in stage 5.
 
-## Принципы
+The app and the course are in Russian for now. English and Armenian are planned for version 1.1.
 
-«Для народа, а не для корпоратов.»
+## Principles
 
-- Бесплатно: без рекламы, покупок, подписок и аккаунтов.
-- Без сбора данных. У приложения нет разрешения на интернет: оно работает полностью офлайн.
-- Открытый код.
+"For the people, not for corporations."
 
-## Как собрать
+- Free: no ads, no purchases, no subscriptions, no accounts.
+- No data collection. The app has no internet permission and works fully offline.
+- Open source.
 
-Нужна Android Studio: в неё уже входят JDK и Android SDK.
+## Building
 
-1. Откройте папку проекта в Android Studio и дождитесь окончания синхронизации Gradle (Sync).
-2. Выберите эмулятор или подключённый телефон и нажмите Run.
+You need Android Studio; it already includes the JDK and the Android SDK.
 
-Из командной строки в папке проекта:
+1. Open the project folder in Android Studio and wait for the Gradle sync to finish.
+2. Pick an emulator or a connected phone and press Run.
+
+From the command line, in the project folder:
 
 ```
 gradlew assembleDebug
 ```
 
-Готовый APK появится в папке `app/build/outputs/apk/debug/`.
+The APK appears in `app/build/outputs/apk/debug/`.
 
-Проверки без телефона (тесты на компьютере):
+Checks without a phone (tests on your computer):
 
 ```
 gradlew test
 ```
 
-Сборка сама проверяет, что в приложении нет разрешения на интернет: если оно появится (например, его добавит какая-нибудь библиотека), сборка остановится с ошибкой.
+The build verifies that the app has no internet permission: if it ever appears (for example, added by a library), the build stops with an error.
 
-## Что где лежит
+## Project layout
 
-- `app/` — приложение: код на Kotlin и Jetpack Compose, ресурсы.
-- `app/src/main/java/.../python/` — запуск Python в отдельном процессе, ввод и вывод, объяснение ошибок.
-- `app/src/main/java/.../editor/` — редактор кода: подсветка, автоотступы, номера строк, строка символов.
-- `app/src/main/java/.../sandbox/` — сохранение программ песочницы в файлы.
-- `app/src/main/java/.../course/` — курс: чтение файлов уроков, текст в Markdown, проверка задач.
-- `app/src/main/java/.../progress/` — прогресс ученика и правила, по которым открываются уроки.
-- `app/src/main/java/.../ui/` — экраны: главная, модуль, урок, задача, песочница, консоль — и переходы между ними.
-- `app/src/main/assets/course/ru/` — уроки на русском (см. ниже).
-- `app/src/main/python/` — код на Python, который выполняет и проверяет программу ученика.
-- `gradle/libs.versions.toml` — версии всех библиотек.
-- `docs/PLAN.md` — план проекта: концепция, экраны, технические решения и этапы работы.
+- `app/` — the app: Kotlin and Jetpack Compose code, resources.
+- `app/src/main/java/.../python/` — running Python in a separate process, input and output, error explanations.
+- `app/src/main/java/.../editor/` — the code editor: highlighting, auto-indent, line numbers, symbol bar.
+- `app/src/main/java/.../sandbox/` — saving sandbox programs to files.
+- `app/src/main/java/.../course/` — the course: reading lesson files, Markdown text, checking exercises.
+- `app/src/main/java/.../progress/` — the learner's progress and the rules for unlocking lessons.
+- `app/src/main/java/.../ui/` — screens: home, module, lesson, exercise, sandbox, console, and navigation between them.
+- `app/src/main/assets/course/ru/` — the lessons in Russian (see below).
+- `app/src/main/python/` — Python code that runs and checks the learner's program.
+- `gradle/libs.versions.toml` — versions of all libraries.
+- `docs/PLAN.md` — the project plan (in Russian): concept, screens, technical decisions and work stages.
 
-## Как устроен урок
+## Lesson format
 
-`course.yaml` перечисляет модули и их уроки по порядку. Каждый урок — файл `<модуль>/<урок>.md`: сверху между строками `---` шапка в YAML (название и задачи), ниже текст урока в Markdown. Код в блоке ` ```python ` можно запустить прямо из урока.
+`course.yaml` lists the modules and their lessons in order. Each lesson is a file `<module>/<lesson>.md`: a YAML header between `---` lines (title and exercises), followed by the lesson text in Markdown. Code in a ` ```python ` block can be run right from the lesson.
 
 ```
 ---
-title: Программа задаёт вопрос
+title: A program asks a question
 tasks:
   - id: greet
-    title: Приветствие
-    text: Спросите имя и поздоровайтесь, например «Привет, Аня!».
+    title: Greeting
+    text: Ask for a name and say hello, for example "Hello, Anna!".
     starter: |
-      name = input("Как тебя зовут? ")
+      name = input("What is your name? ")
     tests:
-      - input: Аня                 # строки для input()
-        output: Привет, Аня!       # что программа должна вывести
+      - input: Anna                # lines for input()
+        output: Hello, Anna!       # what the program must print
       - input: Python
-        check: assert name == "Python", "Имя должно лежать в переменной name."
+        check: assert name == "Python", "The name must be stored in the variable name."
     hints:
-      - Текст склеивают знаком +.
+      - Strings are joined with +.
     solution: |
-      name = input("Как тебя зовут? ")
-      print("Привет, " + name + "!")
+      name = input("What is your name? ")
+      print("Hello, " + name + "!")
 ---
 
-Текст урока в Markdown.
+Lesson text in Markdown.
 ```
 
-В тесте нужно хотя бы одно из двух: `output` (вывод сравнивается построчно, пробелы в конце строк не важны) или `check` (код с `assert`, который выполняется после программы и видит её переменные). На каждый тест у программы 5 секунд. Ошибку в файлах курса ловит `gradlew test`.
+Each test needs at least one of two fields: `output` (the output is compared line by line; trailing spaces don't matter) or `check` (code with `assert` that runs after the program and can see its variables). A program gets 5 seconds per test. `gradlew test` catches mistakes in the course files.
 
-## Что используется внутри
+## Third-party software
 
-- [Chaquopy](https://chaquo.com/chaquopy/) — Python для Android (лицензия MIT).
-- Python 3.11 (лицензия PSF).
-- Библиотеки Jetpack от Google: Compose, Navigation 3, DataStore и другие (лицензия Apache 2.0).
-- [commonmark-java](https://github.com/commonmark/commonmark-java) — разбор Markdown в уроках (лицензия BSD 2-Clause).
-- [SnakeYAML Engine](https://bitbucket.org/snakeyaml/snakeyaml-engine) — чтение YAML-шапки уроков (лицензия Apache 2.0).
-- Значки [Material Icons](https://fonts.google.com/icons) от Google (лицензия Apache 2.0).
+- [Chaquopy](https://chaquo.com/chaquopy/) — Python for Android (MIT License).
+- Python 3.11 (PSF License).
+- Jetpack libraries by Google: Compose, Navigation 3, DataStore and others (Apache License 2.0).
+- [commonmark-java](https://github.com/commonmark/commonmark-java) — Markdown parsing for lessons (BSD 2-Clause License).
+- [SnakeYAML Engine](https://bitbucket.org/snakeyaml/snakeyaml-engine) — reading the lesson YAML headers (Apache License 2.0).
+- [Material Icons](https://fonts.google.com/icons) by Google (Apache License 2.0).
 
-## Лицензия
+## License
 
 © 2026 SamSoft Development
 
-Код распространяется по лицензии GNU General Public License версии 3 (GPL-3.0). Полный текст лицензии — в файле [LICENSE](LICENSE).
+The code is distributed under the GNU General Public License version 3 (GPL-3.0). The full license text is in [LICENSE](LICENSE).
