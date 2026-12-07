@@ -54,6 +54,23 @@ class PythonRunnerClient(context: Context, private val listener: Listener) {
     private var running = false
     private var closed = false
 
+    // Процесс, остановленный кнопкой «Стоп», и получатель сигнала о его завершении.
+    // Ссылки держим, пока сигнал не придёт: иначе сборщик мусора может удалить их раньше,
+    // сигнал потеряется и новый Python не запустится (так было на Android 7).
+    private var stoppedBinder: IBinder? = null
+    private var stoppedRecipient: IBinder.DeathRecipient? = null
+
+    // Поднимает новый процесс Python после «Стоп». Вызывается по сигналу о завершении
+    // старого процесса или, если сигнал почему-то не пришёл, через RESTART_FALLBACK_MS.
+    private val restartAfterStop: Runnable = object : Runnable {
+        override fun run() {
+            mainHandler.removeCallbacks(this)
+            stoppedBinder = null
+            stoppedRecipient = null
+            if (!closed && connection == null) bind()
+        }
+    }
+
     fun connect() {
         if (connection == null && !closed) bind()
     }
@@ -83,18 +100,26 @@ class PythonRunnerClient(context: Context, private val listener: Listener) {
         if (pid != 0) Process.killProcess(pid)
         // Новый процесс поднимаем, когда старый точно завершился: иначе Android может
         // попытаться подключиться к ещё не умершему процессу.
-        val restart = { mainHandler.post { if (!closed && connection == null) bind() } }
+        if (oldBinder == null) {
+            restartAfterStop.run()
+            return
+        }
+        val recipient = IBinder.DeathRecipient { mainHandler.post(restartAfterStop) }
+        stoppedBinder = oldBinder
+        stoppedRecipient = recipient
         try {
-            if (oldBinder != null) oldBinder.linkToDeath({ restart() }, 0) else restart()
+            oldBinder.linkToDeath(recipient, 0)
+            mainHandler.postDelayed(restartAfterStop, RESTART_FALLBACK_MS)
         } catch (_: RemoteException) {
             // Процесс уже завершился.
-            restart()
+            restartAfterStop.run()
         }
     }
 
     /** Экран закрыт навсегда: отключаемся и не оставляем программу работать в фоне. */
     fun close() {
         closed = true
+        mainHandler.removeCallbacks(restartAfterStop)
         if (running && servicePid != 0) Process.killProcess(servicePid)
         connection?.let { appContext.unbindService(it) }
         connection = null
@@ -163,5 +188,9 @@ class PythonRunnerClient(context: Context, private val listener: Listener) {
         } catch (_: RemoteException) {
             // Процесс Python только что завершился; onServiceDisconnected сообщит об этом.
         }
+    }
+
+    private companion object {
+        const val RESTART_FALLBACK_MS = 3_000L
     }
 }

@@ -5,9 +5,9 @@ import am.samsoft.handcode.python.ErrorExplainer
 import am.samsoft.handcode.python.PythonError
 import am.samsoft.handcode.ui.theme.HandCodeTheme
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -98,10 +97,8 @@ private fun ConsoleContent(
         ) {
             Text(stringResource(R.string.console_title), style = MaterialTheme.typography.titleLarge)
 
-            Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            // Кнопки примеров переносятся на новую строку, если не помещаются на узком экране.
+            FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.console_samples), style = MaterialTheme.typography.bodyMedium)
                 Sample.entries.forEach { sample ->
                     TextButton(onClick = { onSampleSelected(sample) }, enabled = !state.canStop) {
