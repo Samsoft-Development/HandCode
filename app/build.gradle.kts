@@ -12,9 +12,10 @@ plugins {
 // ни сам ключ в git не попадают (см. .gitignore): ключ хранится только у студии.
 // Файла нет — релиз собирается неподписанным. Такой APK не установить, но его можно
 // проверить и подписать позже. Так проект собирается у любого, кто скачал исходный код.
+// Файл читаем в UTF-8: иначе путь с русскими буквами (C:/Users/Иван/...) превратится в кракозябры.
 val keystoreProperties: Properties? = rootProject.file("keystore.properties")
     .takeIf { it.isFile }
-    ?.let { file -> Properties().apply { file.inputStream().use(::load) } }
+    ?.let { file -> Properties().apply { file.reader(Charsets.UTF_8).use { load(it) } } }
 
 android {
     // Пакет для кода и ресурсов (класс R). Совпадает с applicationId.

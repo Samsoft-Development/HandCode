@@ -21,6 +21,12 @@ HandCode needs Android 7.0 or newer.
 
 HandCode is not on Google Play. An F-Droid release is planned for version 1.0.
 
+Every APK is signed by SamSoft Development. To make sure a downloaded APK is genuine, compare the SHA-256 fingerprint of its signing certificate with this one (for example, with the [AppVerifier](https://github.com/soupslurpr/AppVerifier) app or `apksigner verify --print-certs`):
+
+```
+30:6E:82:06:79:9F:34:68:D8:94:86:79:D0:89:5C:14:2B:1B:D9:EC:A8:F4:60:01:B1:9F:7B:99:E7:B0:47:8A
+```
+
 ## How it is made
 
 The app's code is written with the help of the AI assistant Claude. SamSoft Development sets the tasks, reviews and tests the result, and is responsible for it.
@@ -73,11 +79,13 @@ gradlew assembleRelease
 The release build is shrunk by R8 without obfuscation (rules in `app/src/main/keepRules/`). Without a signing key it produces an unsigned APK in `app/build/outputs/apk/release/`. To sign it, put a `keystore.properties` file into the project folder (it is listed in `.gitignore` and must never be committed):
 
 ```
-storeFile=path/to/handcode-release.jks
+storeFile=C:/Users/name/keys/handcode-release.jks
 storePassword=...
 keyAlias=handcode
 keyPassword=...
 ```
+
+`storeFile` is the full path to the key, written with forward slashes `/`. The file is read as UTF-8.
 
 ## Project layout
 
