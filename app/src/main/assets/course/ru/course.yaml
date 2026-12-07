@@ -6,4 +6,38 @@ modules:
     title: Знакомство
     lessons:
       - hello
+      - editor
+      - errors
+      - comments
+      - card
+  - id: variables
+    title: Переменные
+    lessons:
+      - variables
+      - numbers
+      - strings
+      - fstrings
+      - tips
+  - id: input
+    title: Ввод
+    lessons:
       - name
+      - numbers
+      - errors
+      - converter
+  - id: conditions
+    title: Условия
+    lessons:
+      - if
+      - compare
+      - elif
+      - logic
+      - guess
+  - id: loops
+    title: Циклы
+    lessons:
+      - while
+      - for
+      - break
+      - sum
+      - guess

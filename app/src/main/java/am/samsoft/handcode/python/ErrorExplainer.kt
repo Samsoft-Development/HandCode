@@ -70,8 +70,13 @@ object ErrorExplainer {
         "Missing parentheses in call to 'print'" in message -> R.string.error_hint_syntax_print
         "forgot a comma" in message -> R.string.error_hint_syntax_comma
         "Maybe you meant '=='" in message -> R.string.error_hint_syntax_equals
+        // Клавиатура телефона часто ставит «ёлочки» или “лапки” вместо прямых кавычек.
+        message.startsWith("invalid character") && TYPOGRAPHIC_QUOTES.any { "'$it'" in message } ->
+            R.string.error_hint_syntax_quotes
         else -> R.string.error_hint_syntax_generic
     }
+
+    private const val TYPOGRAPHIC_QUOTES = "«»“”„‘’‚"
 
     @StringRes
     private fun indentHint(message: String): Int = when {

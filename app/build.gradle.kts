@@ -31,6 +31,8 @@ android {
         // versionName — версия, которую видит человек.
         versionCode = 1
         versionName = "0.1"
+        // Запускает тесты из app/src/androidTest на эмуляторе или телефоне.
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
             // Под какие процессоры собирать Python. ABI (Application Binary Interface) —
@@ -94,6 +96,9 @@ dependencies {
     implementation(libs.snakeyaml.engine)
     // Только для тестов: в готовое приложение JUnit не попадает.
     testImplementation(libs.junit)
+    // Только для тестов на эмуляторе (автотест курса): в готовое приложение не попадают.
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
     // Только для отладочной сборки: нужно, чтобы Android Studio показывала превью экранов.
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

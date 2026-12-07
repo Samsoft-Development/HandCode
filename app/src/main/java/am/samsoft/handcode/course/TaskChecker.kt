@@ -36,6 +36,9 @@ class TaskChecker(private val python: PythonHost) {
         return CheckReport(task.tests.size, null, TestResult.Passed, null)
     }
 
+    /** Один запуск программы на тесте — без подсчёта тестов. Нужен автотесту курса для примеров из уроков. */
+    suspend fun run(code: String, test: TaskTest): TestResult = runTest(code, test) {}
+
     private sealed interface Outcome {
         data class Finished(val run: CheckRun) : Outcome
         data class Interrupted(val reason: PythonHost.Interruption) : Outcome
@@ -60,7 +63,7 @@ class TaskChecker(private val python: PythonHost) {
             }
         }
         try {
-            python.check(user, code, test.input, test.check.orEmpty())
+            python.check(user, code, test.input, test.check.orEmpty(), test.setup.orEmpty())
             // Python ещё запускается (например, после зависшей программы): это время не считаем.
             if (!started.isCompleted) {
                 onWaiting(true)

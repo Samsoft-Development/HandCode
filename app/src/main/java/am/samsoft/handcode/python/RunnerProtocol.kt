@@ -18,7 +18,8 @@ internal object RunnerProtocol {
 
     /**
      * Проверочный запуск для теста задачи: без консоли, ввод из теста.
-     * arg1 — номер запуска, KEY_CODE — программа, KEY_INPUT — ввод, KEY_CHECK — код с assert.
+     * arg1 — номер запуска, KEY_CODE — программа, KEY_INPUT — ввод, KEY_CHECK — код с assert,
+     * KEY_SETUP — код, который готовит тест (например, задаёт «случайное» число).
      */
     const val MSG_CHECK = 4
 
@@ -47,5 +48,6 @@ internal object RunnerProtocol {
     const val KEY_ERROR = "error"
     const val KEY_INPUT = "input"
     const val KEY_CHECK = "check"
+    const val KEY_SETUP = "setup"
     const val KEY_RESULT = "result"
 }

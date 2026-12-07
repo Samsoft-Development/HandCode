@@ -67,6 +67,37 @@ class LessonParserTest {
     }
 
     @Test
+    fun wrongSolutionsAndSetup() {
+        val source = """
+            |---
+            |title: Угадай число
+            |tasks:
+            |  - id: guess
+            |    title: Угадай
+            |    text: Текст
+            |    tests:
+            |      - input: "7"
+            |        setup: |
+            |          import random
+            |          random.randint = lambda a, b: 7
+            |        output: Угадал!
+            |    solution: print("Угадал!")
+            |    wrong:
+            |      - print("угадал")
+            |      - |
+            |        print("Не угадал")
+            |---
+        """.trimMargin()
+        val task = parse(source).tasks.single()
+        assertEquals("import random\nrandom.randint = lambda a, b: 7\n", task.tests.single().setup)
+        assertEquals(listOf("print(\"угадал\")", "print(\"Не угадал\")\n"), task.wrong)
+        // В обычной задаче этих полей нет.
+        val plain = parse(lesson).tasks.single()
+        assertTrue(plain.wrong.isEmpty())
+        assertNull(plain.tests[0].setup)
+    }
+
+    @Test
     fun valuesStayText() {
         // В обычной схеме YAML «007» стало бы числом 7, а «2.50» — числом 2.5.
         val source = """

@@ -55,6 +55,22 @@ class MarkdownTest {
     }
 
     @Test
+    fun exampleWithIntendedError() {
+        val code = Markdown.parse("```python error\nprint(x)\n```").single() as MarkdownBlock.Code
+        assertEquals("python", code.language)
+        assertTrue(code.runnable)
+        assertTrue(code.expectsError)
+        val plain = Markdown.parse("```python\nprint(1)\n```").single() as MarkdownBlock.Code
+        assertFalse(plain.expectsError)
+    }
+
+    @Test
+    fun inlineHint() {
+        val hint = Markdown.parseInline("Нужна функция `print`.")
+        assertEquals(StyledText("Нужна функция print.", listOf(StyledRange(14, 19, InlineStyle.Code))), hint)
+    }
+
+    @Test
     fun otherCodeCannotRun() {
         val output = Markdown.parse("```\nПривет\n```").single() as MarkdownBlock.Code
         assertFalse(output.runnable)

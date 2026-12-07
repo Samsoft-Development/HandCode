@@ -16,6 +16,7 @@ import builtins
 import difflib
 import io
 import json
+import random
 import sys
 import traceback
 
@@ -23,6 +24,8 @@ import traceback
 PROGRAM = "<program>"
 # Имя «файла» проверочного кода из теста задачи.
 CHECK = "<check>"
+# Имя «файла» кода, который готовит тест (setup).
+SETUP = "<setup>"
 # Сколько символов программа может вывести при проверке. Бесконечный print в цикле
 # иначе съел бы всю память слабого телефона раньше, чем сработает ограничение времени.
 CHECK_OUTPUT_LIMIT = 100_000
@@ -147,13 +150,37 @@ class _Capture(io.TextIOBase):
         return "".join(self._parts)
 
 
-def check(code, input_text, check_code):
+def check(code, input_text, check_code, setup_code=""):
     """Проверочный запуск программы для одного теста задачи.
 
     input_text — строки для input(), check_code — код с assert (или пустая строка).
+    setup_code — код, который готовит тест до запуска программы: например, делает
+    «случайное» число известным заранее (random.randint = lambda a, b: 7).
     Возвращает JSON: что программа вывела, ошибку (как в run), сообщение
     непрошедшего assert и признак слишком большого вывода.
     """
+    # Тест может подменить функции random. После него всё возвращаем как было:
+    # в этом же процессе потом работают песочница и другие тесты.
+    saved_random = dict(vars(random))
+    saved_random_state = random.getstate()
+    try:
+        return _check(code, input_text, check_code, setup_code)
+    finally:
+        _restore_module(random, saved_random)
+        random.setstate(saved_random_state)
+
+
+def _restore_module(module, saved):
+    """Возвращает модулю атрибуты, которые были в saved, и убирает добавленные."""
+    current = vars(module)
+    for name in [name for name in current if name not in saved]:
+        delattr(module, name)
+    for name, value in saved.items():
+        if current.get(name) is not value:
+            setattr(module, name, value)
+
+
+def _check(code, input_text, check_code, setup_code):
     output = _Capture()
     errors = _Capture()
     stdin = io.StringIO(str(input_text))
@@ -174,11 +201,17 @@ def check(code, input_text, check_code):
     saved = sys.stdout, sys.stderr, sys.stdin
     sys.stdout, sys.stderr, sys.stdin = output, errors, stdin
     try:
+        if str(setup_code).strip():
+            # Своё пространство имён: программа не должна увидеть, например, import random
+            # из подготовки теста — иначе она прошла бы тест, забыв свой import.
+            exec(compile(str(setup_code), SETUP, "exec"), {"__builtins__": own_builtins})
         try:
             exec(compile(code, PROGRAM, "exec"), namespace)
         except SystemExit:
             pass
         if str(check_code).strip():
+            # Проверке доступен и весь вывод программы: assert len(_output.splitlines()) >= 3.
+            namespace["_output"] = output.getvalue()
             try:
                 exec(compile(str(check_code), CHECK, "exec"), namespace)
             except AssertionError as failed:

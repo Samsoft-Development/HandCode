@@ -2,12 +2,12 @@
 
 A free Android app that teaches programming right on your phone, with no internet needed: lessons, exercises with automatic checking, and a real Python interpreter inside.
 
-**Status:** in development, upcoming version 0.1. Stages 1–4 of 9 are done.
+**Status:** in development, upcoming version 0.1. Stages 1–5 of 9 are done.
 
 - Python 3.11 runs inside the app.
 - Sandbox: a custom code editor with syntax highlighting, line numbers, auto-indent, a symbol bar above the keyboard, and undo/redo. Programs are saved automatically and can be created, renamed and deleted. A program can answer `input()`, can be stopped with the Stop button, and errors are explained in plain language, with a jump to the line that caused them.
 - Lessons: a home screen to continue the course, modules, lessons with runnable examples, and exercises with automatic checking, hints and a solution (it unlocks after three failed checks). Lessons open in order; progress and solution drafts are stored only on the phone.
-- The course currently has two sample lessons. The real modules 0–4 arrive in stage 5.
+- The course "Python from scratch": modules 0–4 (getting started, variables, input, conditions, loops), 24 lessons and 50 exercises. Each module ends with a small project.
 
 The app and the course are in Russian for now. English and Armenian are planned for version 1.1.
 
@@ -40,6 +40,14 @@ Checks without a phone (tests on your computer):
 gradlew test
 ```
 
+Course autotest on an emulator or a phone (it runs on the same Python 3.11 as the app):
+
+```
+gradlew connectedDebugAndroidTest
+```
+
+For every exercise it checks that the reference solution passes all tests, while the starter code and the known-wrong solutions don't. It also runs every example from the lessons.
+
 The build verifies that the app has no internet permission: if it ever appears (for example, added by a library), the build stops with an error.
 
 ## Project layout
@@ -53,6 +61,7 @@ The build verifies that the app has no internet permission: if it ever appears (
 - `app/src/main/java/.../ui/` — screens: home, module, lesson, exercise, sandbox, console, and navigation between them.
 - `app/src/main/assets/course/ru/` — the lessons in Russian (see below).
 - `app/src/main/python/` — Python code that runs and checks the learner's program.
+- `app/src/test/` — unit tests; `app/src/androidTest/` — the course autotest.
 - `gradle/libs.versions.toml` — versions of all libraries.
 - `docs/PLAN.md` — the project plan (in Russian): concept, screens, technical decisions and work stages.
 
@@ -75,16 +84,25 @@ tasks:
       - input: Python
         check: assert name == "Python", "The name must be stored in the variable name."
     hints:
-      - Strings are joined with +.
+      - 'Put the name into an f-string: `f"Hello, {name}!"`.'
     solution: |
       name = input("What is your name? ")
-      print("Hello, " + name + "!")
+      print(f"Hello, {name}!")
+    wrong:                         # known-wrong solutions: the autotest makes sure they fail
+      - |
+        print("Hello, Anna!")
 ---
 
 Lesson text in Markdown.
 ```
 
-Each test needs at least one of two fields: `output` (the output is compared line by line; trailing spaces don't matter) or `check` (code with `assert` that runs after the program and can see its variables). A program gets 5 seconds per test. `gradlew test` catches mistakes in the course files.
+Each test needs at least one of two fields: `output` (the output is compared line by line; trailing spaces don't matter) or `check` (code with `assert` that runs after the program and can see its variables, and the whole output as `_output`). A test can also have `setup`: code that runs before the program, for example to make a "random" number known in advance (`random.randint = lambda a, b: 7`). The program does not see the variables of `setup`, and the `random` module is restored after each test. A program gets 5 seconds per test.
+
+In the lesson text, ` ```python error ` marks an example that is meant to fail: the autotest checks that it really stops with an error.
+
+Hints are one line each and may use inline Markdown such as `` `print` ``.
+
+`gradlew test` catches mistakes in the course files; `gradlew connectedDebugAndroidTest` checks the exercises and examples themselves.
 
 ## Third-party software
 

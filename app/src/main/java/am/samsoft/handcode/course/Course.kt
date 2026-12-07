@@ -58,6 +58,8 @@ data class Task(
     val tests: List<TaskTest>,
     val hints: List<String>,
     val solution: String,
+    /** Заведомо неверные решения. Ученик их не видит: автотест курса проверяет, что они не проходят. */
+    val wrong: List<String> = emptyList(),
 ) {
     val key: String get() = "$lessonKey/$id"
 }
@@ -66,11 +68,16 @@ data class Task(
  * Один тест задачи. Программа получает [input] (строки для input()) и должна:
  * - вывести ровно [output], если он задан;
  * - пройти проверку [check] — код на Python с assert, который выполняется после программы
- *   и видит её переменные и функции.
+ *   и видит её переменные и функции, а в переменной _output — всё, что она вывела.
  * Должно быть задано хотя бы одно из двух.
+ *
+ * [setup] выполняется перед программой и готовит тест: например, чтобы «случайное» число
+ * было известно заранее, — random.randint = lambda a, b: 7. Переменные из [setup] программа
+ * не видит, а модуль random после теста возвращается в исходное состояние.
  */
 data class TaskTest(
     val input: String = "",
     val output: String? = null,
     val check: String? = null,
+    val setup: String? = null,
 )

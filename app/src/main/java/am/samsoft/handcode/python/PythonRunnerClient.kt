@@ -5,6 +5,7 @@ import am.samsoft.handcode.python.RunnerProtocol.KEY_CODE
 import am.samsoft.handcode.python.RunnerProtocol.KEY_ERROR
 import am.samsoft.handcode.python.RunnerProtocol.KEY_INPUT
 import am.samsoft.handcode.python.RunnerProtocol.KEY_RESULT
+import am.samsoft.handcode.python.RunnerProtocol.KEY_SETUP
 import am.samsoft.handcode.python.RunnerProtocol.KEY_TEXT
 import am.samsoft.handcode.python.RunnerProtocol.KEY_VERSION
 import am.samsoft.handcode.python.RunnerProtocol.MSG_CHECK
@@ -91,7 +92,7 @@ class PythonRunnerClient(context: Context, private val listener: Listener) {
     }
 
     /** Проверочный запуск для теста задачи: ввод берётся из теста, вывод на экран не идёт. */
-    fun check(code: String, input: String, checkCode: String) {
+    fun check(code: String, input: String, checkCode: String, setup: String) {
         if (running || service == null) return
         running = true
         runId++
@@ -99,6 +100,7 @@ class PythonRunnerClient(context: Context, private val listener: Listener) {
             putString(KEY_CODE, code)
             putString(KEY_INPUT, input)
             putString(KEY_CHECK, checkCode)
+            putString(KEY_SETUP, setup)
         }
     }
 

@@ -5,6 +5,7 @@ import am.samsoft.handcode.python.RunnerProtocol.KEY_CODE
 import am.samsoft.handcode.python.RunnerProtocol.KEY_ERROR
 import am.samsoft.handcode.python.RunnerProtocol.KEY_INPUT
 import am.samsoft.handcode.python.RunnerProtocol.KEY_RESULT
+import am.samsoft.handcode.python.RunnerProtocol.KEY_SETUP
 import am.samsoft.handcode.python.RunnerProtocol.KEY_TEXT
 import am.samsoft.handcode.python.RunnerProtocol.KEY_VERSION
 import am.samsoft.handcode.python.RunnerProtocol.MSG_CHECK
@@ -121,6 +122,7 @@ class PythonRunnerService : Service() {
                 code = msg.data.getString(KEY_CODE).orEmpty(),
                 input = msg.data.getString(KEY_INPUT).orEmpty(),
                 check = msg.data.getString(KEY_CHECK).orEmpty(),
+                setup = msg.data.getString(KEY_SETUP).orEmpty(),
             )
             MSG_INPUT -> if (running && msg.arg1 == currentRunId) {
                 inputLines.offer(msg.data.getString(KEY_TEXT).orEmpty())
@@ -158,14 +160,14 @@ class PythonRunnerService : Service() {
     }
 
     /** Проверочный запуск: вывод не идёт на экран, а возвращается целиком в конце. */
-    private fun startCheck(runId: Int, code: String, input: String, check: String) {
+    private fun startCheck(runId: Int, code: String, input: String, check: String, setup: String) {
         if (running || pythonVersion == null) return
         running = true
         currentRunId = runId
         pythonThread.execute {
             val result = try {
                 Python.getInstance().getModule("handcode_runner")
-                    .callAttr("check", code, input, check)
+                    .callAttr("check", code, input, check, setup)
                     .toString()
             } catch (e: Throwable) {
                 // Сломался сам запуск, а не программа ученика.

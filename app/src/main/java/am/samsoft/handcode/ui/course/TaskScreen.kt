@@ -63,6 +63,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -283,7 +284,17 @@ private fun Hints(task: Task, shown: Int) {
                     modifier = Modifier.size(20.dp),
                 )
                 Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.task_hint, index + 1, hint), style = MaterialTheme.typography.bodyMedium)
+                // В подсказке можно выделить код: `print`.
+                val label = stringResource(R.string.task_hint, index + 1)
+                val body = styled(remember(hint) { Markdown.parseInline(hint) })
+                Text(
+                    buildAnnotatedString {
+                        append(label)
+                        append(' ')
+                        append(body)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
         }
     }

@@ -50,7 +50,7 @@ class PythonHost(context: Context) : PythonRunnerClient.Listener {
 
     private sealed interface Request {
         data class Run(val code: String) : Request
-        data class Check(val code: String, val input: String, val checkCode: String) : Request
+        data class Check(val code: String, val input: String, val checkCode: String, val setup: String) : Request
     }
 
     private val client = PythonRunnerClient(context, this)
@@ -71,8 +71,8 @@ class PythonHost(context: Context) : PythonRunnerClient.Listener {
 
     fun run(user: User, code: String) = start(user, Request.Run(code))
 
-    fun check(user: User, code: String, input: String, checkCode: String) =
-        start(user, Request.Check(code, input, checkCode))
+    fun check(user: User, code: String, input: String, checkCode: String, setup: String = "") =
+        start(user, Request.Check(code, input, checkCode, setup))
 
     fun sendInput(user: User, line: String) {
         if (owner === user) client.sendInput(line)
@@ -109,7 +109,7 @@ class PythonHost(context: Context) : PythonRunnerClient.Listener {
         user.onStarted()
         when (request) {
             is Request.Run -> client.run(request.code)
-            is Request.Check -> client.check(request.code, request.input, request.checkCode)
+            is Request.Check -> client.check(request.code, request.input, request.checkCode, request.setup)
         }
     }
 

@@ -72,6 +72,7 @@ class CourseLoader(private val read: (path: String) -> String) {
                     input = test.optionalText("input", testWhere).orEmpty(),
                     output = test.optionalText("output", testWhere),
                     check = test.optionalText("check", testWhere),
+                    setup = test.optionalText("setup", testWhere),
                 ).also {
                     if (it.output == null && it.check == null) {
                         throw CourseFormatException(testWhere, "нужно поле output или check")
@@ -89,6 +90,7 @@ class CourseLoader(private val read: (path: String) -> String) {
                 tests = tests,
                 hints = task.optionalList("hints", where).map { it.asText("$where, hints").trimEnd() },
                 solution = task.text("solution", where),
+                wrong = task.optionalList("wrong", where).map { it.asText("$where, wrong") },
             )
         }
 

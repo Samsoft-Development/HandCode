@@ -38,8 +38,12 @@ sealed interface MarkdownBlock {
     data class Heading(val level: Int, val text: StyledText) : MarkdownBlock
     data class Paragraph(val text: StyledText) : MarkdownBlock
 
-    /** Блок кода. Код на Python ([language] = "python") можно запустить кнопкой. */
-    data class Code(val code: String, val language: String) : MarkdownBlock {
+    /**
+     * Блок кода. Код на Python ([language] = "python") можно запустить кнопкой.
+     * [expectsError] — пример специально с ошибкой (```python error): автотест курса
+     * проверяет, что он действительно не выполняется без ошибки.
+     */
+    data class Code(val code: String, val language: String, val expectsError: Boolean = false) : MarkdownBlock {
         val runnable: Boolean get() = language == "python"
     }
 
@@ -55,16 +59,23 @@ object Markdown {
 
     fun parse(markdown: String): List<MarkdownBlock> = blocks(parser.parse(markdown))
 
+    /** Короткий текст в одну строку (подсказка задачи): только выделения, без блоков. */
+    fun parseInline(markdown: String): StyledText = inline(parser.parse(markdown))
+
     private fun blocks(parent: Node): List<MarkdownBlock> = children(parent).mapNotNull(::block)
 
     private fun block(node: Node): MarkdownBlock? = when (node) {
         is Heading -> MarkdownBlock.Heading(node.level, inline(node))
         is Paragraph -> MarkdownBlock.Paragraph(inline(node))
-        is FencedCodeBlock -> MarkdownBlock.Code(
-            code = node.literal.removeSuffix("\n"),
-            // Из строки «```python» берём только первое слово: язык.
-            language = node.info.orEmpty().trim().substringBefore(' ').lowercase(),
-        )
+        is FencedCodeBlock -> {
+            // Строка после ``` — язык и пометки: «```python» или «```python error».
+            val words = node.info.orEmpty().trim().split(Regex("\\s+"))
+            MarkdownBlock.Code(
+                code = node.literal.removeSuffix("\n"),
+                language = words.first().lowercase(),
+                expectsError = "error" in words.drop(1),
+            )
+        }
         is IndentedCodeBlock -> MarkdownBlock.Code(node.literal.removeSuffix("\n"), language = "")
         is BulletList -> MarkdownBlock.ListBlock(false, 1, children(node).map(::blocks))
         is OrderedList -> MarkdownBlock.ListBlock(true, node.markerStartNumber ?: 1, children(node).map(::blocks))

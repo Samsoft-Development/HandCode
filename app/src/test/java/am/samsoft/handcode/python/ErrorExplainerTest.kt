@@ -28,6 +28,14 @@ class ErrorExplainerTest {
     }
 
     @Test
+    fun typographicQuotes() {
+        assertEquals(R.string.error_hint_syntax_quotes, explain("SyntaxError", "invalid character '«' (U+00AB)").hint)
+        assertEquals(R.string.error_hint_syntax_quotes, explain("SyntaxError", "invalid character '“' (U+201C)").hint)
+        // Другой странный символ — не про кавычки.
+        assertEquals(R.string.error_hint_syntax_generic, explain("SyntaxError", "invalid character '—' (U+2014)").hint)
+    }
+
+    @Test
     fun unknownSyntaxErrorGetsGeneralHint() {
         assertEquals(R.string.error_hint_syntax_generic, explain("SyntaxError", "invalid syntax").hint)
     }
