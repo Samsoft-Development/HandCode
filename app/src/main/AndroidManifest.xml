@@ -19,10 +19,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.HandCode"
         tools:targetApi="31">
+        <!-- adjustResize: место под клавиатуру освобождает сам интерфейс (отступ WindowInsets
+             в Compose). Без этого Android ещё и сдвигает всё окно вверх, и верхняя панель
+             с кнопкой «Запустить» уезжает за край экрана. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.HandCode">
+            android:theme="@style/Theme.HandCode"
+            android:windowSoftInputMode="adjustResize">
             <!-- Этот фильтр делает MainActivity точкой входа: её открывает значок на рабочем столе. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

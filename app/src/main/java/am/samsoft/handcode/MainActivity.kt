@@ -1,6 +1,6 @@
 package am.samsoft.handcode
 
-import am.samsoft.handcode.ui.console.ConsoleScreen
+import am.samsoft.handcode.ui.sandbox.SandboxScreen
 import am.samsoft.handcode.ui.theme.HandCodeTheme
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -18,8 +18,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             // Тема оборачивает всё приложение, чтобы цвета и шрифты были едиными на всех экранах.
             HandCodeTheme {
-                // Пока здесь временный экран проверки Python (этап 2).
-                ConsoleScreen()
+                // Пока здесь песочница. Главная с уроками появится на этапе 4.
+                SandboxScreen()
             }
         }
     }

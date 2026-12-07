@@ -1,38 +1,30 @@
 package am.samsoft.handcode.ui.console
 
 import am.samsoft.handcode.R
+import am.samsoft.handcode.editor.CodeKeyboard
 import am.samsoft.handcode.python.ErrorExplainer
 import am.samsoft.handcode.python.PythonError
 import am.samsoft.handcode.ui.theme.HandCodeTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,122 +38,49 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 
-/** Временный экран этапа 2: проверка Python. Настоящая песочница появится на этапе 3. */
+/**
+ * Консоль: что вывела программа, карточка ошибки и поле ввода для input().
+ * [onGoToLine] — показать строку с ошибкой в коде (номер строки с единицы).
+ */
 @Composable
-fun ConsoleScreen(viewModel: ConsoleViewModel = viewModel()) {
-    val state by viewModel.state.collectAsState()
-    ConsoleContent(
-        state = state,
-        onCodeChange = viewModel::onCodeChange,
-        onSampleSelected = viewModel::onSampleSelected,
-        onRun = viewModel::run,
-        onStop = viewModel::stop,
-        onInputChange = viewModel::onInputChange,
-        onSubmitInput = viewModel::submitInput,
-    )
-}
-
-@Composable
-private fun ConsoleContent(
-    state: ConsoleUiState,
-    onCodeChange: (String) -> Unit,
-    onSampleSelected: (Sample) -> Unit,
-    onRun: () -> Unit,
-    onStop: () -> Unit,
+fun ConsolePanel(
+    state: ConsoleState,
     onInputChange: (String) -> Unit,
     onSubmitInput: () -> Unit,
+    onGoToLine: ((Int) -> Unit)?,
+    modifier: Modifier = Modifier,
 ) {
-    // Шрифт для кода: моноширинный, все буквы одной ширины. Свой шрифт подключим на этапе 6.
-    val codeStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)
-    // Клавиатура для кода: без автоисправления и заглавной буквы в начале.
-    val codeKeyboard = KeyboardOptions(
-        capitalization = KeyboardCapitalization.None,
-        autoCorrectEnabled = false,
-    )
-
-    Scaffold { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .consumeWindowInsets(innerPadding)
-                // Когда открыта клавиатура, экран сжимается, а не прячется под неё.
-                .imePadding()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(stringResource(R.string.console_title), style = MaterialTheme.typography.titleLarge)
-
-            // Кнопки примеров переносятся на новую строку, если не помещаются на узком экране.
-            FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.console_samples), style = MaterialTheme.typography.bodyMedium)
-                Sample.entries.forEach { sample ->
-                    TextButton(onClick = { onSampleSelected(sample) }, enabled = !state.canStop) {
-                        Text(stringResource(sample.label))
-                    }
-                }
-            }
-
-            OutlinedTextField(
-                value = state.code,
-                onValueChange = onCodeChange,
-                label = { Text(stringResource(R.string.console_code_label)) },
-                textStyle = codeStyle,
-                keyboardOptions = codeKeyboard,
-                enabled = !state.canStop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 120.dp, max = 220.dp),
-            )
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(onClick = onRun, enabled = state.canRun) {
-                    Text(stringResource(R.string.console_run))
-                }
-                OutlinedButton(onClick = onStop, enabled = state.canStop) {
-                    Text(stringResource(R.string.console_stop))
-                }
-                Text(statusText(state), style = MaterialTheme.typography.bodySmall)
-            }
-
-            ConsoleOutput(
-                state = state,
-                textStyle = codeStyle,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-            )
-
-            if (state.status == RunnerStatus.WaitingForInput) {
-                InputRow(state.input, codeKeyboard, onInputChange, onSubmitInput)
-            }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        ConsoleOutput(state, onGoToLine, Modifier.weight(1f).fillMaxWidth())
+        if (state.status == RunnerStatus.WaitingForInput) {
+            InputRow(state.input, onInputChange, onSubmitInput)
         }
     }
 }
 
+/** Что сейчас происходит, одной строкой: «Python 3.11.17 готов», «Программа ждёт ввод»… */
 @Composable
-private fun statusText(state: ConsoleUiState): String = when (state.status) {
-    RunnerStatus.Starting -> stringResource(R.string.status_starting)
-    RunnerStatus.Ready -> stringResource(R.string.status_ready, state.pythonVersion.orEmpty())
-    RunnerStatus.Running -> stringResource(R.string.status_running)
-    RunnerStatus.WaitingForInput -> stringResource(R.string.status_waiting_input)
-    RunnerStatus.Failed -> stringResource(R.string.status_failed, state.startError.orEmpty())
+fun consoleStatusText(state: ConsoleState): String = when {
+    state.waitingToRun -> stringResource(R.string.status_waiting_python)
+    else -> when (state.status) {
+        RunnerStatus.Starting -> stringResource(R.string.status_starting)
+        RunnerStatus.Ready -> stringResource(R.string.status_ready, state.pythonVersion.orEmpty())
+        RunnerStatus.Running -> stringResource(R.string.status_running)
+        RunnerStatus.WaitingForInput -> stringResource(R.string.status_waiting_input)
+        RunnerStatus.Failed -> stringResource(R.string.status_failed, state.startError.orEmpty())
+    }
 }
 
 @Composable
 private fun ConsoleOutput(
-    state: ConsoleUiState,
-    textStyle: TextStyle,
+    state: ConsoleState,
+    onGoToLine: ((Int) -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
+    val textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)
     val context = LocalContext.current
     val styles = ConsoleLines.Styles(
         error = SpanStyle(color = MaterialTheme.colorScheme.error),
@@ -193,14 +112,14 @@ private fun ConsoleOutput(
         } else {
             LazyColumn(state = listState, contentPadding = PaddingValues(12.dp)) {
                 items(lines.size) { index -> Text(lines[index], style = textStyle) }
-                state.error?.let { error -> item { ErrorCard(error) } }
+                state.error?.let { error -> item { ErrorCard(error, onGoToLine) } }
             }
         }
     }
 }
 
 @Composable
-private fun ErrorCard(error: PythonError) {
+private fun ErrorCard(error: PythonError, onGoToLine: ((Int) -> Unit)?) {
     val explanation = remember(error) { ErrorExplainer.explain(error) }
     val codeFont = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)
     Column(
@@ -236,13 +155,18 @@ private fun ErrorCard(error: PythonError) {
             style = MaterialTheme.typography.bodySmall,
             color = textColor.copy(alpha = 0.7f),
         )
+        val line = error.line
+        if (line != null && onGoToLine != null) {
+            TextButton(onClick = { onGoToLine(line) }) {
+                Text(stringResource(R.string.error_go_to_line, line), color = textColor)
+            }
+        }
     }
 }
 
 @Composable
 private fun InputRow(
     input: String,
-    keyboard: KeyboardOptions,
     onInputChange: (String) -> Unit,
     onSubmit: () -> Unit,
 ) {
@@ -258,7 +182,8 @@ private fun InputRow(
             onValueChange = onInputChange,
             label = { Text(stringResource(R.string.console_input_label)) },
             singleLine = true,
-            keyboardOptions = keyboard.copy(imeAction = ImeAction.Send),
+            textStyle = TextStyle(fontFamily = FontFamily.Monospace),
+            keyboardOptions = CodeKeyboard.copy(imeAction = ImeAction.Send),
             keyboardActions = KeyboardActions(onSend = { onSubmit() }),
             modifier = Modifier
                 .weight(1f)
@@ -270,16 +195,16 @@ private fun InputRow(
     }
 }
 
-// Превью: Android Studio рисует экран прямо в редакторе, без запуска на телефоне.
+// Превью: Android Studio рисует консоль прямо в редакторе, без запуска на телефоне.
 @Preview(showBackground = true)
 @Composable
-private fun ConsoleContentPreview() {
+private fun ConsolePanelPreview() {
     HandCodeTheme {
-        ConsoleContent(
-            state = ConsoleUiState(
-                code = Sample.Error.code,
+        ConsolePanel(
+            state = ConsoleState(
                 status = RunnerStatus.Ready,
                 pythonVersion = "3.11",
+                console = listOf(ConsoleSegment.Output("Привет\n", isError = false)),
                 error = PythonError(
                     kind = "NameError",
                     message = "name 'nmae' is not defined",
@@ -289,12 +214,10 @@ private fun ConsoleContentPreview() {
                     suggestion = "name",
                 ),
             ),
-            onCodeChange = {},
-            onSampleSelected = {},
-            onRun = {},
-            onStop = {},
             onInputChange = {},
             onSubmitInput = {},
+            onGoToLine = {},
+            modifier = Modifier.fillMaxSize().padding(8.dp),
         )
     }
 }

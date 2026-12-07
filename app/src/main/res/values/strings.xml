@@ -2,16 +2,41 @@
     <!-- Название приложения под значком. На всех языках одинаковое. -->
     <string name="app_name" translatable="false">HandCode</string>
 
-    <!-- Временный экран проверки Python (этап 2). %1$s — место для текста, его подставляет код. -->
-    <string name="console_title">Проверка Python</string>
-    <string name="console_samples">Примеры:</string>
-    <string name="sample_hello">Привет</string>
-    <string name="sample_input">Ввод</string>
-    <string name="sample_loop">Бесконечный цикл</string>
-    <string name="sample_error">Ошибка</string>
-    <string name="console_code_label">Программа</string>
-    <string name="console_run">Запустить</string>
-    <string name="console_stop">Стоп</string>
+    <!-- Песочница. %1$s — место для текста, его подставляет код; \n — перевод строки. -->
+    <string name="sandbox_default_name">программа</string>
+    <string name="sandbox_starter_code"># Здесь можно писать свою программу.\n# Нажмите «Запустить», чтобы её выполнить.\nprint(\"Привет!\")\n</string>
+    <string name="sandbox_save_failed">Не удалось сохранить программу. Проверьте, есть ли свободное место на телефоне.</string>
+    <string name="action_files">Мои программы</string>
+    <string name="action_undo">Отменить</string>
+    <string name="action_redo">Повторить</string>
+    <string name="action_run">Запустить</string>
+    <string name="action_run_again">Ещё раз</string>
+    <string name="action_stop">Стоп</string>
+    <string name="action_back_to_code">К коду</string>
+    <string name="action_back">Назад</string>
+    <string name="action_new_file">Новая</string>
+    <string name="action_rename">Переименовать</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="symbol_tab">Отступ: 4 пробела</string>
+
+    <!-- Список программ -->
+    <string name="files_title">Мои программы</string>
+    <string name="files_current">открыта сейчас</string>
+    <string name="changed_just_now">только что</string>
+    <string name="changed_minutes_ago">%1$d мин назад</string>
+    <string name="changed_today">сегодня, %1$s</string>
+    <string name="changed_yesterday">вчера, %1$s</string>
+    <string name="rename_title">Переименовать программу</string>
+    <string name="rename_label">Имя</string>
+    <string name="name_error_empty">Введите имя.</string>
+    <string name="name_error_invalid">Имя не должно начинаться с точки и содержать символы / \\ : * ? \" &lt; &gt; |</string>
+    <string name="name_error_exists">Программа с таким именем уже есть.</string>
+    <string name="delete_title">Удалить «%1$s»?</string>
+    <string name="delete_text">Удалённую программу нельзя будет вернуть.</string>
+
+    <!-- Консоль -->
     <string name="console_input_label">Ваш ввод</string>
     <string name="console_send">Отправить</string>
     <string name="console_empty">Здесь появится то, что выведет программа.</string>
@@ -19,18 +44,20 @@
     <string name="console_stopped">Программа остановлена.</string>
     <string name="console_crashed">Python аварийно завершился. Запускаю его заново…</string>
 
-    <!-- Состояние Python под кнопками -->
+    <!-- Состояние Python -->
     <string name="status_starting">Python запускается…</string>
     <string name="status_ready">Python %1$s готов</string>
     <string name="status_running">Программа выполняется…</string>
     <string name="status_waiting_input">Программа ждёт ввод</string>
     <string name="status_failed">Python не запустился: %1$s</string>
+    <string name="status_waiting_python">Python запускается… Программа начнётся, как только он будет готов.</string>
 
     <!-- Ошибки в программе: заголовок, подсказка, строка с ошибкой -->
     <string name="error_line">Строка %1$d</string>
     <string name="error_line_with_code">Строка %1$d: %2$s</string>
     <string name="error_suggestion">Возможно, вы имели в виду «%1$s»?</string>
     <string name="error_details">Как это сообщил Python: %1$s</string>
+    <string name="error_go_to_line">Показать строку %1$d в коде</string>
 
     <string name="error_title_syntax">Ошибка в записи программы</string>
     <string name="error_hint_syntax_generic">Python не понял эту строку. Проверьте скобки, кавычки, двоеточия и запятые.</string>
