@@ -1,4 +1,88 @@
 <resources>
-    <!-- Название приложения: под значком и на стартовом экране. На всех языках одинаковое. -->
+    <!-- Название приложения под значком. На всех языках одинаковое. -->
     <string name="app_name" translatable="false">HandCode</string>
+
+    <!-- Временный экран проверки Python (этап 2). %1$s — место для текста, его подставляет код. -->
+    <string name="console_title">Проверка Python</string>
+    <string name="console_samples">Примеры:</string>
+    <string name="sample_hello">Привет</string>
+    <string name="sample_input">Ввод</string>
+    <string name="sample_loop">Бесконечный цикл</string>
+    <string name="sample_error">Ошибка</string>
+    <string name="console_code_label">Программа</string>
+    <string name="console_run">Запустить</string>
+    <string name="console_stop">Стоп</string>
+    <string name="console_input_label">Ваш ввод</string>
+    <string name="console_send">Отправить</string>
+    <string name="console_empty">Здесь появится то, что выведет программа.</string>
+    <string name="console_finished">Программа завершилась.</string>
+    <string name="console_stopped">Программа остановлена.</string>
+    <string name="console_crashed">Python аварийно завершился. Запускаю его заново…</string>
+
+    <!-- Состояние Python под кнопками -->
+    <string name="status_starting">Python запускается…</string>
+    <string name="status_ready">Python %1$s готов</string>
+    <string name="status_running">Программа выполняется…</string>
+    <string name="status_waiting_input">Программа ждёт ввод</string>
+    <string name="status_failed">Python не запустился: %1$s</string>
+
+    <!-- Ошибки в программе: заголовок, подсказка, строка с ошибкой -->
+    <string name="error_line">Строка %1$d</string>
+    <string name="error_line_with_code">Строка %1$d: %2$s</string>
+    <string name="error_suggestion">Возможно, вы имели в виду «%1$s»?</string>
+    <string name="error_details">Как это сообщил Python: %1$s</string>
+
+    <string name="error_title_syntax">Ошибка в записи программы</string>
+    <string name="error_hint_syntax_generic">Python не понял эту строку. Проверьте скобки, кавычки, двоеточия и запятые.</string>
+    <string name="error_hint_syntax_string">Не закрыта кавычка: у текста должна быть кавычка и в начале, и в конце.</string>
+    <string name="error_hint_syntax_bracket_open">Скобка открыта, но не закрыта. У каждой открывающей скобки должна быть своя закрывающая.</string>
+    <string name="error_hint_syntax_bracket_extra">Лишняя закрывающая скобка: для неё нет открывающей.</string>
+    <string name="error_hint_syntax_colon">В конце этой строки нужно двоеточие «:». Оно ставится после if, else, while, for и def.</string>
+    <string name="error_hint_syntax_print">После print нужны скобки: print(\"Привет\").</string>
+    <string name="error_hint_syntax_comma">Похоже, между значениями пропущена запятая.</string>
+    <string name="error_hint_syntax_equals">Для сравнения нужны два знака «==». Один знак «=» — это присваивание.</string>
+
+    <string name="error_title_indent">Ошибка в отступах</string>
+    <string name="error_hint_indent_expected">После строки с двоеточием следующие строки нужно сдвинуть вправо, обычно на 4 пробела.</string>
+    <string name="error_hint_indent_unexpected">Эта строка сдвинута вправо без причины. Уберите лишние пробелы в её начале.</string>
+    <string name="error_hint_indent_mismatch">Отступ этой строки не совпадает ни с одной из строк выше.</string>
+    <string name="error_hint_indent_tab">В отступах смешаны табуляция и пробелы. Используйте только пробелы.</string>
+    <string name="error_hint_indent_generic">Проверьте пробелы в начале строки: отступы в Python важны.</string>
+
+    <string name="error_title_name">Неизвестное имя «%1$s»</string>
+    <string name="error_hint_name">Python не знает, что такое «%1$s». Проверьте, нет ли опечатки и присвоено ли значение этой переменной выше в программе.</string>
+    <string name="error_title_unbound">Переменная «%1$s» ещё без значения</string>
+    <string name="error_hint_unbound">Внутри функции переменная используется раньше, чем ей присвоено значение.</string>
+
+    <string name="error_title_type">Неподходящий тип данных</string>
+    <string name="error_hint_type_concat">Нельзя сложить текст и число. Превратите число в текст: str(число), или текст в число: int(текст).</string>
+    <string name="error_hint_type_arguments">Функция получила не столько значений, сколько ожидала. Проверьте, что передаёте ей в скобках.</string>
+    <string name="error_hint_type_not_callable">Это не функция, поэтому её нельзя вызвать скобками.</string>
+    <string name="error_hint_type_generic">Эта операция не работает с такими данными. Проверьте, где у вас текст, а где число.</string>
+
+    <string name="error_title_value">Неподходящее значение</string>
+    <string name="error_hint_value_int">Текст %1$s не получилось превратить в целое число. Проверьте, что введены только цифры.</string>
+    <string name="error_hint_value_float">Текст %1$s не получилось превратить в число. Дробную часть пишут через точку: 2.5.</string>
+    <string name="error_hint_value_generic">Значение подходящего типа, но не подходит по смыслу.</string>
+
+    <string name="error_title_zero">Деление на ноль</string>
+    <string name="error_hint_zero">На ноль делить нельзя. Проверьте делитель перед делением.</string>
+    <string name="error_title_index">Нет элемента с таким номером</string>
+    <string name="error_hint_index">Номер (индекс) больше, чем элементов в списке или букв в строке. Нумерация начинается с 0.</string>
+    <string name="error_title_key">Нет такого ключа: %1$s</string>
+    <string name="error_hint_key">В словаре нет такого ключа. Проверьте его написание или сначала добавьте ключ.</string>
+    <string name="error_title_attribute">Нет такого свойства или метода</string>
+    <string name="error_hint_attribute">У этого значения нет «%1$s». Проверьте написание и то, какого типа значение.</string>
+    <string name="error_title_module">Модуль «%1$s» не найден</string>
+    <string name="error_hint_module">В HandCode есть только стандартная библиотека Python. Проверьте, правильно ли написано название модуля.</string>
+    <string name="error_title_recursion">Функция вызывает сама себя без конца</string>
+    <string name="error_hint_recursion">Проверьте, что у функции есть условие, при котором она перестаёт вызывать сама себя.</string>
+    <string name="error_title_eof">Ввод закончился</string>
+    <string name="error_hint_eof">Программа ждала ещё одну строку ввода, но ввода больше нет.</string>
+    <string name="error_title_file">Файл не найден</string>
+    <string name="error_hint_file">Проверьте имя файла и то, что файл уже создан.</string>
+    <string name="error_title_assertion">Проверка не прошла</string>
+    <string name="error_hint_assertion">Условие после assert оказалось ложным.</string>
+    <string name="error_title_other">Ошибка %1$s</string>
+    <string name="error_hint_other">Python остановил программу из-за ошибки. Подробности ниже.</string>
 </resources>

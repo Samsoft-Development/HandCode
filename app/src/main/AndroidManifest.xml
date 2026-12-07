@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Манифест описывает приложение для системы Android: значок, название, с какого экрана начинать. -->
+<!-- Правило студии: у приложения нет доступа в интернет. Разрешений здесь нет намеренно.
+     Если какая-нибудь библиотека добавит INTERNET, сборка остановится (задача
+     checkDebugPermissions в app/build.gradle.kts); тогда разрешение нужно убрать здесь строкой
+     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-
-    <!-- Правило студии: у приложения нет доступа в интернет. Эта строка убирает разрешение
-         из итогового манифеста, даже если его попробует добавить какая-нибудь библиотека. -->
-    <uses-permission
-        android:name="android.permission.INTERNET"
-        tools:node="remove" />
 
     <!-- allowBackup: Android сам переносит данные приложения в резервную копию владельца телефона.
          Студия эти данные не получает. -->
@@ -32,6 +30,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Процесс Python: код ученика выполняется здесь, отдельно от интерфейса.
+             Кнопка «Стоп» завершает этот процесс целиком, а интерфейс продолжает работать.
+             exported="false": другие приложения не могут к нему подключиться. -->
+        <service
+            android:name=".python.PythonRunnerService"
+            android:exported="false"
+            android:process=":python" />
     </application>
 
 </manifest>
