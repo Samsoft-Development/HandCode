@@ -1,0 +1,4 @@
+<resources>
+    <!-- Название приложения: под значком и на стартовом экране. На всех языках одинаковое. -->
+    <string name="app_name" translatable="false">HandCode</string>
+</resources>

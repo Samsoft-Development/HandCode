@@ -1,0 +1,29 @@
+# Каталог версий: все номера версий проекта лежат в этом одном файле.
+# Сверены с репозиториями Google и Maven Central 7 декабря 2026.
+
+[versions]
+# Android Gradle Plugin, последняя стабильная версия. Ему нужен Gradle 9.6.0 (см. gradle/wrapper).
+agp = "9.5.3"
+# Последняя версия ветки Kotlin 2.4. В Android Studio 2026.2 встроен компилятор Kotlin 2.4.0,
+# поэтому на 2.5 переходим, когда студия обновится: иначе она может хуже понимать код.
+kotlin = "2.4.21"
+coreKtx = "1.19.1"
+lifecycleRuntimeKtx = "2.11.1"
+activityCompose = "1.13.0"
+composeBom = "2026.12.00"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+# BOM задаёт согласованные версии всех библиотек Compose, поэтому у них ниже версий нет.
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

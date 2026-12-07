@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- То же для Android 12 и новее: резервная копия в облаке и перенос на новый телефон.
+     Пока копируется всё по умолчанию; правила добавим на этапах 3–4.
+     Подробнее: https://developer.android.com/about/versions/12/backup-restore -->
+<data-extraction-rules>
+    <cloud-backup />
+    <device-transfer />
+</data-extraction-rules>

@@ -1,0 +1,22 @@
+# Результаты сборки и кэши Gradle и Kotlin: создаются заново при каждой сборке
+.gradle
+.kotlin
+build/
+/captures
+.externalNativeBuild
+.cxx
+
+# Настройки этой машины (путь к Android SDK)
+local.properties
+
+# Настройки Android Studio: студия создаёт их заново из файлов Gradle
+/.idea
+*.iml
+
+# Служебный файл macOS
+.DS_Store
+
+# Ключи подписи приложения и пароли к ним никогда не должны попадать в репозиторий
+*.jks
+*.keystore
+keystore.properties

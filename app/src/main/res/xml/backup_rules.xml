@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Что попадает в резервную копию на Android 11 и старше. Пока копируется всё по умолчанию;
+     правила добавим, когда появятся прогресс и файлы песочницы (этапы 3–4).
+     Подробнее: https://developer.android.com/guide/topics/data/autobackup -->
+<full-backup-content />

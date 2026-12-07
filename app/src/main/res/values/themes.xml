@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Тема окна до того, как Compose нарисует первый кадр. Светлый вариант. -->
+    <style name="Theme.HandCode" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
