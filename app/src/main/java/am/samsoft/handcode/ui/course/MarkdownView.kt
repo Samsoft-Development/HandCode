@@ -6,6 +6,8 @@ import am.samsoft.handcode.course.MarkdownBlock
 import am.samsoft.handcode.course.StyledText
 import am.samsoft.handcode.editor.CodeColors
 import am.samsoft.handcode.editor.highlightPython
+import am.samsoft.handcode.ui.theme.JetBrainsMono
+import am.samsoft.handcode.ui.theme.codeTextStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +27,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -39,7 +42,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -113,7 +115,7 @@ fun CodeBlock(block: MarkdownBlock.Code, onRunCode: ((String) -> Unit)?, modifie
         Column {
             Text(
                 text,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                style = codeTextStyle(),
                 // Длинные строки кода не переносим, а прокручиваем: перенос путает отступы.
                 softWrap = false,
                 modifier = Modifier
@@ -137,7 +139,8 @@ fun CodeBlock(block: MarkdownBlock.Code, onRunCode: ((String) -> Unit)?, modifie
 /** Текст с выделениями из Markdown → текст Compose. */
 @Composable
 fun styled(text: StyledText): AnnotatedString {
-    val codeBackground = MaterialTheme.colorScheme.surfaceVariant
+    // Фон кода — полупрозрачный цвет текста: заметен и на белом, и на чёрном, и на сером фоне подсказки.
+    val codeBackground = LocalContentColor.current.copy(alpha = 0.1f)
     val linkColor = MaterialTheme.colorScheme.primary
     return remember(text, codeBackground, linkColor) {
         buildAnnotatedString {
@@ -152,6 +155,6 @@ fun styled(text: StyledText): AnnotatedString {
 private fun spanStyle(style: InlineStyle, codeBackground: Color, linkColor: Color): SpanStyle = when (style) {
     InlineStyle.Bold -> SpanStyle(fontWeight = FontWeight.Bold)
     InlineStyle.Italic -> SpanStyle(fontStyle = FontStyle.Italic)
-    InlineStyle.Code -> SpanStyle(fontFamily = FontFamily.Monospace, background = codeBackground)
+    InlineStyle.Code -> SpanStyle(fontFamily = JetBrainsMono, background = codeBackground)
     InlineStyle.Link -> SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)
 }

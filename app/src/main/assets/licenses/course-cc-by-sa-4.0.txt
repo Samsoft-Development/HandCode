@@ -1,0 +1,10 @@
+The course "Python с нуля" (lessons and exercises)
+© 2026 SamSoft Development
+
+The texts of the lessons and exercises, including the code examples in them, are licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+
+You may copy, share and adapt them for any purpose, even commercially, as long as you give credit to SamSoft Development, indicate if changes were made, and share your adaptations under the same license.
+
+Full license text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Тексты уроков и задач, включая примеры кода в них, можно копировать, распространять и переделывать для любых целей, в том числе коммерческих, если указать SamSoft Development, отметить изменения и распространять переделки под той же лицензией CC BY-SA 4.0.

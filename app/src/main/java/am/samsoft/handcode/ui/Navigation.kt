@@ -1,11 +1,15 @@
 package am.samsoft.handcode.ui
 
 import am.samsoft.handcode.course.Lesson
+import am.samsoft.handcode.ui.about.AboutScreen
+import am.samsoft.handcode.ui.about.LicenseScreen
+import am.samsoft.handcode.ui.about.OpenSourceComponents
 import am.samsoft.handcode.ui.course.LessonScreen
 import am.samsoft.handcode.ui.course.ModuleScreen
 import am.samsoft.handcode.ui.course.TaskScreen
 import am.samsoft.handcode.ui.home.HomeScreen
 import am.samsoft.handcode.ui.sandbox.SandboxScreen
+import am.samsoft.handcode.ui.settings.SettingsScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
@@ -25,6 +29,11 @@ sealed interface Route {
     data class Module(val id: String) : Route
     data class Lesson(val key: String) : Route
     data class Task(val key: String) : Route
+    data object Settings : Route
+    data object About : Route
+
+    /** Текст лицензии; [name] — название программы из списка OpenSourceComponents. */
+    data class License(val name: String) : Route
 }
 
 /** Переходы между экранами. Меняет стек экранов; Navigation 3 сама показывает верхний. */
@@ -77,6 +86,20 @@ fun HandCodeNavigation() {
             entry<Route.Module> { ModuleScreen(it.id, navigator) }
             entry<Route.Lesson> { LessonScreen(it.key, navigator) }
             entry<Route.Task> { TaskScreen(it.key, navigator) }
+            entry<Route.Settings> {
+                SettingsScreen(onBack = navigator::back, onAbout = { navigator.open(Route.About) })
+            }
+            entry<Route.About> {
+                AboutScreen(onBack = navigator::back, onLicense = { navigator.open(Route.License(it.name)) })
+            }
+            entry<Route.License> { route ->
+                val component = OpenSourceComponents.firstOrNull { it.name == route.name }
+                LicenseScreen(
+                    title = route.name,
+                    file = component?.file.orEmpty(),
+                    onBack = navigator::back,
+                )
+            }
         },
     )
 }
@@ -93,6 +116,9 @@ private fun routeToString(route: Route): String = when (route) {
     is Route.Module -> "module:${route.id}"
     is Route.Lesson -> "lesson:${route.key}"
     is Route.Task -> "task:${route.key}"
+    Route.Settings -> "settings"
+    Route.About -> "about"
+    is Route.License -> "license:${route.name}"
 }
 
 private fun routeFromString(text: String): Route? {
@@ -103,6 +129,9 @@ private fun routeFromString(text: String): Route? {
         "module" -> Route.Module(value)
         "lesson" -> Route.Lesson(value)
         "task" -> Route.Task(value)
+        "settings" -> Route.Settings
+        "about" -> Route.About
+        "license" -> Route.License(value)
         else -> null
     }
 }

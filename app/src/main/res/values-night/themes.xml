@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Тёмный вариант: без него при запуске в тёмной теме на мгновение мелькал бы белый экран. -->
+    <!-- Тема окна до того, как Compose нарисует первый кадр. Тёмный вариант: без белой вспышки. -->
     <style name="Theme.HandCode" parent="android:Theme.Material.NoActionBar" />
 </resources>

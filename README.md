@@ -2,14 +2,28 @@
 
 A free Android app that teaches programming right on your phone, with no internet needed: lessons, exercises with automatic checking, and a real Python interpreter inside.
 
-**Status:** in development, upcoming version 0.1. Stages 1–5 of 9 are done.
+**Status:** version 0.1, the first public release. Stages 1–6 of 9 are done.
 
 - Python 3.11 runs inside the app.
 - Sandbox: a custom code editor with syntax highlighting, line numbers, auto-indent, a symbol bar above the keyboard, and undo/redo. Programs are saved automatically and can be created, renamed and deleted. A program can answer `input()`, can be stopped with the Stop button, and errors are explained in plain language, with a jump to the line that caused them.
 - Lessons: a home screen to continue the course, modules, lessons with runnable examples, and exercises with automatic checking, hints and a solution (it unlocks after three failed checks). Lessons open in order; progress and solution drafts are stored only on the phone.
 - The course "Python from scratch": modules 0–4 (getting started, variables, input, conditions, loops), 24 lessons and 50 exercises. Each module ends with a small project.
+- Settings: light or dark theme (or the same as the phone) and the code font size. The About screen lists the licenses of everything inside the app.
 
 The app and the course are in Russian for now. English and Armenian are planned for version 1.1.
+
+## Install
+
+HandCode needs Android 7.0 or newer.
+
+- Download the APK from [GitHub Releases](https://github.com/Samsoft-Development/HandCode/releases) or from [samsoft.am](https://samsoft.am).
+- To get updates automatically, install [Obtainium](https://github.com/ImranR98/Obtainium) and add `https://github.com/Samsoft-Development/HandCode` to it.
+
+HandCode is not on Google Play. An F-Droid release is planned for version 1.0.
+
+## How it is made
+
+The app's code is written with the help of the AI assistant Claude. SamSoft Development sets the tasks, reviews and tests the result, and is responsible for it.
 
 ## Principles
 
@@ -50,6 +64,21 @@ For every exercise it checks that the reference solution passes all tests, while
 
 The build verifies that the app has no internet permission: if it ever appears (for example, added by a library), the build stops with an error.
 
+### Release build
+
+```
+gradlew assembleRelease
+```
+
+The release build is shrunk by R8 without obfuscation (rules in `app/src/main/keepRules/`). Without a signing key it produces an unsigned APK in `app/build/outputs/apk/release/`. To sign it, put a `keystore.properties` file into the project folder (it is listed in `.gitignore` and must never be committed):
+
+```
+storeFile=path/to/handcode-release.jks
+storePassword=...
+keyAlias=handcode
+keyPassword=...
+```
+
 ## Project layout
 
 - `app/` — the app: Kotlin and Jetpack Compose code, resources.
@@ -63,6 +92,8 @@ The build verifies that the app has no internet permission: if it ever appears (
 - `app/src/main/python/` — Python code that runs and checks the learner's program.
 - `app/src/test/` — unit tests; `app/src/androidTest/` — the course autotest.
 - `gradle/libs.versions.toml` — versions of all libraries.
+- `app/src/main/assets/licenses/` — full texts of the licenses shown in the app.
+- `fastlane/metadata/android/` — the app description, changelogs and screenshots for app stores (English and Russian).
 - `docs/PLAN.md` — the project plan (in Russian): concept, screens, technical decisions and work stages.
 
 ## Lesson format
@@ -112,9 +143,15 @@ Hints are one line each and may use inline Markdown such as `` `print` ``.
 - [commonmark-java](https://github.com/commonmark/commonmark-java) — Markdown parsing for lessons (BSD 2-Clause License).
 - [SnakeYAML Engine](https://bitbucket.org/snakeyaml/snakeyaml-engine) — reading the lesson YAML headers (Apache License 2.0).
 - [Material Icons](https://fonts.google.com/icons) by Google (Apache License 2.0).
+- Fonts [Montserrat](https://github.com/JulietaUla/Montserrat) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (SIL Open Font License 1.1).
+- Libraries that Chaquopy bundles with Python: OpenSSL (Apache License 2.0), SQLite (public domain), bzip2 (bzip2 License), XZ Utils (public domain).
 
 ## License
 
 © 2026 SamSoft Development
 
 The code is distributed under the GNU General Public License version 3 (GPL-3.0). The full license text is in [LICENSE](LICENSE).
+
+The course texts (lessons and exercises in `app/src/main/assets/course/`, including the code examples in them) are licensed under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0).
+
+The fonts Montserrat and JetBrains Mono are distributed under the SIL Open Font License 1.1; the license texts are in `app/src/main/assets/licenses/`.

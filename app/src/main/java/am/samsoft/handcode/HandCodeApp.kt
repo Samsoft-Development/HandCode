@@ -3,6 +3,7 @@ package am.samsoft.handcode
 import am.samsoft.handcode.course.CourseRepository
 import am.samsoft.handcode.progress.ProgressStore
 import am.samsoft.handcode.python.PythonHost
+import am.samsoft.handcode.settings.SettingsStore
 import android.app.Application
 
 /**
@@ -16,4 +17,5 @@ class HandCodeApp : Application() {
     val python by lazy { PythonHost(this) }
     val course by lazy { CourseRepository(this) }
     val progress by lazy { ProgressStore(this) }
+    val settings by lazy { SettingsStore(this) }
 }

@@ -21,6 +21,7 @@ import am.samsoft.handcode.ui.common.Screen
 import am.samsoft.handcode.ui.common.TopBar
 import am.samsoft.handcode.ui.console.ConsolePane
 import am.samsoft.handcode.ui.console.PythonErrorCard
+import am.samsoft.handcode.ui.theme.codeTextStyle
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -64,7 +65,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -530,10 +530,7 @@ private fun CodeBox(text: String, placeholder: String = "") {
         val empty = text.isEmpty()
         Text(
             if (empty) placeholder else text,
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontFamily = FontFamily.Monospace,
-                fontStyle = if (empty) FontStyle.Italic else FontStyle.Normal,
-            ),
+            style = codeTextStyle().copy(fontStyle = if (empty) FontStyle.Italic else FontStyle.Normal),
             color = if (empty) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
             softWrap = false,
             modifier = Modifier

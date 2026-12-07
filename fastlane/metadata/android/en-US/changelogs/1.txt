@@ -1,0 +1,1 @@
+First release. A Python course for beginners: 5 modules, 24 lessons, 50 exercises with automatic checking. Python 3.11 sandbox with a touch-friendly code editor. Light and dark themes.

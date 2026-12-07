@@ -1,4 +1,5 @@
 import com.android.build.api.artifact.SingleArtifact
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -6,6 +7,14 @@ plugins {
     // Chaquopy кладёт Python внутрь APK и даёт мост Kotlin↔Python.
     alias(libs.plugins.chaquopy)
 }
+
+// Ключ подписи релиза описан в файле keystore.properties в корне проекта. Ни этот файл,
+// ни сам ключ в git не попадают (см. .gitignore): ключ хранится только у студии.
+// Файла нет — релиз собирается неподписанным. Такой APK не установить, но его можно
+// проверить и подписать позже. Так проект собирается у любого, кто скачал исходный код.
+val keystoreProperties: Properties? = rootProject.file("keystore.properties")
+    .takeIf { it.isFile }
+    ?.let { file -> Properties().apply { file.inputStream().use(::load) } }
 
 android {
     // Пакет для кода и ресурсов (класс R). Совпадает с applicationId.
@@ -44,11 +53,24 @@ android {
         }
     }
 
+    signingConfigs {
+        if (keystoreProperties != null) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Сжатие кода пока выключено: включим и проверим перед выпуском 0.1.
+            signingConfig = signingConfigs.findByName("release")
+            // R8 убирает из релизной сборки код, который не используется.
+            // Свои правила для R8 лежат в src/main/keepRules.
             optimization {
-                enable = false
+                enable = true
             }
         }
     }
@@ -58,6 +80,14 @@ android {
     }
     buildFeatures {
         compose = true
+        // Класс BuildConfig с номером версии: его показывает экран «О приложении».
+        buildConfig = true
+    }
+    dependenciesInfo {
+        // Не вкладывать в APK зашифрованный список библиотек. Он нужен только Google Play,
+        // а F-Droid требует, чтобы в APK не было ничего, что нельзя прочитать и проверить.
+        includeInApk = false
+        includeInBundle = false
     }
 }
 

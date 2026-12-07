@@ -5,6 +5,7 @@ import am.samsoft.handcode.editor.CodeKeyboard
 import am.samsoft.handcode.python.ErrorExplainer
 import am.samsoft.handcode.python.PythonError
 import am.samsoft.handcode.ui.theme.HandCodeTheme
+import am.samsoft.handcode.ui.theme.codeTextStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,8 +34,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -80,7 +79,7 @@ private fun ConsoleOutput(
     onGoToLine: ((Int) -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    val textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)
+    val textStyle = codeTextStyle()
     val context = LocalContext.current
     val styles = ConsoleLines.Styles(
         error = SpanStyle(color = MaterialTheme.colorScheme.error),
@@ -122,7 +121,7 @@ private fun ConsoleOutput(
 @Composable
 fun PythonErrorCard(error: PythonError, onGoToLine: ((Int) -> Unit)?, modifier: Modifier = Modifier) {
     val explanation = remember(error) { ErrorExplainer.explain(error) }
-    val codeFont = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)
+    val codeFont = codeTextStyle()
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -182,7 +181,7 @@ private fun InputRow(
             onValueChange = onInputChange,
             label = { Text(stringResource(R.string.console_input_label)) },
             singleLine = true,
-            textStyle = TextStyle(fontFamily = FontFamily.Monospace),
+            textStyle = codeTextStyle(MaterialTheme.typography.bodyLarge),
             keyboardOptions = CodeKeyboard.copy(imeAction = ImeAction.Send),
             keyboardActions = KeyboardActions(onSend = { onSubmit() }),
             modifier = Modifier

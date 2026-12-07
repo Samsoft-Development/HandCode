@@ -179,4 +179,33 @@
     <string name="error_hint_assertion">Условие после assert оказалось ложным.</string>
     <string name="error_title_other">Ошибка %1$s</string>
     <string name="error_hint_other">Python остановил программу из-за ошибки. Подробности ниже.</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Как в телефоне</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_code_font">Размер шрифта кода</string>
+    <string name="settings_code_font_small">Мелкий</string>
+    <string name="settings_code_font_medium">Средний</string>
+    <string name="settings_code_font_large">Крупный</string>
+    <!-- Пример кода, на котором видно выбранный размер шрифта. -->
+    <string name="settings_code_font_sample" translatable="false">print(\"Привет, мир!\")</string>
+    <string name="settings_about">О приложении</string>
+
+    <!-- О приложении. %1$s — номер версии. -->
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_studio">Сделано в SamSoft Development</string>
+    <string name="about_free">Бесплатно и навсегда: без рекламы, покупок и регистрации. Работает без интернета и ничего о вас не собирает.</string>
+    <string name="about_ai">Честно о том, как сделано приложение: его код написан с помощью ИИ-ассистента Claude. Студия ставит задачи, проверяет и отвечает за результат.</string>
+    <string name="about_links">Ссылки</string>
+    <string name="about_source">Исходный код на GitHub</string>
+    <string name="about_site">Сайт студии samsoft.am</string>
+    <string name="about_updates">Где взять новую версию</string>
+    <string name="about_updates_text">Новые версии выходят на GitHub (раздел Releases) и на сайте samsoft.am. Чтобы получать их сами, установите приложение Obtainium и добавьте в него ссылку на страницу HandCode на GitHub.</string>
+    <string name="about_licenses">Лицензии</string>
+    <string name="about_licenses_text">HandCode — свободная программа: её можно изучать, менять и распространять по лицензии GNU GPL 3.0. Внутри приложения работают и чужие свободные программы и шрифты, их лицензии ниже.</string>
+    <string name="about_no_browser">Не нашлось приложения, чтобы открыть ссылку</string>
+    <string name="license_missing">Текст лицензии не найден в приложении.</string>
 </resources>

@@ -2,6 +2,8 @@ package am.samsoft.handcode.editor
 
 import am.samsoft.handcode.R
 import am.samsoft.handcode.ui.theme.HandCodeTheme
+import am.samsoft.handcode.ui.theme.JetBrainsMono
+import am.samsoft.handcode.ui.theme.LocalCodeFontSize
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -47,7 +49,6 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -70,11 +71,11 @@ fun CodeEditor(
     state: TextFieldState,
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester = remember { FocusRequester() },
-    fontSize: TextUnit = 15.sp,
+    fontSize: TextUnit = LocalCodeFontSize.current,
 ) {
     val colors = CodeColors.current()
     val textStyle = TextStyle(
-        fontFamily = FontFamily.Monospace,
+        fontFamily = JetBrainsMono,
         fontSize = fontSize,
         color = MaterialTheme.colorScheme.onSurface,
     )
@@ -258,7 +259,7 @@ private fun SymbolKey(label: String, description: String? = null, onClick: () ->
             .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier)
             .padding(horizontal = 8.dp),
     ) {
-        Text(label, fontFamily = FontFamily.Monospace, fontSize = 18.sp)
+        Text(label, fontFamily = JetBrainsMono, fontSize = 18.sp)
     }
 }
 

@@ -1,0 +1,21 @@
+HandCode is a free Python tutorial that works entirely on your phone. No internet, no ads, no accounts.
+
+The course and the app are in Russian for now. English and Armenian versions are planned.
+
+<b>What's inside</b>
+<ul>
+<li>A course for complete beginners: 5 modules, 24 lessons and 50 exercises. Each module ends with a small project.</li>
+<li>Real Python 3.11 inside the app: every example in a lesson runs with one tap.</li>
+<li>Exercises are checked automatically. Hints help when you are stuck, and after three tries you can see the solution.</li>
+<li>Errors are explained in plain words, with a jump to the line that caused them.</li>
+<li>A sandbox for your own programs, with a code editor made for touch screens: syntax highlighting, auto-indent and a row of symbols above the keyboard.</li>
+<li>Light and dark themes and an adjustable code font size.</li>
+</ul>
+
+<b>Privacy</b>
+HandCode has no internet permission and collects no data. Your progress stays on your phone.
+
+<b>An honest note</b>
+The app's code is written with the help of the AI assistant Claude. SamSoft Development sets the tasks, checks the result and is responsible for it.
+
+HandCode is free software under the GNU GPL 3.0. The source code is on GitHub: https://github.com/Samsoft-Development/HandCode
