@@ -16,6 +16,12 @@ internal object RunnerProtocol {
     /** Строка, которую ввёл человек. arg1 — номер запуска, KEY_TEXT — строка. */
     const val MSG_INPUT = 3
 
+    /**
+     * Проверочный запуск для теста задачи: без консоли, ввод из теста.
+     * arg1 — номер запуска, KEY_CODE — программа, KEY_INPUT — ввод, KEY_CHECK — код с assert.
+     */
+    const val MSG_CHECK = 4
+
     // Процесс Python → приложение.
     /** Python готов. arg1 — номер процесса (pid) для кнопки «Стоп», KEY_VERSION — версия Python. */
     const val MSG_READY = 10
@@ -32,8 +38,14 @@ internal object RunnerProtocol {
     /** Программа завершилась. arg1 — номер запуска, KEY_ERROR — JSON ошибки или "". */
     const val MSG_FINISHED = 14
 
+    /** Проверочный запуск завершился. arg1 — номер запуска, KEY_RESULT — JSON (см. handcode_runner.check). */
+    const val MSG_CHECK_RESULT = 15
+
     const val KEY_CODE = "code"
     const val KEY_TEXT = "text"
     const val KEY_VERSION = "version"
     const val KEY_ERROR = "error"
+    const val KEY_INPUT = "input"
+    const val KEY_CHECK = "check"
+    const val KEY_RESULT = "result"
 }

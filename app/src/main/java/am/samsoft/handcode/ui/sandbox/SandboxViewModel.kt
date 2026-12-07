@@ -1,5 +1,6 @@
 package am.samsoft.handcode.ui.sandbox
 
+import am.samsoft.handcode.HandCodeApp
 import am.samsoft.handcode.R
 import am.samsoft.handcode.editor.moveCursorToLine
 import am.samsoft.handcode.sandbox.SandboxFiles
@@ -28,8 +29,8 @@ data class SandboxUiState(
     val fileName: String = "",
     val files: List<SandboxFiles.Entry> = emptyList(),
     val saveFailed: Boolean = false,
-    // Растёт, когда нужно поставить курсор в редактор (например, после «Показать строку»).
-    val focusRequests: Int = 0,
+    /** Нужно поставить курсор в редактор (после «Показать строку» или «Новая»). */
+    val focusEditor: Boolean = false,
 )
 
 /**
@@ -40,7 +41,7 @@ class SandboxViewModel(application: Application) : AndroidViewModel(application)
 
     /** Текст программы в редакторе. Живёт здесь, чтобы пережить поворот экрана. */
     val editor = TextFieldState()
-    val console = PythonConsole(application)
+    val console = PythonConsole((application as HandCodeApp).python, viewModelScope)
 
     private val files = SandboxFiles(File(application.filesDir, "sandbox"))
     private val _state = MutableStateFlow(SandboxUiState())
@@ -80,8 +81,11 @@ class SandboxViewModel(application: Application) : AndroidViewModel(application)
     /** Показать в коде строку с ошибкой. */
     fun goToLine(line: Int) {
         editor.moveCursorToLine(line)
-        _state.update { it.copy(mode = SandboxMode.Editor, focusRequests = it.focusRequests + 1) }
+        _state.update { it.copy(mode = SandboxMode.Editor, focusEditor = true) }
     }
+
+    /** Курсор поставлен: при следующем возврате к коду клавиатура сама не откроется. */
+    fun onEditorFocused() = _state.update { it.copy(focusEditor = false) }
 
     fun showFiles() {
         saveNow()
@@ -103,7 +107,7 @@ class SandboxViewModel(application: Application) : AndroidViewModel(application)
             _state.update { it.copy(saveFailed = true) }
             return
         }
-        _state.update { it.copy(mode = SandboxMode.Editor, focusRequests = it.focusRequests + 1) }
+        _state.update { it.copy(mode = SandboxMode.Editor, focusEditor = true) }
     }
 
     fun checkName(input: String, current: String): SandboxFiles.NameCheck = files.checkName(input, current)

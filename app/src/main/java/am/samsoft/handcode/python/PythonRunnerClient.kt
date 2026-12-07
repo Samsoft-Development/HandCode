@@ -1,9 +1,14 @@
 package am.samsoft.handcode.python
 
+import am.samsoft.handcode.python.RunnerProtocol.KEY_CHECK
 import am.samsoft.handcode.python.RunnerProtocol.KEY_CODE
 import am.samsoft.handcode.python.RunnerProtocol.KEY_ERROR
+import am.samsoft.handcode.python.RunnerProtocol.KEY_INPUT
+import am.samsoft.handcode.python.RunnerProtocol.KEY_RESULT
 import am.samsoft.handcode.python.RunnerProtocol.KEY_TEXT
 import am.samsoft.handcode.python.RunnerProtocol.KEY_VERSION
+import am.samsoft.handcode.python.RunnerProtocol.MSG_CHECK
+import am.samsoft.handcode.python.RunnerProtocol.MSG_CHECK_RESULT
 import am.samsoft.handcode.python.RunnerProtocol.MSG_FINISHED
 import am.samsoft.handcode.python.RunnerProtocol.MSG_INPUT
 import am.samsoft.handcode.python.RunnerProtocol.MSG_INPUT_REQUEST
@@ -38,6 +43,9 @@ class PythonRunnerClient(context: Context, private val listener: Listener) {
         fun onOutput(text: String, isError: Boolean)
         fun onInputRequested()
         fun onFinished(error: PythonError?)
+
+        /** Проверочный запуск завершился. [result] — что вернул Python (см. [CheckRun.parse]). */
+        fun onCheckFinished(result: CheckRun)
 
         /** Процесс Python завершился сам (например, программе не хватило памяти). */
         fun onPythonCrashed()
@@ -80,6 +88,18 @@ class PythonRunnerClient(context: Context, private val listener: Listener) {
         running = true
         runId++
         send(MSG_RUN, runId) { putString(KEY_CODE, code) }
+    }
+
+    /** Проверочный запуск для теста задачи: ввод берётся из теста, вывод на экран не идёт. */
+    fun check(code: String, input: String, checkCode: String) {
+        if (running || service == null) return
+        running = true
+        runId++
+        send(MSG_CHECK, runId) {
+            putString(KEY_CODE, code)
+            putString(KEY_INPUT, input)
+            putString(KEY_CHECK, checkCode)
+        }
     }
 
     fun sendInput(line: String) {
@@ -172,6 +192,10 @@ class PythonRunnerClient(context: Context, private val listener: Listener) {
             MSG_FINISHED -> if (current) {
                 running = false
                 listener.onFinished(PythonError.parse(msg.data.getString(KEY_ERROR).orEmpty()))
+            }
+            MSG_CHECK_RESULT -> if (current) {
+                running = false
+                listener.onCheckFinished(CheckRun.parse(msg.data.getString(KEY_RESULT).orEmpty()))
             }
         }
         return true

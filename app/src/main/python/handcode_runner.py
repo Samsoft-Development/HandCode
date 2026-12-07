@@ -5,6 +5,9 @@ sys.stderr и sys.stdin так, чтобы print() отдавал текст в 
 строку, которую человек ввёл на экране. Если программа упала, возвращаем описание
 ошибки в JSON: Kotlin превратит его в объяснение по-русски.
 
+Проверка задачи (check) запускает программу без экрана: ввод берётся из теста,
+вывод собирается в строку, и Kotlin сравнивает его с ожидаемым.
+
 Этот модуль выполняется в отдельном процессе Android. Остановить зависшую
 программу просто: Kotlin завершает весь процесс.
 """
@@ -18,6 +21,11 @@ import traceback
 
 # Имя «файла» программы ученика. По нему в трассировке находим строки именно его кода.
 PROGRAM = "<program>"
+# Имя «файла» проверочного кода из теста задачи.
+CHECK = "<check>"
+# Сколько символов программа может вывести при проверке. Бесконечный print в цикле
+# иначе съел бы всю память слабого телефона раньше, чем сработает ограничение времени.
+CHECK_OUTPUT_LIMIT = 100_000
 
 
 class _Output(io.TextIOBase):
@@ -98,6 +106,94 @@ def run(code, bridge):
     finally:
         sys.stdout, sys.stderr, sys.stdin = saved
     return ""
+
+
+class _OutputLimit(BaseException):
+    """Программа напечатала больше CHECK_OUTPUT_LIMIT символов.
+
+    BaseException, а не Exception: обычный except Exception в программе ученика
+    не должен её перехватить.
+    """
+
+
+class _Capture(io.TextIOBase):
+    """Поток вывода для проверки: собирает текст в строку, но не больше предела."""
+
+    def __init__(self):
+        super().__init__()
+        self._parts = []
+        self._size = 0
+
+    @property
+    def encoding(self):
+        return "utf-8"
+
+    def writable(self):
+        return True
+
+    def isatty(self):
+        return False
+
+    def write(self, text):
+        if not isinstance(text, str):
+            raise TypeError(f"write() argument must be str, not {type(text).__name__}")
+        self._size += len(text)
+        if self._size > CHECK_OUTPUT_LIMIT:
+            raise _OutputLimit()
+        self._parts.append(text)
+        return len(text)
+
+    def getvalue(self):
+        return "".join(self._parts)
+
+
+def check(code, input_text, check_code):
+    """Проверочный запуск программы для одного теста задачи.
+
+    input_text — строки для input(), check_code — код с assert (или пустая строка).
+    Возвращает JSON: что программа вывела, ошибку (как в run), сообщение
+    непрошедшего assert и признак слишком большого вывода.
+    """
+    output = _Capture()
+    errors = _Capture()
+    stdin = io.StringIO(str(input_text))
+
+    def _input(prompt=""):
+        # Подсказку из input("...") при проверке не печатаем: сравнивается только то,
+        # что программа выводит через print.
+        line = stdin.readline()
+        if not line:
+            raise EOFError("EOF when reading a line")
+        return line.removesuffix("\n")
+
+    own_builtins = dict(builtins.__dict__)
+    own_builtins["input"] = _input
+    namespace = {"__name__": "__main__", "__builtins__": own_builtins}
+    result = {"output": "", "error": None, "checkMessage": None, "outputLimit": False}
+
+    saved = sys.stdout, sys.stderr, sys.stdin
+    sys.stdout, sys.stderr, sys.stdin = output, errors, stdin
+    try:
+        try:
+            exec(compile(code, PROGRAM, "exec"), namespace)
+        except SystemExit:
+            pass
+        if str(check_code).strip():
+            try:
+                exec(compile(str(check_code), CHECK, "exec"), namespace)
+            except AssertionError as failed:
+                # Сообщение пишет автор урока: assert add(2, 3) == 5, "add(2, 3) должна вернуть 5".
+                result["checkMessage"] = str(failed)
+    except _OutputLimit:
+        result["outputLimit"] = True
+    except BaseException as error:
+        result["error"] = _describe(error, code, namespace)
+    finally:
+        sys.stdout, sys.stderr, sys.stdin = saved
+    # Слишком большой вывод не отправляем: он не нужен, а сообщение между процессами ограничено.
+    if not result["outputLimit"]:
+        result["output"] = output.getvalue()
+    return json.dumps(result, ensure_ascii=False)
 
 
 def _describe(error, code, namespace):

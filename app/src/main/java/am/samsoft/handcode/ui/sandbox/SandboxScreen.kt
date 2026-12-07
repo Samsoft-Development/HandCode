@@ -4,11 +4,8 @@ import am.samsoft.handcode.R
 import am.samsoft.handcode.editor.CodeEditor
 import am.samsoft.handcode.editor.SymbolBar
 import am.samsoft.handcode.editor.insertAtCursor
-import am.samsoft.handcode.ui.console.ConsolePanel
-import am.samsoft.handcode.ui.console.ConsoleState
-import am.samsoft.handcode.ui.console.consoleStatusText
+import am.samsoft.handcode.ui.console.ConsolePane
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -19,16 +16,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.material3.Button
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -48,9 +43,9 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-/** Песочница: свободный редактор, консоль и список своих программ. */
+/** Песочница: свободный редактор, консоль и список своих программ. [onBack] — на главную. */
 @Composable
-fun SandboxScreen(viewModel: SandboxViewModel = viewModel()) {
+fun SandboxScreen(onBack: () -> Unit, viewModel: SandboxViewModel = viewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val console by viewModel.console.state.collectAsStateWithLifecycle()
 
@@ -71,11 +66,14 @@ fun SandboxScreen(viewModel: SandboxViewModel = viewModel()) {
                 SandboxMode.Editor -> EditorPane(
                     editor = viewModel.editor,
                     state = state,
+                    onBack = onBack,
                     onShowFiles = viewModel::showFiles,
                     onRun = viewModel::run,
+                    onEditorFocused = viewModel::onEditorFocused,
                 )
                 SandboxMode.Console -> ConsolePane(
-                    fileName = state.fileName,
+                    title = state.fileName,
+                    backLabel = stringResource(R.string.action_back_to_code),
                     console = console,
                     onBack = viewModel::backToEditor,
                     onStop = viewModel.console::stop,
@@ -102,12 +100,17 @@ fun SandboxScreen(viewModel: SandboxViewModel = viewModel()) {
 private fun ColumnScope.EditorPane(
     editor: TextFieldState,
     state: SandboxUiState,
+    onBack: () -> Unit,
     onShowFiles: () -> Unit,
     onRun: () -> Unit,
+    onEditorFocused: () -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(state.focusRequests) {
-        if (state.focusRequests > 0) focusRequester.requestFocus()
+    LaunchedEffect(state.focusEditor) {
+        if (state.focusEditor) {
+            focusRequester.requestFocus()
+            onEditorFocused()
+        }
     }
     Row(
         modifier = Modifier
@@ -116,6 +119,9 @@ private fun ColumnScope.EditorPane(
             .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        IconButton(onClick = onBack) {
+            Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = stringResource(R.string.action_back))
+        }
         TextButton(onClick = onShowFiles, modifier = Modifier.weight(1f)) {
             Icon(painterResource(R.drawable.ic_folder), contentDescription = stringResource(R.string.action_files))
             Spacer(Modifier.width(8.dp))
@@ -132,10 +138,9 @@ private fun ColumnScope.EditorPane(
         IconButton(onClick = { editor.undoState.redo() }, enabled = editor.undoState.canRedo) {
             Icon(painterResource(R.drawable.ic_redo), contentDescription = stringResource(R.string.action_redo))
         }
-        Button(onClick = onRun) {
-            Icon(painterResource(R.drawable.ic_play), contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.action_run))
+        // Круглая кнопка со значком: на узком экране рядом остаётся место для имени программы.
+        FilledIconButton(onClick = onRun, modifier = Modifier.padding(end = 4.dp)) {
+            Icon(painterResource(R.drawable.ic_play), contentDescription = stringResource(R.string.action_run))
         }
     }
     if (state.saveFailed) {
@@ -150,66 +155,4 @@ private fun ColumnScope.EditorPane(
     // Редактор занимает всё место между верхней строкой и строкой символов.
     CodeEditor(editor, Modifier.fillMaxWidth().weight(1f), focusRequester)
     SymbolBar(onInsert = { editor.insertAtCursor(it) })
-}
-
-@Composable
-private fun ColumnScope.ConsolePane(
-    fileName: String,
-    console: ConsoleState,
-    onBack: () -> Unit,
-    onStop: () -> Unit,
-    onRunAgain: () -> Unit,
-    onInputChange: (String) -> Unit,
-    onSubmitInput: () -> Unit,
-    onGoToLine: (Int) -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(56.dp)
-            .padding(horizontal = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        TextButton(onClick = onBack) {
-            Icon(painterResource(R.drawable.ic_arrow_back), contentDescription = null)
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.action_back_to_code))
-        }
-        Text(
-            fileName,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.weight(1f),
-        )
-        if (console.canStop) {
-            OutlinedButton(onClick = onStop) {
-                Icon(painterResource(R.drawable.ic_stop), contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.action_stop))
-            }
-        } else {
-            Button(onClick = onRunAgain, enabled = console.canRun) {
-                Icon(painterResource(R.drawable.ic_play), contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.action_run_again))
-            }
-        }
-    }
-    Text(
-        consoleStatusText(console),
-        style = MaterialTheme.typography.bodySmall,
-        modifier = Modifier.padding(horizontal = 16.dp),
-    )
-    ConsolePanel(
-        state = console,
-        onInputChange = onInputChange,
-        onSubmitInput = onSubmitInput,
-        onGoToLine = onGoToLine,
-        modifier = Modifier
-            .fillMaxWidth()
-            .weight(1f)
-            .padding(8.dp),
-    )
 }

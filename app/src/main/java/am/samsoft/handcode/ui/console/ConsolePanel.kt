@@ -112,20 +112,20 @@ private fun ConsoleOutput(
         } else {
             LazyColumn(state = listState, contentPadding = PaddingValues(12.dp)) {
                 items(lines.size) { index -> Text(lines[index], style = textStyle) }
-                state.error?.let { error -> item { ErrorCard(error, onGoToLine) } }
+                state.error?.let { error -> item { PythonErrorCard(error, onGoToLine, Modifier.padding(top = 12.dp)) } }
             }
         }
     }
 }
 
+/** Карточка ошибки: что случилось по-русски, строка с ошибкой и кнопка «Показать строку в коде». */
 @Composable
-private fun ErrorCard(error: PythonError, onGoToLine: ((Int) -> Unit)?) {
+fun PythonErrorCard(error: PythonError, onGoToLine: ((Int) -> Unit)?, modifier: Modifier = Modifier) {
     val explanation = remember(error) { ErrorExplainer.explain(error) }
     val codeFont = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .padding(top = 12.dp)
             .background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(8.dp))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),

@@ -36,6 +36,72 @@
     <string name="delete_title">Удалить «%1$s»?</string>
     <string name="delete_text">Удалённую программу нельзя будет вернуть.</string>
 
+    <!-- Главная -->
+    <string name="home_subtitle">Python с нуля — прямо на телефоне</string>
+    <string name="home_continue">Продолжить урок</string>
+    <string name="home_start">Начать курс</string>
+    <string name="home_course_done">Курс пройден! Новые модули появятся в следующих версиях.</string>
+    <string name="home_course">Курс</string>
+    <string name="home_sandbox">Песочница</string>
+    <string name="home_sandbox_text">Свои программы: пишите и запускайте что угодно</string>
+    <string name="course_loading">Загружаю курс…</string>
+    <string name="course_failed">Не удалось загрузить курс: %1$s</string>
+    <string name="course_missing">Этого урока больше нет в курсе. Вернитесь назад и выберите урок из списка.</string>
+    <string name="module_title">Модуль %1$d. %2$s</string>
+    <string name="module_progress">Пройдено уроков: %1$d из %2$d</string>
+    <string name="module_locked">Откроется, когда будет пройден предыдущий модуль</string>
+
+    <!-- Модуль и урок -->
+    <string name="lesson_title">Урок %1$d. %2$s</string>
+    <string name="lesson_place">Модуль %1$d · Урок %2$d</string>
+    <string name="lesson_completed">Пройден</string>
+    <string name="lesson_current">Текущий урок</string>
+    <string name="lesson_locked">Закрыт</string>
+    <string name="lesson_tasks">Задачи</string>
+    <string name="lesson_mark_read">Урок прочитан</string>
+    <string name="lesson_done">Урок пройден!</string>
+    <string name="lesson_solve_tasks">Решите задачи, чтобы открыть следующий урок.</string>
+    <string name="action_next_lesson">Следующий урок</string>
+    <string name="action_to_lessons">К списку уроков</string>
+    <string name="action_back_to_lesson">К уроку</string>
+    <string name="example_title">Пример из урока</string>
+
+    <!-- Задача -->
+    <string name="task_title">Задача %1$d. %2$s</string>
+    <string name="task_solved">Решена</string>
+    <string name="task_statement">Условие</string>
+    <string name="task_hint">Подсказка %1$d: %2$s</string>
+    <string name="action_check">Проверить</string>
+    <string name="action_hint">Подсказка</string>
+    <string name="action_solution">Решение</string>
+    <string name="action_fix_code">Исправить код</string>
+    <string name="action_next_task">Следующая задача</string>
+    <string name="action_close">Закрыть</string>
+    <string name="solution_insert">Вставить в редактор</string>
+    <string name="solution_locked">Решение откроется после трёх неудачных проверок.</string>
+    <string name="solution_insert_note">Ваш код заменится решением. Вернуть его можно кнопкой «Отменить».</string>
+
+    <!-- Результат проверки -->
+    <string name="check_waiting_python">Python запускается…</string>
+    <string name="check_running">Проверяю: тест %1$d из %2$d…</string>
+    <string name="check_passed">Задача решена!</string>
+    <string name="check_passed_text">Все тесты пройдены: %1$d из %2$d.</string>
+    <string name="check_failed">Тест %1$d из %2$d не прошёл</string>
+    <string name="check_input">Ввод для программы:</string>
+    <string name="check_line_differs">Строка %1$d отличается.</string>
+    <string name="check_missing_line">Не хватает строки %1$d.</string>
+    <string name="check_extra_line">Лишняя строка %1$d.</string>
+    <string name="check_expected">Нужно:</string>
+    <string name="check_actual">У вас:</string>
+    <string name="check_empty_line">(пустая строка)</string>
+    <string name="check_all_output">Весь вывод программы:</string>
+    <string name="check_no_output">(программа ничего не вывела)</string>
+    <string name="check_prompts_ignored">Текст подсказок в input(\"…\") при проверке не учитывается: важно только то, что выводит print.</string>
+    <string name="check_assert_failed">Проверка не прошла.</string>
+    <string name="check_timeout">Программа работала дольше %1$d секунд. Скорее всего, где-то бесконечный цикл: проверьте условие while.</string>
+    <string name="check_too_much_output">Программа вывела слишком много текста. Возможно, print стоит внутри бесконечного цикла.</string>
+    <string name="check_python_crashed">Python аварийно завершился. Возможно, программе не хватило памяти.</string>
+
     <!-- Консоль -->
     <string name="console_input_label">Ваш ввод</string>
     <string name="console_send">Отправить</string>

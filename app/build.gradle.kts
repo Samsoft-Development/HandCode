@@ -83,6 +83,15 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    // Переходы между экранами; у каждого экрана в стеке свой ViewModel.
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+    // Прогресс ученика: что пройдено, черновики решений.
+    implementation(libs.androidx.datastore.preferences)
+    // Уроки: Markdown-текст и YAML-шапка с задачами.
+    implementation(libs.commonmark)
+    implementation(libs.snakeyaml.engine)
     // Только для тестов: в готовое приложение JUnit не попадает.
     testImplementation(libs.junit)
     // Только для отладочной сборки: нужно, чтобы Android Studio показывала превью экранов.

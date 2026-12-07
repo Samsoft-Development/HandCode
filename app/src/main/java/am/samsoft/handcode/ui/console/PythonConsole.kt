@@ -2,39 +2,56 @@ package am.samsoft.handcode.ui.console
 
 import am.samsoft.handcode.R
 import am.samsoft.handcode.python.PythonError
-import am.samsoft.handcode.python.PythonRunnerClient
-import android.content.Context
+import am.samsoft.handcode.python.PythonHost
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 /**
- * Консоль с Python: запускает программу, собирает её вывод, передаёт ввод.
- * Её держит ViewModel экрана (песочницы, а потом и урока) и вызывает [close],
- * когда экран закрыт навсегда.
+ * Консоль экрана: запускает программу в общем Python ([PythonHost]), собирает её вывод,
+ * передаёт ввод. Её держит ViewModel экрана (песочницы, урока, задачи) и вызывает [close],
+ * когда экран закрыт навсегда. [scope] — фон этого ViewModel.
  */
-class PythonConsole(context: Context) : PythonRunnerClient.Listener {
+class PythonConsole(private val python: PythonHost, scope: CoroutineScope) : PythonHost.User {
 
     private val _state = MutableStateFlow(ConsoleState())
     val state: StateFlow<ConsoleState> = _state.asStateFlow()
 
-    private val runner = PythonRunnerClient(context, this).also { it.connect() }
+    // Программа этой консоли запущена (или ждёт, пока запустится Python).
+    private var active = false
 
-    // Программа, которая ждёт, пока Python запустится.
-    private var pendingCode: String? = null
+    init {
+        scope.launch {
+            python.status.collect { status ->
+                _state.update {
+                    when (status) {
+                        PythonHost.Status.Starting -> it.copy(
+                            status = if (active) it.status else RunnerStatus.Starting,
+                        )
+                        is PythonHost.Status.Ready -> it.copy(
+                            status = if (active) it.status else RunnerStatus.Ready,
+                            pythonVersion = status.version,
+                        )
+                        is PythonHost.Status.Failed -> it.copy(
+                            status = RunnerStatus.Failed,
+                            startError = status.reason,
+                            waitingToRun = false,
+                        )
+                    }
+                }
+            }
+        }
+    }
 
     fun run(code: String) {
-        val current = _state.value
-        if (!current.canRun) return
-        _state.update { it.copy(console = emptyList(), error = null, input = "") }
-        if (current.status == RunnerStatus.Ready) {
-            _state.update { it.copy(status = RunnerStatus.Running) }
-            runner.run(code)
-        } else {
-            pendingCode = code
-            _state.update { it.copy(waitingToRun = true) }
-        }
+        if (!_state.value.canRun) return
+        active = true
+        _state.update { it.copy(console = emptyList(), error = null, input = "", waitingToRun = true) }
+        // Если Python готов, программа начнётся сразу (onStarted), иначе — как только он запустится.
+        python.run(this, code)
     }
 
     fun onInputChange(text: String) = _state.update { it.copy(input = text) }
@@ -49,53 +66,28 @@ class PythonConsole(context: Context) : PythonRunnerClient.Listener {
                 console = ConsoleLog.append(it.console, ConsoleSegment.UserInput(current.input + "\n")),
             )
         }
-        runner.sendInput(current.input)
+        python.sendInput(this, current.input)
     }
 
     fun stop() {
-        val current = _state.value
-        if (!current.canStop) return
-        if (current.waitingToRun) {
+        if (!_state.value.canStop) return
+        if (_state.value.waitingToRun) {
             // Программа ещё не началась: просто отменяем запуск.
-            pendingCode = null
-        } else {
-            runner.stop()
+            python.stop(this)
+            active = false
+            _state.update { it.copy(waitingToRun = false, status = hostStatus()) }
+            return
         }
-        _state.update {
-            it.copy(
-                status = if (current.waitingToRun) it.status else RunnerStatus.Starting,
-                waitingToRun = false,
-                input = "",
-                console = ConsoleLog.append(it.console, ConsoleSegment.Note(R.string.console_stopped)),
-            )
-        }
+        python.stop(this)
     }
 
+    /** Экран закрыт: его программа не должна работать дальше в фоне. */
     fun close() {
-        pendingCode = null
-        runner.close()
+        if (active) python.stop(this)
     }
 
-    override fun onPythonReady(version: String) {
-        val code = pendingCode
-        pendingCode = null
-        _state.update {
-            it.copy(
-                status = when {
-                    code != null -> RunnerStatus.Running
-                    it.status == RunnerStatus.Starting -> RunnerStatus.Ready
-                    else -> it.status
-                },
-                pythonVersion = version,
-                waitingToRun = false,
-            )
-        }
-        if (code != null) runner.run(code)
-    }
-
-    override fun onPythonStartFailed(reason: String) {
-        pendingCode = null
-        _state.update { it.copy(status = RunnerStatus.Failed, startError = reason, waitingToRun = false) }
+    override fun onStarted() = _state.update {
+        it.copy(status = RunnerStatus.Running, waitingToRun = false)
     }
 
     override fun onOutput(text: String, isError: Boolean) = _state.update {
@@ -104,30 +96,43 @@ class PythonConsole(context: Context) : PythonRunnerClient.Listener {
 
     override fun onInputRequested() = _state.update { it.copy(status = RunnerStatus.WaitingForInput) }
 
-    override fun onFinished(error: PythonError?) = _state.update {
-        it.copy(
-            status = RunnerStatus.Ready,
-            error = error,
-            input = "",
-            // При ошибке вместо этой строки показывается карточка с объяснением.
-            console = if (error == null) {
-                ConsoleLog.append(it.console, ConsoleSegment.Note(R.string.console_finished))
-            } else {
-                it.console
-            },
-        )
+    override fun onFinished(error: PythonError?) {
+        active = false
+        _state.update {
+            it.copy(
+                status = hostStatus(),
+                error = error,
+                input = "",
+                // При ошибке вместо этой строки показывается карточка с объяснением.
+                console = if (error == null) {
+                    ConsoleLog.append(it.console, ConsoleSegment.Note(R.string.console_finished))
+                } else {
+                    it.console
+                },
+            )
+        }
     }
 
-    override fun onPythonCrashed() = _state.update {
-        val wasRunning = it.status == RunnerStatus.Running || it.status == RunnerStatus.WaitingForInput
-        it.copy(
-            status = RunnerStatus.Starting,
-            input = "",
-            console = if (wasRunning) {
-                ConsoleLog.append(it.console, ConsoleSegment.Note(R.string.console_crashed))
-            } else {
-                it.console
-            },
-        )
+    override fun onInterrupted(reason: PythonHost.Interruption) {
+        active = false
+        val note = when (reason) {
+            PythonHost.Interruption.Crashed -> R.string.console_crashed
+            PythonHost.Interruption.Stopped, PythonHost.Interruption.Replaced -> R.string.console_stopped
+        }
+        _state.update {
+            it.copy(
+                status = hostStatus(),
+                waitingToRun = false,
+                input = "",
+                console = ConsoleLog.append(it.console, ConsoleSegment.Note(note)),
+            )
+        }
+    }
+
+    // Что показывать, когда своей программы нет: состояние самого Python.
+    private fun hostStatus(): RunnerStatus = when (python.status.value) {
+        PythonHost.Status.Starting -> RunnerStatus.Starting
+        is PythonHost.Status.Ready -> RunnerStatus.Ready
+        is PythonHost.Status.Failed -> RunnerStatus.Failed
     }
 }

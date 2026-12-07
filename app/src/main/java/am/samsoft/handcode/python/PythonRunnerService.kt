@@ -1,9 +1,14 @@
 package am.samsoft.handcode.python
 
+import am.samsoft.handcode.python.RunnerProtocol.KEY_CHECK
 import am.samsoft.handcode.python.RunnerProtocol.KEY_CODE
 import am.samsoft.handcode.python.RunnerProtocol.KEY_ERROR
+import am.samsoft.handcode.python.RunnerProtocol.KEY_INPUT
+import am.samsoft.handcode.python.RunnerProtocol.KEY_RESULT
 import am.samsoft.handcode.python.RunnerProtocol.KEY_TEXT
 import am.samsoft.handcode.python.RunnerProtocol.KEY_VERSION
+import am.samsoft.handcode.python.RunnerProtocol.MSG_CHECK
+import am.samsoft.handcode.python.RunnerProtocol.MSG_CHECK_RESULT
 import am.samsoft.handcode.python.RunnerProtocol.MSG_FINISHED
 import am.samsoft.handcode.python.RunnerProtocol.MSG_INPUT
 import am.samsoft.handcode.python.RunnerProtocol.MSG_INPUT_REQUEST
@@ -111,6 +116,12 @@ class PythonRunnerService : Service() {
                 sendReadyIfPossible()
             }
             MSG_RUN -> startRun(msg.arg1, msg.data.getString(KEY_CODE).orEmpty())
+            MSG_CHECK -> startCheck(
+                runId = msg.arg1,
+                code = msg.data.getString(KEY_CODE).orEmpty(),
+                input = msg.data.getString(KEY_INPUT).orEmpty(),
+                check = msg.data.getString(KEY_CHECK).orEmpty(),
+            )
             MSG_INPUT -> if (running && msg.arg1 == currentRunId) {
                 inputLines.offer(msg.data.getString(KEY_TEXT).orEmpty())
             }
@@ -142,6 +153,30 @@ class PythonRunnerService : Service() {
                 flushOutput()
                 running = false
                 send(MSG_FINISHED, runId) { putString(KEY_ERROR, errorJson) }
+            }
+        }
+    }
+
+    /** Проверочный запуск: вывод не идёт на экран, а возвращается целиком в конце. */
+    private fun startCheck(runId: Int, code: String, input: String, check: String) {
+        if (running || pythonVersion == null) return
+        running = true
+        currentRunId = runId
+        pythonThread.execute {
+            val result = try {
+                Python.getInstance().getModule("handcode_runner")
+                    .callAttr("check", code, input, check)
+                    .toString()
+            } catch (e: Throwable) {
+                // Сломался сам запуск, а не программа ученика.
+                JSONObject()
+                    .put("output", "")
+                    .put("error", JSONObject().put("kind", "InternalError").put("message", e.toString()).put("details", e.toString()))
+                    .toString()
+            }
+            mainHandler.post {
+                running = false
+                send(MSG_CHECK_RESULT, runId) { putString(KEY_RESULT, result) }
             }
         }
     }
