@@ -58,3 +58,11 @@ modules:
       - return
       - scope
       - toolkit
+  - id: drawing
+    title: Рисование
+    lessons:
+      - canvas
+      - colors
+      - pen
+      - loops
+      - pattern
