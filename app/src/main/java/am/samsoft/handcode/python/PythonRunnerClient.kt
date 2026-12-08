@@ -10,6 +10,7 @@ import am.samsoft.handcode.python.RunnerProtocol.KEY_TEXT
 import am.samsoft.handcode.python.RunnerProtocol.KEY_VERSION
 import am.samsoft.handcode.python.RunnerProtocol.MSG_CHECK
 import am.samsoft.handcode.python.RunnerProtocol.MSG_CHECK_RESULT
+import am.samsoft.handcode.python.RunnerProtocol.MSG_DRAW
 import am.samsoft.handcode.python.RunnerProtocol.MSG_FINISHED
 import am.samsoft.handcode.python.RunnerProtocol.MSG_INPUT
 import am.samsoft.handcode.python.RunnerProtocol.MSG_INPUT_REQUEST
@@ -42,6 +43,9 @@ class PythonRunnerClient(context: Context, private val listener: Listener) {
         fun onPythonReady(version: String)
         fun onPythonStartFailed(reason: String)
         fun onOutput(text: String, isError: Boolean)
+
+        /** Программа нарисовала фигуры: [shapes] — пачка в формате draw._encode, через [DrawingBuffer.RECORD]. */
+        fun onDraw(shapes: String)
         fun onInputRequested()
         fun onFinished(error: PythonError?)
 
@@ -190,6 +194,7 @@ class PythonRunnerClient(context: Context, private val listener: Listener) {
             MSG_OUTPUT -> if (current) {
                 listener.onOutput(msg.data.getString(KEY_TEXT).orEmpty(), isError = msg.arg2 == 1)
             }
+            MSG_DRAW -> if (current) listener.onDraw(msg.data.getString(KEY_TEXT).orEmpty())
             MSG_INPUT_REQUEST -> if (current) listener.onInputRequested()
             MSG_FINISHED -> if (current) {
                 running = false

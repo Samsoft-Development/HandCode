@@ -10,6 +10,7 @@ import am.samsoft.handcode.python.RunnerProtocol.KEY_TEXT
 import am.samsoft.handcode.python.RunnerProtocol.KEY_VERSION
 import am.samsoft.handcode.python.RunnerProtocol.MSG_CHECK
 import am.samsoft.handcode.python.RunnerProtocol.MSG_CHECK_RESULT
+import am.samsoft.handcode.python.RunnerProtocol.MSG_DRAW
 import am.samsoft.handcode.python.RunnerProtocol.MSG_FINISHED
 import am.samsoft.handcode.python.RunnerProtocol.MSG_INPUT
 import am.samsoft.handcode.python.RunnerProtocol.MSG_INPUT_REQUEST
@@ -54,8 +55,9 @@ class PythonRunnerService : Service() {
     }
 
     private val output = OutputBuffer()
+    private val drawing = DrawingBuffer()
     private val inputLines = LinkedBlockingQueue<String>()
-    private val bridge = PythonBridge(output, inputLines) {
+    private val bridge = PythonBridge(output, drawing, inputLines) {
         // Сначала отправляем всё напечатанное (например, вопрос из input("Имя? ")), потом просьбу о вводе.
         mainHandler.post {
             flushOutput()
@@ -69,7 +71,7 @@ class PythonRunnerService : Service() {
     private var currentRunId = 0
     private var running = false
 
-    // Отправляет накопленный вывод в приложение раз в FLUSH_INTERVAL_MS, пока идёт программа.
+    // Отправляет накопленный вывод и рисунок в приложение раз в FLUSH_INTERVAL_MS, пока идёт программа.
     private val flushTicker = object : Runnable {
         override fun run() {
             flushOutput()
@@ -203,6 +205,9 @@ class PythonRunnerService : Service() {
             for (part in chunk.text.chunked(MAX_MESSAGE_CHARS)) {
                 send(MSG_OUTPUT, currentRunId, if (chunk.isError) 1 else 0) { putString(KEY_TEXT, part) }
             }
+        }
+        for (batch in DrawingBuffer.batches(drawing.drain(), MAX_MESSAGE_CHARS)) {
+            send(MSG_DRAW, currentRunId) { putString(KEY_TEXT, batch) }
         }
     }
 

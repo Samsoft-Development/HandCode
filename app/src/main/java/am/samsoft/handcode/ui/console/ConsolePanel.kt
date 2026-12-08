@@ -1,9 +1,12 @@
 package am.samsoft.handcode.ui.console
 
 import am.samsoft.handcode.R
+import am.samsoft.handcode.draw.Drawing
+import am.samsoft.handcode.draw.Shape
 import am.samsoft.handcode.editor.CodeKeyboard
 import am.samsoft.handcode.python.ErrorExplainer
 import am.samsoft.handcode.python.PythonError
+import am.samsoft.handcode.ui.draw.DrawingPanel
 import am.samsoft.handcode.ui.theme.HandCodeTheme
 import am.samsoft.handcode.ui.theme.codeTextStyle
 import androidx.compose.foundation.background
@@ -41,8 +44,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 /**
- * Консоль: что вывела программа, карточка ошибки и поле ввода для input().
- * [onGoToLine] — показать строку с ошибкой в коде (номер строки с единицы).
+ * Консоль: рисунок программы (если она рисовала), что она вывела, карточка ошибки
+ * и поле ввода для input(). [onGoToLine] — показать строку с ошибкой в коде (номер строки с единицы).
  */
 @Composable
 fun ConsolePanel(
@@ -53,6 +56,8 @@ fun ConsolePanel(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Рисунку — больше места, чем тексту: он квадратный, и мелкие детали должны быть видны.
+        state.drawing?.let { DrawingPanel(it, Modifier.weight(1.4f).fillMaxWidth()) }
         ConsoleOutput(state, onGoToLine, Modifier.weight(1f).fillMaxWidth())
         if (state.status == RunnerStatus.WaitingForInput) {
             InputRow(state.input, onInputChange, onSubmitInput)
@@ -204,6 +209,12 @@ private fun ConsolePanelPreview() {
                 status = RunnerStatus.Ready,
                 pythonVersion = "3.11",
                 console = listOf(ConsoleSegment.Output("Привет\n", isError = false)),
+                drawing = Drawing(
+                    shapes = listOf(
+                        Shape.Circle(0f, 0f, 80f, color = 0xFF0000, fill = 0xFFFF00, width = 3f),
+                        Shape.Line(-150f, -150f, 150f, 150f, color = 0x0000FF, width = 2f),
+                    ),
+                ),
                 error = PythonError(
                     kind = "NameError",
                     message = "name 'nmae' is not defined",

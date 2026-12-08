@@ -8,12 +8,17 @@ sys.stderr и sys.stdin так, чтобы print() отдавал текст в 
 Проверка задачи (check) запускает программу без экрана: ввод берётся из теста,
 вывод собирается в строку, и Kotlin сравнивает его с ожидаемым.
 
+Модуль рисования draw перед каждым запуском загружается заново. При обычном запуске
+его фигуры уходят в Kotlin и рисуются на экране, при проверке — собираются в список
+_drawing, который видит проверочный код задачи.
+
 Этот модуль выполняется в отдельном процессе Android. Остановить зависшую
 программу просто: Kotlin завершает весь процесс.
 """
 
 import builtins
 import difflib
+import importlib
 import io
 import json
 import random
@@ -29,6 +34,20 @@ SETUP = "<setup>"
 # Сколько символов программа может вывести при проверке. Бесконечный print в цикле
 # иначе съел бы всю память слабого телефона раньше, чем сработает ограничение времени.
 CHECK_OUTPUT_LIMIT = 100_000
+# Сколько фигур программа может нарисовать при проверке — по той же причине.
+CHECK_SHAPES_LIMIT = 100_000
+
+
+def _fresh_draw(sink):
+    """Загружает модуль draw заново и направляет его фигуры в sink.
+
+    Заново — чтобы цвет и перо не перешли из прошлого запуска и чтобы ошибка вроде
+    draw.color = "red" (вместо draw.color("red")) не сломала следующие программы.
+    """
+    sys.modules.pop("draw", None)
+    module = importlib.import_module("draw")
+    module._sink = sink
+    return module
 
 
 class _Output(io.TextIOBase):
@@ -96,6 +115,8 @@ def run(code, bridge):
     sys.stdout = _Output(bridge, False)
     sys.stderr = _Output(bridge, True)
     sys.stdin = _Input(bridge)
+    draw = _fresh_draw(None)
+    draw._sink = lambda shape: bridge.draw(draw._encode(shape))
     # Каждый запуск — с чистого листа: свои глобальные переменные, как у отдельного файла.
     namespace = {"__name__": "__main__", "__builtins__": builtins}
     try:
@@ -108,6 +129,7 @@ def run(code, bridge):
         return json.dumps(_describe(error, code, namespace), ensure_ascii=False)
     finally:
         sys.stdout, sys.stderr, sys.stdin = saved
+        draw._sink = None
     return ""
 
 
@@ -193,6 +215,15 @@ def _check(code, input_text, check_code, setup_code):
             raise EOFError("EOF when reading a line")
         return line.removesuffix("\n")
 
+    shapes = []
+
+    def _collect(shape):
+        if len(shapes) >= CHECK_SHAPES_LIMIT:
+            raise _OutputLimit()
+        shapes.append(shape)
+
+    draw = _fresh_draw(_collect)
+
     own_builtins = dict(builtins.__dict__)
     own_builtins["input"] = _input
     namespace = {"__name__": "__main__", "__builtins__": own_builtins}
@@ -210,8 +241,10 @@ def _check(code, input_text, check_code, setup_code):
         except SystemExit:
             pass
         if str(check_code).strip():
-            # Проверке доступен и весь вывод программы: assert len(_output.splitlines()) >= 3.
+            # Проверке доступен и весь вывод программы: assert len(_output.splitlines()) >= 3,
+            # и всё, что она нарисовала: фигуры-словари модуля draw (см. draw.py).
             namespace["_output"] = output.getvalue()
+            namespace["_drawing"] = shapes
             try:
                 exec(compile(str(check_code), CHECK, "exec"), namespace)
             except AssertionError as failed:
@@ -223,6 +256,7 @@ def _check(code, input_text, check_code, setup_code):
         result["error"] = _describe(error, code, namespace)
     finally:
         sys.stdout, sys.stderr, sys.stdin = saved
+        draw._sink = None
     # Слишком большой вывод не отправляем: он не нужен, а сообщение между процессами ограничено.
     if not result["outputLimit"]:
         result["output"] = output.getvalue()

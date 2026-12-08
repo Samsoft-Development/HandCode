@@ -109,4 +109,25 @@ class ErrorExplainerTest {
         assertEquals(R.string.error_title_other, result.title)
         assertEquals("OverflowError", result.titleArg)
     }
+
+    // Тексты ошибок модуля draw — из app/src/main/python/draw.py.
+    @Test
+    fun drawUnknownColor() {
+        val result = explain("ValueError", "unknown color: 'redd'")
+        assertEquals(R.string.error_title_color, result.title)
+        assertEquals("'redd'", result.titleArg)
+        assertEquals(R.string.error_hint_color, result.hint)
+    }
+
+    @Test
+    fun drawNeedsANumber() {
+        val result = explain("TypeError", "forward(): distance must be a number, not str '10'")
+        assertEquals(R.string.error_hint_type_draw_number, result.hint)
+    }
+
+    @Test
+    fun drawColorNotText() {
+        val result = explain("TypeError", "color(): color must be a string like 'red' or '#ff8800', not int 5")
+        assertEquals(R.string.error_hint_type_draw_color, result.hint)
+    }
 }

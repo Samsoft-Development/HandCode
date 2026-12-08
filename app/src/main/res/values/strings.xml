@@ -110,6 +110,10 @@
     <string name="console_stopped">Программа остановлена.</string>
     <string name="console_crashed">Python аварийно завершился. Запускаю его заново…</string>
 
+    <!-- Рисунок программы (модуль draw) -->
+    <string name="drawing_description">Рисунок программы: фигур — %1$d</string>
+    <string name="drawing_truncated">Фигур больше %1$d: остальные не показаны. Возможно, рисование стоит внутри бесконечного цикла.</string>
+
     <!-- Состояние Python -->
     <string name="status_starting">Python запускается…</string>
     <string name="status_ready">Python %1$s готов</string>
@@ -152,9 +156,13 @@
     <string name="error_hint_type_concat">Нельзя сложить текст и число. Превратите число в текст: str(число), или текст в число: int(текст).</string>
     <string name="error_hint_type_arguments">Функция получила не столько значений, сколько ожидала. Проверьте, что передаёте ей в скобках.</string>
     <string name="error_hint_type_not_callable">Это не функция, поэтому её нельзя вызвать скобками.</string>
+    <string name="error_hint_type_draw_number">Здесь нужно число. Если оно пришло из input(), сначала превратите текст в число: int(текст) или float(текст).</string>
+    <string name="error_hint_type_draw_color">Цвет пишут как текст в кавычках: draw.color(\"red\").</string>
     <string name="error_hint_type_generic">Эта операция не работает с такими данными. Проверьте, где у вас текст, а где число.</string>
 
     <string name="error_title_value">Неподходящее значение</string>
+    <string name="error_title_color">Такого цвета я не знаю: %1$s</string>
+    <string name="error_hint_color">Цвет называют по-английски в кавычках: \"red\", \"green\", \"blue\", \"yellow\", \"black\", \"white\"… Или кодом: \"#ff8800\".</string>
     <string name="error_hint_value_int">Текст %1$s не получилось превратить в целое число. Проверьте, что введены только цифры.</string>
     <string name="error_hint_value_float">Текст %1$s не получилось превратить в число. Дробную часть пишут через точку: 2.5.</string>
     <string name="error_hint_value_generic">Значение подходящего типа, но не подходит по смыслу.</string>

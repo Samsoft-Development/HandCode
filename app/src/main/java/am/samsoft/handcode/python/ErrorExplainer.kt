@@ -92,6 +92,9 @@ object ErrorExplainer {
             ("unsupported operand type" in message && "'str'" in message) -> R.string.error_hint_type_concat
         "positional argument" in message || "keyword argument" in message -> R.string.error_hint_type_arguments
         "is not callable" in message -> R.string.error_hint_type_not_callable
+        // Ошибки модуля draw (см. draw.py): цвет не текстом и текст вместо числа.
+        "color must be a string" in message -> R.string.error_hint_type_draw_color
+        "must be a number" in message -> R.string.error_hint_type_draw_number
         else -> R.string.error_hint_type_generic
     }
 
@@ -103,6 +106,9 @@ object ErrorExplainer {
                 ErrorExplanation(R.string.error_title_value, R.string.error_hint_value_int, hintArg = value)
             message.startsWith("could not convert string to float") ->
                 ErrorExplanation(R.string.error_title_value, R.string.error_hint_value_float, hintArg = value)
+            // Модуль draw: draw.color("redd").
+            message.startsWith("unknown color") ->
+                ErrorExplanation(R.string.error_title_color, R.string.error_hint_color, titleArg = value)
             else -> ErrorExplanation(R.string.error_title_value, R.string.error_hint_value_generic)
         }
     }

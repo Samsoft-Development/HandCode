@@ -1,6 +1,7 @@
 package am.samsoft.handcode.ui.console
 
 import am.samsoft.handcode.R
+import am.samsoft.handcode.draw.Drawing
 import am.samsoft.handcode.python.PythonError
 import am.samsoft.handcode.python.PythonHost
 import kotlinx.coroutines.CoroutineScope
@@ -49,7 +50,7 @@ class PythonConsole(private val python: PythonHost, scope: CoroutineScope) : Pyt
     fun run(code: String) {
         if (!_state.value.canRun) return
         active = true
-        _state.update { it.copy(console = emptyList(), error = null, input = "", waitingToRun = true) }
+        _state.update { it.copy(console = emptyList(), error = null, input = "", waitingToRun = true, drawing = null) }
         // Если Python готов, программа начнётся сразу (onStarted), иначе — как только он запустится.
         python.run(this, code)
     }
@@ -92,6 +93,10 @@ class PythonConsole(private val python: PythonHost, scope: CoroutineScope) : Pyt
 
     override fun onOutput(text: String, isError: Boolean) = _state.update {
         it.copy(console = ConsoleLog.append(it.console, ConsoleSegment.Output(text, isError)))
+    }
+
+    override fun onDraw(shapes: String) = _state.update {
+        it.copy(drawing = (it.drawing ?: Drawing()).withBatch(shapes))
     }
 
     override fun onInputRequested() = _state.update { it.copy(status = RunnerStatus.WaitingForInput) }

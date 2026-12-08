@@ -42,6 +42,9 @@ class PythonHost(context: Context) : PythonRunnerClient.Listener {
         /** Программа действительно началась (если Python запускался, это бывает не сразу). */
         fun onStarted() {}
         fun onOutput(text: String, isError: Boolean) {}
+
+        /** Программа нарисовала фигуры (см. [PythonRunnerClient.Listener.onDraw]). */
+        fun onDraw(shapes: String) {}
         fun onInputRequested() {}
         fun onFinished(error: PythonError?) {}
         fun onCheckFinished(result: CheckRun) {}
@@ -137,6 +140,10 @@ class PythonHost(context: Context) : PythonRunnerClient.Listener {
 
     override fun onOutput(text: String, isError: Boolean) {
         owner?.onOutput(text, isError)
+    }
+
+    override fun onDraw(shapes: String) {
+        owner?.onDraw(shapes)
     }
 
     override fun onInputRequested() {

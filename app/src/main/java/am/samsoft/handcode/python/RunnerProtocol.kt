@@ -42,6 +42,12 @@ internal object RunnerProtocol {
     /** Проверочный запуск завершился. arg1 — номер запуска, KEY_RESULT — JSON (см. handcode_runner.check). */
     const val MSG_CHECK_RESULT = 15
 
+    /**
+     * Программа нарисовала фигуры модуля draw. arg1 — номер запуска,
+     * KEY_TEXT — фигуры, разделённые [DrawingBuffer.RECORD] (см. draw._encode).
+     */
+    const val MSG_DRAW = 16
+
     const val KEY_CODE = "code"
     const val KEY_TEXT = "text"
     const val KEY_VERSION = "version"
