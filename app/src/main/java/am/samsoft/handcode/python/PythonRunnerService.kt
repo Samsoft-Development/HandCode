@@ -19,6 +19,7 @@ import am.samsoft.handcode.python.RunnerProtocol.MSG_READY
 import am.samsoft.handcode.python.RunnerProtocol.MSG_REGISTER
 import am.samsoft.handcode.python.RunnerProtocol.MSG_RUN
 import am.samsoft.handcode.python.RunnerProtocol.MSG_START_FAILED
+import am.samsoft.handcode.sandbox.SandboxFiles
 import android.app.Service
 import android.content.Intent
 import android.os.Bundle
@@ -32,6 +33,7 @@ import android.os.RemoteException
 import com.chaquo.python.Python
 import com.chaquo.python.android.AndroidPlatform
 import org.json.JSONObject
+import java.io.File
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.LinkedBlockingQueue
@@ -98,7 +100,14 @@ class PythonRunnerService : Service() {
             if (!Python.isStarted()) {
                 Python.start(AndroidPlatform(applicationContext))
             }
-            val version = Python.getInstance().getModule("platform")
+            val python = Python.getInstance()
+            // Файлы программ: обычный запуск — в папке песочницы, проверки задач — во временной папке.
+            python.getModule("handcode_runner").callAttr(
+                "configure",
+                File(filesDir, SandboxFiles.FOLDER).path,
+                File(cacheDir, CHECK_FOLDER).path,
+            )
+            val version = python.getModule("platform")
                 .callAttr("python_version").toString()
             mainHandler.post {
                 pythonVersion = version
@@ -227,5 +236,7 @@ class PythonRunnerService : Service() {
         const val FLUSH_INTERVAL_MS = 100L
         // Обычно весь вывод за один такт помещается в одно сообщение (см. OutputBuffer.DEFAULT_LIMIT).
         const val MAX_MESSAGE_CHARS = 32 * 1024
+        // Временная папка проверок задач (внутри кэша приложения).
+        const val CHECK_FOLDER = "check"
     }
 }

@@ -5,6 +5,7 @@ import am.samsoft.handcode.sandbox.SandboxFiles
 import am.samsoft.handcode.sandbox.SandboxFiles.NameCheck
 import android.text.format.DateFormat
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -44,13 +47,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import java.util.Date
 
-/** Список своих программ: открыть, создать, переименовать, удалить. */
+/** Список своих файлов — программ и текстовых: открыть, создать, переименовать, удалить. */
 @Composable
 fun ColumnScope.FilesPane(
     state: SandboxUiState,
     onBack: () -> Unit,
     onOpen: (String) -> Unit,
-    onNew: () -> Unit,
+    /** Создать файл: true — текстовый, false — программу. */
+    onNew: (text: Boolean) -> Unit,
     onCheckName: (input: String, current: String) -> NameCheck,
     onRename: (from: String, input: String) -> Unit,
     onDelete: (String) -> Unit,
@@ -74,10 +78,30 @@ fun ColumnScope.FilesPane(
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.weight(1f),
         )
-        Button(onClick = onNew) {
-            Icon(painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.action_new_file))
+        // Кнопка «Создать» спрашивает, что нужно: программа или текстовый файл.
+        Box {
+            var choosing by remember { mutableStateOf(false) }
+            Button(onClick = { choosing = true }) {
+                Icon(painterResource(R.drawable.ic_add), contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.action_new_file))
+            }
+            DropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.action_new_program)) },
+                    onClick = {
+                        choosing = false
+                        onNew(false)
+                    },
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.action_new_text)) },
+                    onClick = {
+                        choosing = false
+                        onNew(true)
+                    },
+                )
+            }
         }
     }
     HorizontalDivider()
@@ -171,7 +195,7 @@ private fun RenameDialog(
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var input by rememberSaveable { mutableStateOf(name.removeSuffix(SandboxFiles.EXTENSION)) }
+    var input by rememberSaveable { mutableStateOf(SandboxFiles.baseName(name)) }
     val check = onCheck(input)
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
@@ -183,7 +207,8 @@ private fun RenameDialog(
                 value = input,
                 onValueChange = { input = it },
                 label = { Text(stringResource(R.string.rename_label)) },
-                suffix = { Text(SandboxFiles.EXTENSION) },
+                // Расширение при переименовании не меняется: программа остаётся программой.
+                suffix = { Text(SandboxFiles.extensionOf(name) ?: SandboxFiles.EXTENSION) },
                 singleLine = true,
                 isError = check !is NameCheck.Ok,
                 supportingText = {

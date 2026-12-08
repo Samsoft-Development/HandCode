@@ -29,21 +29,24 @@ data class SandboxUiState(
     val fileName: String = "",
     val files: List<SandboxFiles.Entry> = emptyList(),
     val saveFailed: Boolean = false,
-    /** Нужно поставить курсор в редактор (после «Показать строку» или «Новая»). */
+    /** Нужно поставить курсор в редактор (после «Показать строку» или «Создать»). */
     val focusEditor: Boolean = false,
-)
+) {
+    /** Открыта программа (.py), а не текстовый файл: её можно запустить. */
+    val isProgram: Boolean get() = SandboxFiles.isProgram(fileName)
+}
 
 /**
- * Песочница: открытая программа, её автосохранение и запуск.
- * Код сохраняется сам — через секунду после правки и при сворачивании приложения.
+ * Песочница: открытый файл (программа или текстовый), его автосохранение и запуск.
+ * Текст сохраняется сам — через секунду после правки и при сворачивании приложения.
  */
 class SandboxViewModel(application: Application) : AndroidViewModel(application) {
 
-    /** Текст программы в редакторе. Живёт здесь, чтобы пережить поворот экрана. */
+    /** Текст открытого файла в редакторе. Живёт здесь, чтобы пережить поворот экрана. */
     val editor = TextFieldState()
     val console = PythonConsole((application as HandCodeApp).python, viewModelScope)
 
-    private val files = SandboxFiles(File(application.filesDir, "sandbox"))
+    private val files = SandboxFiles(File(application.filesDir, SandboxFiles.FOLDER))
     private val _state = MutableStateFlow(SandboxUiState())
     val state: StateFlow<SandboxUiState> = _state.asStateFlow()
 
@@ -52,8 +55,9 @@ class SandboxViewModel(application: Application) : AndroidViewModel(application)
     private var saveJob: Job? = null
 
     init {
+        // Открываем последнюю программу, а не текстовый файл, который она, может быть, только что записала.
         val name = try {
-            files.list().firstOrNull()?.name ?: createFile(application.getString(R.string.sandbox_starter_code))
+            lastProgram() ?: createFile(application.getString(R.string.sandbox_starter_code))
         } catch (_: IOException) {
             _state.update { it.copy(saveFailed = true) }
             null
@@ -67,6 +71,7 @@ class SandboxViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun run() {
+        if (!_state.value.isProgram) return
         saveNow()
         _state.update { it.copy(mode = SandboxMode.Console) }
         console.run(editor.text.toString())
@@ -99,10 +104,11 @@ class SandboxViewModel(application: Application) : AndroidViewModel(application)
         _state.update { it.copy(mode = SandboxMode.Editor) }
     }
 
-    fun newFile() {
+    /** Новый пустой файл: программа или, если [text], текстовый файл. */
+    fun newFile(text: Boolean = false) {
         saveNow()
         try {
-            load(createFile(""))
+            load(if (text) createTextFile() else createFile(""))
         } catch (_: IOException) {
             _state.update { it.copy(saveFailed = true) }
             return
@@ -125,9 +131,9 @@ class SandboxViewModel(application: Application) : AndroidViewModel(application)
     fun delete(name: String) {
         files.delete(name)
         if (name == _state.value.fileName) {
-            // Открытую программу удалили: открываем другую или создаём пустую.
+            // Открытый файл удалили: открываем последнюю программу или создаём пустую.
             saveJob?.cancel()
-            val next = files.list().firstOrNull()?.name
+            val next = lastProgram()
                 ?: try {
                     createFile("")
                 } catch (_: IOException) {
@@ -170,6 +176,14 @@ class SandboxViewModel(application: Application) : AndroidViewModel(application)
 
     private fun createFile(text: String): String =
         files.create(getApplication<Application>().getString(R.string.sandbox_default_name), text)
+
+    private fun createTextFile(): String = files.create(
+        getApplication<Application>().getString(R.string.sandbox_default_text_name),
+        "",
+        SandboxFiles.TEXT_EXTENSION,
+    )
+
+    private fun lastProgram(): String? = files.list().firstOrNull { it.isProgram }?.name
 
     private fun load(name: String) {
         val text = files.read(name)

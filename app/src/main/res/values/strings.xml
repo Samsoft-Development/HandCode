@@ -4,9 +4,10 @@
 
     <!-- Песочница. %1$s — место для текста, его подставляет код; \n — перевод строки. -->
     <string name="sandbox_default_name">программа</string>
+    <string name="sandbox_default_text_name">текст</string>
     <string name="sandbox_starter_code"># Здесь можно писать свою программу.\n# Нажмите «Запустить», чтобы её выполнить.\nprint(\"Привет!\")\n</string>
-    <string name="sandbox_save_failed">Не удалось сохранить программу. Проверьте, есть ли свободное место на телефоне.</string>
-    <string name="action_files">Мои программы</string>
+    <string name="sandbox_save_failed">Не удалось сохранить файл. Проверьте, есть ли свободное место на телефоне.</string>
+    <string name="action_files">Мои файлы</string>
     <string name="action_undo">Отменить</string>
     <string name="action_redo">Повторить</string>
     <string name="action_run">Запустить</string>
@@ -14,27 +15,29 @@
     <string name="action_stop">Стоп</string>
     <string name="action_back_to_code">К коду</string>
     <string name="action_back">Назад</string>
-    <string name="action_new_file">Новая</string>
+    <string name="action_new_file">Создать</string>
+    <string name="action_new_program">Программу (.py)</string>
+    <string name="action_new_text">Текстовый файл (.txt)</string>
     <string name="action_rename">Переименовать</string>
     <string name="action_delete">Удалить</string>
     <string name="action_cancel">Отмена</string>
     <string name="action_save">Сохранить</string>
     <string name="symbol_tab">Отступ: 4 пробела</string>
 
-    <!-- Список программ -->
-    <string name="files_title">Мои программы</string>
-    <string name="files_current">открыта сейчас</string>
+    <!-- Список файлов: программы .py и текстовые файлы .txt -->
+    <string name="files_title">Мои файлы</string>
+    <string name="files_current">открыт сейчас</string>
     <string name="changed_just_now">только что</string>
     <string name="changed_minutes_ago">%1$d мин назад</string>
     <string name="changed_today">сегодня, %1$s</string>
     <string name="changed_yesterday">вчера, %1$s</string>
-    <string name="rename_title">Переименовать программу</string>
+    <string name="rename_title">Переименовать файл</string>
     <string name="rename_label">Имя</string>
     <string name="name_error_empty">Введите имя.</string>
     <string name="name_error_invalid">Имя не должно начинаться с точки и содержать символы / \\ : * ? \" &lt; &gt; |</string>
-    <string name="name_error_exists">Программа с таким именем уже есть.</string>
+    <string name="name_error_exists">Файл с таким именем уже есть.</string>
     <string name="delete_title">Удалить «%1$s»?</string>
-    <string name="delete_text">Удалённую программу нельзя будет вернуть.</string>
+    <string name="delete_text">Удалённый файл нельзя будет вернуть.</string>
 
     <!-- Главная -->
     <string name="home_subtitle">Python с нуля — прямо на телефоне</string>

@@ -66,3 +66,20 @@ modules:
       - pen
       - loops
       - pattern
+  - id: dicts
+    title: Словари
+    lessons:
+      - dict
+      - methods
+      - loop
+      - count
+      - sets
+      - phonebook
+  - id: files
+    title: Файлы и ошибки
+    lessons:
+      - try
+      - raise
+      - write
+      - read
+      - diary

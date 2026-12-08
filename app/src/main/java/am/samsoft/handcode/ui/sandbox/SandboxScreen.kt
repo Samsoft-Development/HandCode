@@ -139,8 +139,11 @@ private fun ColumnScope.EditorPane(
             Icon(painterResource(R.drawable.ic_redo), contentDescription = stringResource(R.string.action_redo))
         }
         // Круглая кнопка со значком: на узком экране рядом остаётся место для имени программы.
-        FilledIconButton(onClick = onRun, modifier = Modifier.padding(end = 4.dp)) {
-            Icon(painterResource(R.drawable.ic_play), contentDescription = stringResource(R.string.action_run))
+        // Текстовый файл не запускают: его пишут и читают программы.
+        if (state.isProgram) {
+            FilledIconButton(onClick = onRun, modifier = Modifier.padding(end = 4.dp)) {
+                Icon(painterResource(R.drawable.ic_play), contentDescription = stringResource(R.string.action_run))
+            }
         }
     }
     if (state.saveFailed) {
@@ -153,6 +156,6 @@ private fun ColumnScope.EditorPane(
     }
     HorizontalDivider()
     // Редактор занимает всё место между верхней строкой и строкой символов.
-    CodeEditor(editor, Modifier.fillMaxWidth().weight(1f), focusRequester)
+    CodeEditor(editor, Modifier.fillMaxWidth().weight(1f), focusRequester, python = state.isProgram)
     SymbolBar(onInsert = { editor.insertAtCursor(it) })
 }

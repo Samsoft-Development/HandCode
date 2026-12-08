@@ -72,6 +72,8 @@ fun CodeEditor(
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester = remember { FocusRequester() },
     fontSize: TextUnit = LocalCodeFontSize.current,
+    /** false — обычный текст (файл .txt): без подсветки Python и без автоотступов. */
+    python: Boolean = true,
 ) {
     val colors = CodeColors.current()
     val textStyle = TextStyle(
@@ -107,13 +109,13 @@ fun CodeEditor(
     BasicTextField(
         state = state,
         modifier = modifier.focusRequester(focusRequester),
-        inputTransformation = inputTransformation,
+        inputTransformation = if (python) inputTransformation else null,
         textStyle = textStyle,
         keyboardOptions = CodeKeyboard,
         lineLimits = TextFieldLineLimits.MultiLine(),
         onTextLayout = { getResult -> layout.get = getResult },
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-        outputTransformation = highlighting,
+        outputTransformation = if (python) highlighting else null,
         scrollState = scrollState,
         decorator = { innerTextField ->
             Row(Modifier.fillMaxSize()) {

@@ -12,6 +12,11 @@ sys.stderr и sys.stdin так, чтобы print() отдавал текст в 
 его фигуры уходят в Kotlin и рисуются на экране, при проверке — собираются в список
 _drawing, который видит проверочный код задачи.
 
+Файлы. Обычный запуск идёт в папке песочницы: open("дневник.txt", "w") создаёт файл
+рядом с программами ученика, и он остаётся до следующего запуска. Проверка задачи идёт
+в своей временной папке, которую стираем до и после: тесты не видят файлов друг друга
+и не засоряют песочницу. Папки задаёт Kotlin через configure().
+
 Этот модуль выполняется в отдельном процессе Android. Остановить зависшую
 программу просто: Kotlin завершает весь процесс.
 """
@@ -21,7 +26,9 @@ import difflib
 import importlib
 import io
 import json
+import os
 import random
+import shutil
 import sys
 import traceback
 
@@ -36,6 +43,31 @@ SETUP = "<setup>"
 CHECK_OUTPUT_LIMIT = 100_000
 # Сколько фигур программа может нарисовать при проверке — по той же причине.
 CHECK_SHAPES_LIMIT = 100_000
+
+# Рабочая папка обычного запуска (песочница) и временная папка проверок.
+# None — папки не заданы (например, в тестах на компьютере): работаем там, где запущены.
+_home = None
+_scratch = None
+
+
+def configure(home, scratch):
+    """Задаёт папки для файлов программ. Kotlin вызывает это один раз при старте Python."""
+    global _home, _scratch
+    _home = str(home)
+    _scratch = str(scratch)
+
+
+def _enter_home():
+    """Делает папку песочницы текущей: относительные имена файлов отсчитываются от неё."""
+    if _home is not None:
+        os.makedirs(_home, exist_ok=True)
+        os.chdir(_home)
+
+
+def _clear_scratch():
+    """Стирает временную папку проверок и создаёт её пустой."""
+    shutil.rmtree(_scratch, ignore_errors=True)
+    os.makedirs(_scratch, exist_ok=True)
 
 
 def _fresh_draw(sink):
@@ -111,6 +143,8 @@ class _Input(io.TextIOBase):
 
 def run(code, bridge):
     """Выполняет программу. Возвращает "" при успехе или JSON с описанием ошибки."""
+    # Каждый запуск начинается в папке песочницы, даже если прошлая программа сменила её через os.chdir.
+    _enter_home()
     saved = sys.stdout, sys.stderr, sys.stdin
     sys.stdout = _Output(bridge, False)
     sys.stderr = _Output(bridge, True)
@@ -185,11 +219,18 @@ def check(code, input_text, check_code, setup_code=""):
     # в этом же процессе потом работают песочница и другие тесты.
     saved_random = dict(vars(random))
     saved_random_state = random.getstate()
+    # Каждый тест — в пустой временной папке: файлы из setup и программы видны только ему.
+    if _scratch is not None:
+        _clear_scratch()
+        os.chdir(_scratch)
     try:
         return _check(code, input_text, check_code, setup_code)
     finally:
         _restore_module(random, saved_random)
         random.setstate(saved_random_state)
+        if _scratch is not None:
+            _enter_home()
+            shutil.rmtree(_scratch, ignore_errors=True)
 
 
 def _restore_module(module, saved):

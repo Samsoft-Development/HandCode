@@ -54,10 +54,43 @@ class SandboxFilesTest {
     }
 
     @Test
-    fun onlyPythonFilesAreListed() {
+    fun programsAndTextFilesAreListed() {
         files.write("a.py", "")
         File(dir, "notes.txt").writeText("")
-        assertEquals(listOf("a.py"), files.list().map { it.name })
+        // Остальное песочница не показывает: картинки, скрытые и временные файлы.
+        File(dir, "picture.png").writeText("")
+        File(dir, ".hidden.txt").writeText("")
+        File(dir, "b.py.tmp").writeText("")
+        File(dir, ".txt").writeText("")
+        val listed = files.list()
+        assertEquals(setOf("a.py", "notes.txt"), listed.map { it.name }.toSet())
+        assertEquals(listOf(true, false), listed.sortedBy { it.name }.map { it.isProgram })
+    }
+
+    @Test
+    fun createTextFile() {
+        assertEquals("текст.txt", files.create("текст", "", SandboxFiles.TEXT_EXTENSION))
+        assertEquals("текст_2.txt", files.create("текст", "", SandboxFiles.TEXT_EXTENSION))
+        // Программа с тем же именем не мешает: это другой файл.
+        assertEquals("текст.py", files.create("текст", ""))
+    }
+
+    @Test
+    fun renameKeepsExtension() {
+        files.write("дневник.txt", "")
+        assertEquals(NameCheck.Ok("записи.txt"), files.checkName("записи", current = "дневник.txt"))
+        assertEquals(NameCheck.Ok("записи.txt"), files.checkName("записи.TXT", current = "дневник.txt"))
+        assertEquals(NameCheck.Ok("игра.py"), files.checkName("игра", current = "дневник.py"))
+    }
+
+    @Test
+    fun extensionAndBaseName() {
+        assertEquals(".py", SandboxFiles.extensionOf("игра.py"))
+        assertEquals(".txt", SandboxFiles.extensionOf("Notes.TXT"))
+        assertEquals(null, SandboxFiles.extensionOf("picture.png"))
+        assertEquals("Notes", SandboxFiles.baseName("Notes.TXT"))
+        assertTrue(SandboxFiles.isProgram("игра.py"))
+        assertFalse(SandboxFiles.isProgram("игра.txt"))
     }
 
     @Test
