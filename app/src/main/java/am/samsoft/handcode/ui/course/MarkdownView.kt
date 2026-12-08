@@ -4,6 +4,7 @@ import am.samsoft.handcode.R
 import am.samsoft.handcode.course.InlineStyle
 import am.samsoft.handcode.course.MarkdownBlock
 import am.samsoft.handcode.course.StyledText
+import am.samsoft.handcode.course.isWebLink
 import am.samsoft.handcode.editor.CodeColors
 import am.samsoft.handcode.editor.highlightPython
 import am.samsoft.handcode.ui.theme.JetBrainsMono
@@ -40,7 +41,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -136,7 +139,10 @@ fun CodeBlock(block: MarkdownBlock.Code, onRunCode: ((String) -> Unit)?, modifie
     }
 }
 
-/** Текст с выделениями из Markdown → текст Compose. */
+/**
+ * Текст с выделениями из Markdown → текст Compose. Ссылка на сайт нажимается:
+ * Compose передаёт адрес браузеру телефона (как на экране «О приложении»).
+ */
 @Composable
 fun styled(text: StyledText): AnnotatedString {
     // Фон кода — полупрозрачный цвет текста: заметен и на белом, и на чёрном, и на сером фоне подсказки.
@@ -146,7 +152,13 @@ fun styled(text: StyledText): AnnotatedString {
         buildAnnotatedString {
             append(text.text)
             for (range in text.styles) {
-                addStyle(spanStyle(range.style, codeBackground, linkColor), range.start, range.end)
+                val style = spanStyle(range.style, codeBackground, linkColor)
+                val url = range.url
+                if (range.style == InlineStyle.Link && url != null && isWebLink(url)) {
+                    addLink(LinkAnnotation.Url(url.trim(), TextLinkStyles(style = style)), range.start, range.end)
+                } else {
+                    addStyle(style, range.start, range.end)
+                }
             }
         }
     }

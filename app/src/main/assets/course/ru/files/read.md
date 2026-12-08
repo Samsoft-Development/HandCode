@@ -77,7 +77,7 @@ tasks:
       - output: "Файл с оценками не найден"
     hints:
       - 'Открытие и чтение файла поставьте внутрь `try`, а в `except FileNotFoundError:` выведите сообщение.'
-      - 'У каждой строки уберите перевод строки и пробелы: `line.strip()`. Если получилась пустая строка — пропустите её через `continue`.'
+      - 'У каждой строки уберите перевод строки и пробелы: `line.strip()`. В список добавляйте только непустые строки: `if line != "":`.'
       - 'Числа соберите в список, а среднее — `round(sum(marks) / len(marks), 2)`.'
     solution: |
       try:
@@ -85,9 +85,8 @@ tasks:
           with open("оценки.txt", encoding="utf-8") as file:
               for line in file:
                   line = line.strip()
-                  if line == "":
-                      continue
-                  marks.append(int(line))
+                  if line != "":
+                      marks.append(int(line))
           print(f"Средняя: {round(sum(marks) / len(marks), 2)}")
       except FileNotFoundError:
           print("Файл с оценками не найден")
@@ -97,9 +96,8 @@ tasks:
         with open("оценки.txt", encoding="utf-8") as file:
             for line in file:
                 line = line.strip()
-                if line == "":
-                    continue
-                marks.append(int(line))
+                if line != "":
+                    marks.append(int(line))
         print(f"Средняя: {round(sum(marks) / len(marks), 2)}")
       - |
         try:

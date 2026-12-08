@@ -40,10 +40,23 @@ class MarkdownTest {
     }
 
     @Test
-    fun linkIsHighlightedText() {
+    fun linkKeepsItsAddress() {
         val paragraph = Markdown.parse("См. [документацию](https://docs.python.org).").single() as MarkdownBlock.Paragraph
         assertEquals("См. документацию.", paragraph.text.text)
-        assertEquals(listOf(StyledRange(4, 16, InlineStyle.Link)), paragraph.text.styles)
+        assertEquals(
+            listOf(StyledRange(4, 16, InlineStyle.Link, url = "https://docs.python.org")),
+            paragraph.text.styles,
+        )
+    }
+
+    @Test
+    fun onlyWebLinksOpen() {
+        assertEquals(true, isWebLink("https://docs.python.org/3/"))
+        assertEquals(true, isWebLink("HTTPS://samsoft.am"))
+        assertEquals(false, isWebLink("javascript:alert(1)"))
+        assertEquals(false, isWebLink("intent://scan/#Intent;end"))
+        assertEquals(false, isWebLink("file:///sdcard/a.txt"))
+        assertEquals(false, isWebLink(""))
     }
 
     @Test

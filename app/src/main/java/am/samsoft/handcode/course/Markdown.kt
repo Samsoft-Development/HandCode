@@ -24,8 +24,17 @@ import org.commonmark.parser.Parser
 /** Как выделен кусок текста. */
 enum class InlineStyle { Bold, Italic, Code, Link }
 
-/** Выделение в тексте: символы с [start] по [end] (не включая). */
-data class StyledRange(val start: Int, val end: Int, val style: InlineStyle)
+/** Выделение в тексте: символы с [start] по [end] (не включая). У ссылки есть адрес [url]. */
+data class StyledRange(val start: Int, val end: Int, val style: InlineStyle, val url: String? = null)
+
+/**
+ * Ссылку из урока открываем, только если это обычный адрес сайта (https или http).
+ * Другие схемы — javascript:, intent:, file: — урок открывать не должен.
+ */
+fun isWebLink(url: String): Boolean {
+    val lower = url.trim().lowercase()
+    return lower.startsWith("https://") || lower.startsWith("http://")
+}
 
 /** Строка текста с выделениями (жирный, курсив, код). */
 data class StyledText(val text: String, val styles: List<StyledRange> = emptyList())
@@ -107,10 +116,10 @@ object Markdown {
                         walk(child)
                         styles += StyledRange(start, text.length, InlineStyle.Bold)
                     }
-                    // Интернета у приложения нет, поэтому ссылка — просто выделенный текст.
+                    // Ссылку открывает браузер телефона: у самого приложения интернета нет.
                     is Link -> {
                         walk(child)
-                        styles += StyledRange(start, text.length, InlineStyle.Link)
+                        styles += StyledRange(start, text.length, InlineStyle.Link, url = child.destination)
                     }
                     // Картинок в уроках пока нет: показываем их подпись.
                     is Image -> walk(child)

@@ -40,6 +40,12 @@ class CourseAutoTest {
         var runs = 0
 
         for (lesson in course.lessons) {
+            // Ссылки в уроке нажимаются и открываются в браузере: только защищённые адреса сайтов.
+            val texts = styledTexts(Markdown.parse(lesson.body)) +
+                lesson.tasks.flatMap { styledTexts(Markdown.parse(it.text)) + it.hints.map(Markdown::parseInline) }
+            for (url in texts.flatMap { text -> text.styles.mapNotNull { it.url } }) {
+                if (!url.startsWith("https://")) problems += "${lesson.key}: ссылка не на https: $url"
+            }
             for ((index, example) in codeBlocks(Markdown.parse(lesson.body)).withIndex()) {
                 if (!example.runnable) continue
                 val result = checker.run(example.code, EXAMPLE_TEST)
@@ -81,6 +87,17 @@ class CourseAutoTest {
             is MarkdownBlock.Code -> listOf(block)
             is MarkdownBlock.ListBlock -> block.items.flatMap(::codeBlocks)
             is MarkdownBlock.Quote -> codeBlocks(block.blocks)
+            else -> emptyList()
+        }
+    }
+
+    // Все тексты с выделениями: заголовки, абзацы, пункты списков и цитаты.
+    private fun styledTexts(blocks: List<MarkdownBlock>): List<StyledText> = blocks.flatMap { block ->
+        when (block) {
+            is MarkdownBlock.Heading -> listOf(block.text)
+            is MarkdownBlock.Paragraph -> listOf(block.text)
+            is MarkdownBlock.ListBlock -> block.items.flatMap(::styledTexts)
+            is MarkdownBlock.Quote -> styledTexts(block.blocks)
             else -> emptyList()
         }
     }

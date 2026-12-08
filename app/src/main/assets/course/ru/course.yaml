@@ -83,3 +83,27 @@ modules:
       - write
       - read
       - diary
+  - id: stdlib
+    title: Стандартная библиотека
+    lessons:
+      - import
+      - random
+      - math
+      - datetime
+      - secrets
+      - passwords
+  - id: quest
+    title: Итоговый проект
+    lessons:
+      - scenes
+      - game
+      - items
+      - save
+      - own
+  - id: next
+    title: Что дальше
+    lessons:
+      - review
+      - computer
+      - git
+      - learn
