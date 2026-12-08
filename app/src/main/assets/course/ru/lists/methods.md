@@ -184,3 +184,5 @@ for part in input("Числа через пробел: ").split():
     numbers.append(int(part))
 print(numbers)
 ```
+
+**Справочник:** [методы строк](docs:library/stdtypes.html#string-methods).

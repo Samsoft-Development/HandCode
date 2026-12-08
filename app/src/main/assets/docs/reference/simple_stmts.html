@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>7. Простые инструкции &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="8. Составные инструкции" href="compound_stmts.html" />
+    <link rel="prev" title="6. Выражения" href="expressions.html" />
+    <link rel="canonical" href="https://docs.python.org/3/reference/simple_stmts.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="simple-statements">
+<span id="simple"></span><h1><span class="section-number">7. </span>Простые инструкции<a class="headerlink" href="#simple-statements" title="Link to this heading">¶</a></h1>
+<p id="index-0">Простая инструкция состоит из одной логической строки. Несколько простых инструкций могут находиться в одной строке, разделённой точкой с запятой. Синтаксис простых инструкций:</p>
+<pre>
+<strong id="grammar-token-python-grammar-simple_stmt">simple_stmt</strong> ::=  <a class="reference internal" href="#grammar-token-python-grammar-expression_stmt"><code class="xref docutils literal notranslate"><span class="pre">expression_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-assert_stmt"><code class="xref docutils literal notranslate"><span class="pre">assert_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-assignment_stmt"><code class="xref docutils literal notranslate"><span class="pre">assignment_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-augmented_assignment_stmt"><code class="xref docutils literal notranslate"><span class="pre">augmented_assignment_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-annotated_assignment_stmt"><code class="xref docutils literal notranslate"><span class="pre">annotated_assignment_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-pass_stmt"><code class="xref docutils literal notranslate"><span class="pre">pass_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-del_stmt"><code class="xref docutils literal notranslate"><span class="pre">del_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-return_stmt"><code class="xref docutils literal notranslate"><span class="pre">return_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-yield_stmt"><code class="xref docutils literal notranslate"><span class="pre">yield_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-raise_stmt"><code class="xref docutils literal notranslate"><span class="pre">raise_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-break_stmt"><code class="xref docutils literal notranslate"><span class="pre">break_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-continue_stmt"><code class="xref docutils literal notranslate"><span class="pre">continue_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-import_stmt"><code class="xref docutils literal notranslate"><span class="pre">import_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-future_stmt"><code class="xref docutils literal notranslate"><span class="pre">future_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-global_stmt"><code class="xref docutils literal notranslate"><span class="pre">global_stmt</span></code></a>
+                 | <a class="reference internal" href="#grammar-token-python-grammar-nonlocal_stmt"><code class="xref docutils literal notranslate"><span class="pre">nonlocal_stmt</span></code></a>
+</pre>
+<section id="expression-statements">
+<span id="exprstmts"></span><h2><span class="section-number">7.1. </span>Инструкции выражений<a class="headerlink" href="#expression-statements" title="Link to this heading">¶</a></h2>
+<p id="index-2"><span id="index-1"></span>Инструкции выражений используются (в основном в интерактивном режиме) для вычисления и вывода значения или (обычно) для вызова процедуры (функции, которая не возвращает значимого результата; в Python процедуры возвращают значение <code class="docutils literal notranslate"><span class="pre">None</span></code>). Другие варианты использования инструкций выражений разрешены и иногда полезны. Синтаксис инструкции выражения:</p>
+<pre>
+<strong id="grammar-token-python-grammar-expression_stmt">expression_stmt</strong> ::=  <a class="reference internal" href="expressions.html#grammar-token-python-grammar-starred_expression"><code class="xref docutils literal notranslate"><span class="pre">starred_expression</span></code></a>
+</pre>
+<p>Инструкция выражения вычисляет список выражений (который может быть одним выражением).</p>
+<p id="index-3">В интерактивном режиме, если значение отличается от <code class="docutils literal notranslate"><span class="pre">None</span></code>, оно преобразуется в строку с помощью встроенной функции <a class="reference internal" href="../library/functions.html#repr" title="repr"><code class="xref py py-func docutils literal notranslate"><span class="pre">repr()</span></code></a>, и результирующая строка записывается в стандартный вывод в отдельной строке (кроме случаев, когда результатом будет <code class="docutils literal notranslate"><span class="pre">None</span></code>, так что вызовы процедур не приводят к каким-либо выводам).</p>
+</section>
+<section id="assignment-statements">
+<span id="assignment"></span><h2><span class="section-number">7.2. </span>Инструкции присваивания<a class="headerlink" href="#assignment-statements" title="Link to this heading">¶</a></h2>
+<p id="index-4">Инструкции присваивания используются для (повторного) связывания имён со значениями, а также для изменения атрибутов или элементов изменяемых объектов:</p>
+<pre>
+<strong id="grammar-token-python-grammar-assignment_stmt">assignment_stmt</strong> ::=  (<a class="reference internal" href="#grammar-token-python-grammar-target_list"><code class="xref docutils literal notranslate"><span class="pre">target_list</span></code></a> &quot;=&quot;)+ (<a class="reference internal" href="expressions.html#grammar-token-python-grammar-starred_expression"><code class="xref docutils literal notranslate"><span class="pre">starred_expression</span></code></a> | <a class="reference internal" href="expressions.html#grammar-token-python-grammar-yield_expression"><code class="xref docutils literal notranslate"><span class="pre">yield_expression</span></code></a>)
+<strong id="grammar-token-python-grammar-target_list">target_list    </strong> ::=  <a class="reference internal" href="#grammar-token-python-grammar-target"><code class="xref docutils literal notranslate"><span class="pre">target</span></code></a> (&quot;,&quot; <a class="reference internal" href="#grammar-token-python-grammar-target"><code class="xref docutils literal notranslate"><span class="pre">target</span></code></a>)* [&quot;,&quot;]
+<strong id="grammar-token-python-grammar-target">target         </strong> ::=  <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>
+                     | &quot;(&quot; [<a class="reference internal" href="#grammar-token-python-grammar-target_list"><code class="xref docutils literal notranslate"><span class="pre">target_list</span></code></a>] &quot;)&quot;
+                     | &quot;[&quot; [<a class="reference internal" href="#grammar-token-python-grammar-target_list"><code class="xref docutils literal notranslate"><span class="pre">target_list</span></code></a>] &quot;]&quot;
+                     | <a class="reference internal" href="expressions.html#grammar-token-python-grammar-attributeref"><code class="xref docutils literal notranslate"><span class="pre">attributeref</span></code></a>
+                     | <a class="reference internal" href="expressions.html#grammar-token-python-grammar-subscription"><code class="xref docutils literal notranslate"><span class="pre">subscription</span></code></a>
+                     | <a class="reference internal" href="expressions.html#grammar-token-python-grammar-slicing"><code class="xref docutils literal notranslate"><span class="pre">slicing</span></code></a>
+                     | &quot;*&quot; <a class="reference internal" href="#grammar-token-python-grammar-target"><code class="xref docutils literal notranslate"><span class="pre">target</span></code></a>
+</pre>
+<p>(See section <a class="reference internal" href="expressions.html#primaries"><span class="std std-ref">Первичные выражения</span></a> for the syntax definitions for <em>attributeref</em>,
+<em>subscription</em>, and <em>slicing</em>.)</p>
+<p>Инструкция присваивания вычисляет список выражений (напомним, что это может быть одно выражение или список выражений, разделённых запятыми; в последнем случае результатом является кортеж) и присваивает один получившийся объект каждому целевому списку слева направо.</p>
+<p id="index-5">Assignment is defined recursively depending on the form of the target (list).
+When a target is part of a mutable object (an attribute reference, subscription
+or slicing), the mutable object must ultimately perform the assignment and
+decide about its validity, and may raise an exception if the assignment is
+unacceptable.  The rules observed by various types and the exceptions raised are
+given with the definition of the object types (see section <a class="reference internal" href="datamodel.html#types"><span class="std std-ref">Иерархия стандартных типов</span></a>).</p>
+<p id="index-6">Присваивание объекта целевому списку, при необходимости заключённому в круглые или квадратные скобки, определяется рекурсивно следующим образом.</p>
+<ul class="simple">
+<li><p>Если целевой список состоит из одной цели без завершающей запятой, возможно в круглых скобках, объект присваивается этой цели.</p></li>
+<li><p>Иначе:</p>
+<ul>
+<li><p>Если целевой список содержит одну цель со звёздочкой в префиксе, называемую «звёздной» целью, то объект должен быть итерируемым. Число элементов в нём может быть больше, чем в целевом списке, равным ему или ровно на один меньше. Первые элементы итерируемого объекта присваиваются, слева направо, целям до звёздной, а последние — после неё. Затем оставшиеся элементы итерируемого объекта формируют список (возможно пустой), который присваивается самой звёздной цели.</p></li>
+<li><p>Иначе: объект должен быть итерируемым и содержать столько же элементов, сколько и в целевом списке, и элементы присваиваются соответствующим целям, слева направо.</p></li>
+</ul>
+</li>
+</ul>
+<p>Присваивание объекта одной цели определяется рекурсивно следующим образом.</p>
+<ul>
+<li><p>Если целью является идентификатор (имя):</p>
+<ul class="simple">
+<li><p>Если имя не встречается в инструкции <a class="reference internal" href="#global"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code></a> или <a class="reference internal" href="#nonlocal"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">nonlocal</span></code></a> в текущем блоке кода, оно связывается с объектом в текущем локальном пространстве имён.</p></li>
+<li><p>В противном случае имя связывается с объектом в глобальном пространстве имён или во внешнем, определяемом <a class="reference internal" href="#nonlocal"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">nonlocal</span></code></a>, соответственно.</p></li>
+</ul>
+<p id="index-7">Если имя уже было связано с каким-либо объектом, оно переназначается. Это может привести к тому, что счётчик ссылок на объект, ранее связанный с именем, достигнет нуля, что вызовет освобождение объекта и вызов его деструктора (если он определён).</p>
+</li>
+<li id="index-8"><p>Если целью является ссылка на атрибут, сначала вычисляется первичное выражение в ссылке. Оно должно вернуть объект с присваиваемыми атрибутами; если это не так, возбуждается исключение <a class="reference internal" href="../library/exceptions.html#TypeError" title="TypeError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">TypeError</span></code></a>. Затем у этого объекта запрашивается присваивание переданного объекта указанному атрибуту; если объект не может выполнить присваивание, выбрасывается исключение (обычно, но не обязательно, <a class="reference internal" href="../library/exceptions.html#AttributeError" title="AttributeError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">AttributeError</span></code></a>).</p>
+<p id="attr-target-note">Примечание: если объект является экземпляром класса и ссылка на атрибут встречается с обеих сторон знака присваивания, выражение справа, например <code class="docutils literal notranslate"><span class="pre">a.x</span></code>, может обращаться либо к атрибуту экземпляра, либо (если атрибут экземпляра отсутствует) к атрибуту класса. Цель слева, <code class="docutils literal notranslate"><span class="pre">a.x</span></code>, всегда устанавливается как атрибут экземпляра, создавая его при необходимости. Таким образом, два вхождения <code class="docutils literal notranslate"><span class="pre">a.x</span></code> не обязательно ссылаются на один и тот же атрибут: если выражение справа ссылается на атрибут класса, левая часть создаёт новый атрибут экземпляра, который становится целью присваивания.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Cls</span><span class="p">:</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="mi">3</span>             <span class="c1"># class variable</span>
+<span class="n">inst</span> <span class="o">=</span> <span class="n">Cls</span><span class="p">()</span>
+<span class="n">inst</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">inst</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span>   <span class="c1"># writes inst.x as 4 leaving Cls.x as 3</span>
+</pre></div>
+</div>
+<p>This description does not necessarily apply to descriptor attributes, such as
+properties created with <a class="reference internal" href="../library/functions.html#property" title="property"><code class="xref py py-func docutils literal notranslate"><span class="pre">property()</span></code></a>.</p>
+</li>
+<li id="index-9"><p>If the target is a subscription: The primary expression in the reference is
+evaluated.  It should yield either a mutable sequence object (such as a list)
+or a mapping object (such as a dictionary).  Next, the subscript expression is
+evaluated.</p>
+<p id="index-10">Если первичный объект является объектом изменяемой последовательности (например, списком), выражение индексатора должно возвращать целое число. Если оно отрицательное, к нему прибавляется длина последовательности. Полученное таким образом значение должно быть неотрицательным целым числом меньше длины последовательности. Затем последовательности поручается присвоить объект элементу с этим индексом. Если индекс выходит за пределы допустимого диапазона, выбрасывается исключение <a class="reference internal" href="../library/exceptions.html#IndexError" title="IndexError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IndexError</span></code></a> (присваивание элементу последовательности через индекс не может добавлять новые элементы в список).</p>
+<p id="index-11">Если первичный объект является объектом отображения (например, словарём), выражение индексатора должно иметь тип, совместимый с типом ключей отображения. Затем отображению поручается создать пару ключ/значение, которая связывает индексатор с присваиваемым объектом. Это может либо заменить существующую пару с таким же ключом, либо вставить новую пару ключ/значение (если ключ с таким значением ранее отсутствовал).</p>
+<p>For user-defined objects, the <a class="reference internal" href="datamodel.html#object.__setitem__" title="object.__setitem__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__setitem__()</span></code></a> method is called with
+appropriate arguments.</p>
+</li>
+<li id="index-12"><p>If the target is a slicing: The primary expression in the reference is
+evaluated.  It should yield a mutable sequence object (such as a list).  The
+assigned object should be a sequence object of the same type.  Next, the lower
+and upper bound expressions are evaluated, insofar they are present; defaults
+are zero and the sequence’s length.  The bounds should evaluate to integers.
+If either bound is negative, the sequence’s length is added to it.  The
+resulting bounds are clipped to lie between zero and the sequence’s length,
+inclusive.  Finally, the sequence object is asked to replace the slice with
+the items of the assigned sequence.  The length of the slice may be different
+from the length of the assigned sequence, thus changing the length of the
+target sequence, if the target sequence allows it.</p></li>
+</ul>
+<div class="impl-detail compound">
+<p><strong>Деталь реализации CPython:</strong> In the current implementation, the syntax for targets is taken to be the same
+as for expressions, and invalid syntax is rejected during the code generation
+phase, causing less detailed error messages.</p>
+</div>
+<p>Хотя определение присваивания подразумевает, что пересечения между левой и правой частью происходят «одновременно» (например, <code class="docutils literal notranslate"><span class="pre">a,</span> <span class="pre">b</span> <span class="pre">=</span> <span class="pre">b,</span> <span class="pre">a</span></code> меняет значения двух переменных местами), пересечения <em>внутри</em> множества присваиваемых переменных выполняются слева направо, что иногда приводит к неожиданным результатам. Например, следующая программа выводит <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2]</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">i</span><span class="p">,</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span>         <span class="c1"># i is updated, then x[i] is updated</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">См.также</p>
+<dl class="simple">
+<dt><span class="target" id="index-53"></span><a class="pep reference external" href="https://peps.python.org/pep-3132/"><strong>PEP 3132</strong></a> — Расширенная распаковка итерируемых объектов</dt><dd><p>Спецификация конструкции <code class="docutils literal notranslate"><span class="pre">*target</span></code>.</p>
+</dd>
+</dl>
+</div>
+<section id="augmented-assignment-statements">
+<span id="augassign"></span><h3><span class="section-number">7.2.1. </span>Комбинированные инструкции присваивания<a class="headerlink" href="#augmented-assignment-statements" title="Link to this heading">¶</a></h3>
+<p id="index-14">Комбинированное присваивание — это объединение в одной инструкции бинарной операции и инструкции присваивания:</p>
+<pre>
+<strong id="grammar-token-python-grammar-augmented_assignment_stmt">augmented_assignment_stmt</strong> ::=  <a class="reference internal" href="#grammar-token-python-grammar-augtarget"><code class="xref docutils literal notranslate"><span class="pre">augtarget</span></code></a> <a class="reference internal" href="#grammar-token-python-grammar-augop"><code class="xref docutils literal notranslate"><span class="pre">augop</span></code></a> (<a class="reference internal" href="expressions.html#grammar-token-python-grammar-expression_list"><code class="xref docutils literal notranslate"><span class="pre">expression_list</span></code></a> | <a class="reference internal" href="expressions.html#grammar-token-python-grammar-yield_expression"><code class="xref docutils literal notranslate"><span class="pre">yield_expression</span></code></a>)
+<strong id="grammar-token-python-grammar-augtarget">augtarget                </strong> ::=  <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a> | <a class="reference internal" href="expressions.html#grammar-token-python-grammar-attributeref"><code class="xref docutils literal notranslate"><span class="pre">attributeref</span></code></a> | <a class="reference internal" href="expressions.html#grammar-token-python-grammar-subscription"><code class="xref docutils literal notranslate"><span class="pre">subscription</span></code></a> | <a class="reference internal" href="expressions.html#grammar-token-python-grammar-slicing"><code class="xref docutils literal notranslate"><span class="pre">slicing</span></code></a>
+<strong id="grammar-token-python-grammar-augop">augop                    </strong> ::=  &quot;+=&quot; | &quot;-=&quot; | &quot;*=&quot; | &quot;&#64;=&quot; | &quot;/=&quot; | &quot;//=&quot; | &quot;%=&quot; | &quot;**=&quot;
+                               | &quot;&gt;&gt;=&quot; | &quot;&lt;&lt;=&quot; | &quot;&amp;=&quot; | &quot;^=&quot; | &quot;|=&quot;
+</pre>
+<p>(См. раздел <a class="reference internal" href="expressions.html#primaries"><span class="std std-ref">Первичные выражения</span></a> для описания синтаксиса трёх последних операторов.)</p>
+<p>Комбинированная инструкция присваивания вычисляет целевой объект (который, в отличие от обычного присваивания, не может быть списком целей и учавствовать в распаковке) и список выражений, выполняет бинарную операцию, соответствующую типу присваивания, над двумя операндами и присваивает результат исходной цели. Цель присваивания вычисляется только один раз.</p>
+<p>An augmented assignment expression like <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+=</span> <span class="pre">1</span></code> can be rewritten as <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">x</span> <span class="pre">+</span>
+<span class="pre">1</span></code> to achieve a similar, but not exactly equal effect. In the augmented
+version, <code class="docutils literal notranslate"><span class="pre">x</span></code> is only evaluated once. Also, when possible, the actual operation
+is performed <em>in-place</em>, meaning that rather than creating a new object and
+assigning that to the target, the old object is modified instead.</p>
+<p>В отличие от обычного присваивания, комбинированное присваивание вычисляет левую часть <em>перед</em> правой. Например, в выражении <code class="docutils literal notranslate"><span class="pre">a[i]</span> <span class="pre">+=</span> <span class="pre">f(x)</span></code> сначала вычисляется <code class="docutils literal notranslate"><span class="pre">a[i]</span></code>, затем вычисляется <code class="docutils literal notranslate"><span class="pre">f(x)</span></code> и выполняется сложение, после чего результат записывается обратно в <code class="docutils literal notranslate"><span class="pre">a[i]</span></code>.</p>
+<p>За исключением присваивания кортежам и множеству целей в одной инструкции, присваивание, выполняемое комбинированной инструкцией, обрабатывается так же, как обычное присваивание. Аналогично, за исключением возможного поведения <em>на месте</em>, бинарная операция, выполняемая при комбинированном присваивании, идентична обычной бинарной операции.</p>
+<p>Для целей, которые являются ссылками на атрибуты, действует то же <a class="reference internal" href="#attr-target-note"><span class="std std-ref">предостережение о различии атрибутов класса и экземпляра</span></a>, что и для обычного присваивания.</p>
+</section>
+<section id="annotated-assignment-statements">
+<span id="annassign"></span><h3><span class="section-number">7.2.2. </span>Аннотированные инструкции присваивания<a class="headerlink" href="#annotated-assignment-statements" title="Link to this heading">¶</a></h3>
+<p id="index-15"><a class="reference internal" href="../glossary.html#term-variable-annotation"><span class="xref std std-term">Аннотированное</span></a> присваивание — это комбинация в одной инструкции аннотации переменной или атрибута с необязательной инструкцией присваивания:</p>
+<pre>
+<strong id="grammar-token-python-grammar-annotated_assignment_stmt">annotated_assignment_stmt</strong> ::=  <a class="reference internal" href="#grammar-token-python-grammar-augtarget"><code class="xref docutils literal notranslate"><span class="pre">augtarget</span></code></a> &quot;:&quot; <a class="reference internal" href="expressions.html#grammar-token-python-grammar-expression"><code class="xref docutils literal notranslate"><span class="pre">expression</span></code></a>
+                               [&quot;=&quot; (<a class="reference internal" href="expressions.html#grammar-token-python-grammar-starred_expression"><code class="xref docutils literal notranslate"><span class="pre">starred_expression</span></code></a> | <a class="reference internal" href="expressions.html#grammar-token-python-grammar-yield_expression"><code class="xref docutils literal notranslate"><span class="pre">yield_expression</span></code></a>)]
+</pre>
+<p>Отличие от обычного <a class="reference internal" href="#assignment"><span class="std std-ref">Инструкции присваивания</span></a> заключается в том, что допускается только одна цель.</p>
+<p>For simple names as assignment targets, if in class or module scope,
+the annotations are evaluated and stored in a special class or module
+attribute <code class="xref py py-attr docutils literal notranslate"><span class="pre">__annotations__</span></code>
+that is a dictionary mapping from variable names (mangled if private) to
+evaluated annotations. This attribute is writable and is automatically
+created at the start of class or module body execution, if annotations
+are found statically.</p>
+<p>For expressions as assignment targets, the annotations are evaluated if
+in class or module scope, but not stored.</p>
+<p>Если имя аннотировано в области видимости функции, оно считается локальным для этой области. Аннотации в функциях никогда не вычисляются и не сохраняются.</p>
+<p>If the right hand side is present, an annotated
+assignment performs the actual assignment before evaluating annotations
+(where applicable). If the right hand side is not present for an expression
+target, then the interpreter evaluates the target except for the last
+<a class="reference internal" href="datamodel.html#object.__setitem__" title="object.__setitem__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__setitem__()</span></code></a> or <a class="reference internal" href="datamodel.html#object.__setattr__" title="object.__setattr__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__setattr__()</span></code></a> call.</p>
+<div class="admonition seealso">
+<p class="admonition-title">См.также</p>
+<dl class="simple">
+<dt><span class="target" id="index-54"></span><a class="pep reference external" href="https://peps.python.org/pep-0526/"><strong>PEP 526</strong></a> — Синтаксис аннотаций переменных</dt><dd><p>Предложение, добавившее синтаксис для указания типов переменных (включая переменные классов и экземпляров), вместо использования комментариев.</p>
+</dd>
+<dt><span class="target" id="index-55"></span><a class="pep reference external" href="https://peps.python.org/pep-0484/"><strong>PEP 484</strong></a> — Подсказки типов</dt><dd><p>Предложение, добавившее модуль <a class="reference internal" href="../library/typing.html#module-typing" title="typing: Support for type hints (see :pep:`484`)."><code class="xref py py-mod docutils literal notranslate"><span class="pre">typing</span></code></a> для стандартного синтаксиса аннотаций типов, который может использоваться инструментами статического анализа и IDE.</p>
+</dd>
+</dl>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.8: </span>Теперь аннотированные присваивания допускают те же выражения в правой части, что и обычные присваивания. Ранее некоторые выражения (например, кортежи без скобок) вызывали синтаксическую ошибку.</p>
+</div>
+</section>
+</section>
+<section id="the-assert-statement">
+<span id="assert"></span><h2><span class="section-number">7.3. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">assert</span></code><a class="headerlink" href="#the-assert-statement" title="Link to this heading">¶</a></h2>
+<p id="index-18">Инструкции assert — это удобный способ вставки отладочных утверждений  в программу:</p>
+<pre>
+<strong id="grammar-token-python-grammar-assert_stmt">assert_stmt</strong> ::=  &quot;assert&quot; <a class="reference internal" href="expressions.html#grammar-token-python-grammar-expression"><code class="xref docutils literal notranslate"><span class="pre">expression</span></code></a> [&quot;,&quot; <a class="reference internal" href="expressions.html#grammar-token-python-grammar-expression"><code class="xref docutils literal notranslate"><span class="pre">expression</span></code></a>]
+</pre>
+<p>Простая форма, <code class="docutils literal notranslate"><span class="pre">assert</span> <span class="pre">expression</span></code>, эквивалентна</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">expression</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">AssertionError</span>
+</pre></div>
+</div>
+<p>Расширенная форма, <code class="docutils literal notranslate"><span class="pre">assert</span> <span class="pre">expression1,</span> <span class="pre">expression2</span></code>, эквивалентна</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">__debug__</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">expression1</span><span class="p">:</span> <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="n">expression2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p id="index-19">These equivalences assume that <a class="reference internal" href="../library/constants.html#debug__" title="__debug__"><code class="xref py py-const docutils literal notranslate"><span class="pre">__debug__</span></code></a> and <a class="reference internal" href="../library/exceptions.html#AssertionError" title="AssertionError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">AssertionError</span></code></a> refer to
+the built-in variables with those names.  In the current implementation, the
+built-in variable <a class="reference internal" href="../library/constants.html#debug__" title="__debug__"><code class="xref py py-const docutils literal notranslate"><span class="pre">__debug__</span></code></a> is <code class="docutils literal notranslate"><span class="pre">True</span></code> under normal circumstances,
+<code class="docutils literal notranslate"><span class="pre">False</span></code> when optimization is requested (command line option <a class="reference internal" href="../using/cmdline.html#cmdoption-O"><code class="xref std std-option docutils literal notranslate"><span class="pre">-O</span></code></a>).  The current
+code generator emits no code for an assert statement when optimization is
+requested at compile time.  Note that it is unnecessary to include the source
+code for the expression that failed in the error message; it will be displayed
+as part of the stack trace.</p>
+<p>Присваивания <a class="reference internal" href="../library/constants.html#debug__" title="__debug__"><code class="xref py py-const docutils literal notranslate"><span class="pre">__debug__</span></code></a> недопустимы. Значение этой встроенной переменной определяется при запуске интерпретатора.</p>
+</section>
+<section id="the-pass-statement">
+<span id="pass"></span><h2><span class="section-number">7.4. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">pass</span></code><a class="headerlink" href="#the-pass-statement" title="Link to this heading">¶</a></h2>
+<pre id="index-20">
+<strong id="grammar-token-python-grammar-pass_stmt">pass_stmt</strong> ::=  &quot;pass&quot;
+</pre>
+<p>Инструкция <a class="reference internal" href="#pass"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">pass</span></code></a> — это пустая операция. При её выполнении ничего не происходит. Она полезна как заглушка в тех случаях, когда синтаксически требуется инструкция, но выполнять никакой код не нужно, например:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">arg</span><span class="p">):</span> <span class="k">pass</span>    <span class="c1"># a function that does nothing (yet)</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="p">:</span> <span class="k">pass</span>       <span class="c1"># a class with no methods (yet)</span>
+</pre></div>
+</div>
+</section>
+<section id="the-del-statement">
+<span id="del"></span><h2><span class="section-number">7.5. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">del</span></code><a class="headerlink" href="#the-del-statement" title="Link to this heading">¶</a></h2>
+<pre id="index-21">
+<strong id="grammar-token-python-grammar-del_stmt">del_stmt</strong> ::=  &quot;del&quot; <a class="reference internal" href="#grammar-token-python-grammar-target_list"><code class="xref docutils literal notranslate"><span class="pre">target_list</span></code></a>
+</pre>
+<p>Удаление определяется рекурсивно, очень похоже на то, как определяется присваивание. Вместо подробного изложения всех деталей ниже приведены некоторые пояснения.</p>
+<p>Удаление списка целей рекурсивно удаляет каждую цель слева направо.</p>
+<p id="index-22">Deletion of a name removes the binding of that name from the local or global
+namespace, depending on whether the name occurs in a <a class="reference internal" href="#global"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code></a> statement
+in the same code block.  If the name is unbound, a <a class="reference internal" href="../library/exceptions.html#NameError" title="NameError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">NameError</span></code></a> exception
+will be raised.</p>
+<p id="index-23">Deletion of attribute references, subscriptions and slicings is passed to the
+primary object involved; deletion of a slicing is in general equivalent to
+assignment of an empty slice of the right type (but even this is determined by
+the sliced object).</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.2: </span>Раньше было запрещено удалять имя из локального пространства имён, если оно встречается как свободная переменная во вложенном блоке.</p>
+</div>
+</section>
+<section id="the-return-statement">
+<span id="return"></span><h2><span class="section-number">7.6. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code><a class="headerlink" href="#the-return-statement" title="Link to this heading">¶</a></h2>
+<pre id="index-24">
+<strong id="grammar-token-python-grammar-return_stmt">return_stmt</strong> ::=  &quot;return&quot; [<a class="reference internal" href="expressions.html#grammar-token-python-grammar-expression_list"><code class="xref docutils literal notranslate"><span class="pre">expression_list</span></code></a>]
+</pre>
+<p><a class="reference internal" href="#return"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code></a> может встречаться только внутри определения функции, но не внутри определения вложенного класса.</p>
+<p>Если список выражений присутствует, он вычисляется, в противном случае он заменяется на <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p><a class="reference internal" href="#return"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code></a> завершает текущий вызов функции, возвращая список выражений (или <code class="docutils literal notranslate"><span class="pre">None</span></code>) в качестве значения.</p>
+<p id="index-25">Когда <a class="reference internal" href="#return"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code></a> выходит из инструкции <a class="reference internal" href="compound_stmts.html#try"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">try</span></code></a> с <a class="reference internal" href="compound_stmts.html#finally"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">finally</span></code></a>, то перед фактическим завершением функции выполняется этот блок <code class="xref std std-keyword docutils literal notranslate"><span class="pre">finally</span></code>.</p>
+<p>В генераторной функции инструкция <a class="reference internal" href="#return"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code></a> указывает на завершение генератора и выбрасывает исключение <a class="reference internal" href="../library/exceptions.html#StopIteration" title="StopIteration"><code class="xref py py-exc docutils literal notranslate"><span class="pre">StopIteration</span></code></a>. Возвращаемое значение (если есть) передаётся конструктору <a class="reference internal" href="../library/exceptions.html#StopIteration" title="StopIteration"><code class="xref py py-exc docutils literal notranslate"><span class="pre">StopIteration</span></code></a> и становится атрибутом <a class="reference internal" href="../library/exceptions.html#StopIteration.value" title="StopIteration.value"><code class="xref py py-attr docutils literal notranslate"><span class="pre">StopIteration.value</span></code></a>.</p>
+<p>В асинхронной генераторной функции пустая инструкция <a class="reference internal" href="#return"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code></a> указывает на завершение генератора и выбрасывает <a class="reference internal" href="../library/exceptions.html#StopAsyncIteration" title="StopAsyncIteration"><code class="xref py py-exc docutils literal notranslate"><span class="pre">StopAsyncIteration</span></code></a>. Непустая инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">return</span></code> в асинхронной генераторной функции является синтаксической ошибкой.</p>
+</section>
+<section id="the-yield-statement">
+<span id="yield"></span><h2><span class="section-number">7.7. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">yield</span></code><a class="headerlink" href="#the-yield-statement" title="Link to this heading">¶</a></h2>
+<pre id="index-26">
+<strong id="grammar-token-python-grammar-yield_stmt">yield_stmt</strong> ::=  <a class="reference internal" href="expressions.html#grammar-token-python-grammar-yield_expression"><code class="xref docutils literal notranslate"><span class="pre">yield_expression</span></code></a>
+</pre>
+<p>A <a class="reference internal" href="#yield"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">yield</span></code></a> statement is semantically equivalent to a <a class="reference internal" href="expressions.html#yieldexpr"><span class="std std-ref">yield
+expression</span></a>. The yield statement can be used to omit the parentheses
+that would otherwise be required in the equivalent yield expression
+statement. For example, the yield statements</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">yield</span> <span class="o">&lt;</span><span class="n">expr</span><span class="o">&gt;</span>
+<span class="k">yield from</span> <span class="o">&lt;</span><span class="n">expr</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>эквивалентны выражениям</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="k">yield</span> <span class="o">&lt;</span><span class="n">expr</span><span class="o">&gt;</span><span class="p">)</span>
+<span class="p">(</span><span class="k">yield from</span> <span class="o">&lt;</span><span class="n">expr</span><span class="o">&gt;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Yield expressions and statements are only used when defining a <a class="reference internal" href="../glossary.html#term-generator"><span class="xref std std-term">generator</span></a>
+function, and are only used in the body of the generator function.  Using yield
+in a function definition is sufficient to cause that definition to create a
+generator function instead of a normal function.</p>
+<p>Полную информацию о семантике <a class="reference internal" href="#yield"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">yield</span></code></a> можно найти в разделе <a class="reference internal" href="expressions.html#yieldexpr"><span class="std std-ref">Выражения yield</span></a>.</p>
+</section>
+<section id="the-raise-statement">
+<span id="raise"></span><h2><span class="section-number">7.8. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">raise</span></code><a class="headerlink" href="#the-raise-statement" title="Link to this heading">¶</a></h2>
+<pre id="index-27">
+<strong id="grammar-token-python-grammar-raise_stmt">raise_stmt</strong> ::=  &quot;raise&quot; [<a class="reference internal" href="expressions.html#grammar-token-python-grammar-expression"><code class="xref docutils literal notranslate"><span class="pre">expression</span></code></a> [&quot;from&quot; <a class="reference internal" href="expressions.html#grammar-token-python-grammar-expression"><code class="xref docutils literal notranslate"><span class="pre">expression</span></code></a>]]
+</pre>
+<p>Если выражения отсутствуют, инструкция <a class="reference internal" href="#raise"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">raise</span></code></a> повторно возбуждает исключение, которое в данный момент обрабатывается, так называемое <em>активное исключение</em>. Если активного исключения нет, возбуждается исключение <a class="reference internal" href="../library/exceptions.html#RuntimeError" title="RuntimeError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RuntimeError</span></code></a>, указывающее на ошибку.</p>
+<p>В противном случае <a class="reference internal" href="#raise"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">raise</span></code></a> вычисляет первое выражение как объект исключения. Оно должно быть либо подклассом <a class="reference internal" href="../library/exceptions.html#BaseException" title="BaseException"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseException</span></code></a>, либо его экземпляром. Если указан класс, экземпляр исключения будет создан по мере необходимости путём вызова конструктора без аргументов.</p>
+<p><em class="dfn">Тип</em> исключения — это класс экземпляра исключения, а <em class="dfn">значение</em> — сам экземпляр.</p>
+<p id="index-28">Объект трассировки обычно создаётся автоматически при возбуждении исключения и присоединяется к нему в атрибуте <a class="reference internal" href="../library/exceptions.html#BaseException.__traceback__" title="BaseException.__traceback__"><code class="xref py py-attr docutils literal notranslate"><span class="pre">__traceback__</span></code></a>. Создать исключение и сразу задать собственную трассировку можно за один шаг с помощью метода <a class="reference internal" href="../library/exceptions.html#BaseException.with_traceback" title="BaseException.with_traceback"><code class="xref py py-meth docutils literal notranslate"><span class="pre">with_traceback()</span></code></a>, который возвращает тот же экземпляр исключения с установленным объектом трассировки, например:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">"foo occurred"</span><span class="p">)</span><span class="o">.</span><span class="n">with_traceback</span><span class="p">(</span><span class="n">tracebackobj</span><span class="p">)</span>
+</pre></div>
+</div>
+<p id="index-29">Часть <code class="docutils literal notranslate"><span class="pre">from</span></code> используется для построения цепочек исключений: если она указана, второе <em>выражение</em> должно быть другим классом исключения или его экземпляром. Если второе выражение — экземпляр исключения, он присоединяется к возбуждаемому исключению в атрибуте <a class="reference internal" href="../library/exceptions.html#BaseException.__cause__" title="BaseException.__cause__"><code class="xref py py-attr docutils literal notranslate"><span class="pre">__cause__</span></code></a> (доступном для записи). Если указан класс исключения, он будет инстанцирован, и полученный экземпляр будет присоединён к возбуждаемому исключению в атрибуте <code class="xref py py-attr docutils literal notranslate"><span class="pre">__cause__</span></code>. Если исключение не перехватывается, выводятся оба исключения.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Something bad happened"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+<span class="gp">...</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">2</span>, in <span class="n">&lt;module&gt;</span>
+<span class="w">    </span><span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span><span class="p">)</span>
+<span class="w">          </span><span class="pm">~~^~~</span>
+<span class="gr">ZeroDivisionError</span>: <span class="n">division by zero</span>
+
+<span class="gt">The above exception was the direct cause of the following exception:</span>
+
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">4</span>, in <span class="n">&lt;module&gt;</span>
+<span class="w">    </span><span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Something bad happened"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+<span class="gr">RuntimeError</span>: <span class="n">Something bad happened</span>
+</pre></div>
+</div>
+<p>Похожий механизм работает неявно, если новое исключение возбуждается в момент, когда другое исключение уже обрабатывается. Исключение считается обрабатываемым внутри блоков <a class="reference internal" href="compound_stmts.html#except"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">except</span></code></a> и <a class="reference internal" href="compound_stmts.html#finally"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">finally</span></code></a> или инструкции <a class="reference internal" href="compound_stmts.html#with"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">with</span></code></a>. В этом случае предыдущее исключение присоединяется к новому в атрибуте <a class="reference internal" href="../library/exceptions.html#BaseException.__context__" title="BaseException.__context__"><code class="xref py py-attr docutils literal notranslate"><span class="pre">__context__</span></code></a>:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Something bad happened"</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">2</span>, in <span class="n">&lt;module&gt;</span>
+<span class="w">    </span><span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span><span class="p">)</span>
+<span class="w">          </span><span class="pm">~~^~~</span>
+<span class="gr">ZeroDivisionError</span>: <span class="n">division by zero</span>
+
+<span class="gt">During handling of the above exception, another exception occurred:</span>
+
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">4</span>, in <span class="n">&lt;module&gt;</span>
+<span class="w">    </span><span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Something bad happened"</span><span class="p">)</span>
+<span class="gr">RuntimeError</span>: <span class="n">Something bad happened</span>
+</pre></div>
+</div>
+<p>Цепочку исключений можно явно подавить, указав <a class="reference internal" href="../library/constants.html#None" title="None"><code class="xref py py-const docutils literal notranslate"><span class="pre">None</span></code></a> в части <code class="docutils literal notranslate"><span class="pre">from</span></code>:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Something bad happened"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+<span class="gp">...</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">4</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">RuntimeError</span>: <span class="n">Something bad happened</span>
+</pre></div>
+</div>
+<p>Дополнительную информацию об исключениях можно найти в разделе <a class="reference internal" href="executionmodel.html#exceptions"><span class="std std-ref">Исключения</span></a>, а информацию об их обработке — в разделе <a class="reference internal" href="compound_stmts.html#try"><span class="std std-ref">Инструкция try</span></a>.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.3: </span>Теперь <a class="reference internal" href="../library/constants.html#None" title="None"><code class="xref py py-const docutils literal notranslate"><span class="pre">None</span></code></a> допускается в качестве <code class="docutils literal notranslate"><span class="pre">Y</span></code> в конструкции <code class="docutils literal notranslate"><span class="pre">raise</span> <span class="pre">X</span> <span class="pre">from</span> <span class="pre">Y</span></code>.</p>
+<p>Добавлен атрибут <a class="reference internal" href="../library/exceptions.html#BaseException.__suppress_context__" title="BaseException.__suppress_context__"><code class="xref py py-attr docutils literal notranslate"><span class="pre">__suppress_context__</span></code></a> для подавления автоматического отображения контекста исключения.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.11: </span>Если трассировка активного исключения изменяется в блоке <a class="reference internal" href="compound_stmts.html#except"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">except</span></code></a>, последующая инструкция <code class="docutils literal notranslate"><span class="pre">raise</span></code> повторно возбуждает исключение с изменённой трассировкой. Ранее исключение повторно возбуждалось с трассировкой, которая была у него в момент перехвата.</p>
+</div>
+</section>
+<section id="the-break-statement">
+<span id="break"></span><h2><span class="section-number">7.9. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code><a class="headerlink" href="#the-break-statement" title="Link to this heading">¶</a></h2>
+<pre id="index-30">
+<strong id="grammar-token-python-grammar-break_stmt">break_stmt</strong> ::=  &quot;break&quot;
+</pre>
+<p>Инструкция <a class="reference internal" href="#break"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code></a> может использоваться только внутри циклов <a class="reference internal" href="compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a> или <a class="reference internal" href="compound_stmts.html#while"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">while</span></code></a>, но не внутри определения функции или класса, вложенного в такой цикл.</p>
+<p id="index-31">Она завершает ближайший охватывающий цикл, пропуская необязательную часть <code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code>, если она у цикла есть.</p>
+<p>Если цикл <a class="reference internal" href="compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a> завершается инструкцией <a class="reference internal" href="#break"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code></a>, управляющая переменная цикла сохраняет своё текущее значение.</p>
+<p id="index-32">Когда <a class="reference internal" href="#break"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code></a> передаёт управление за пределы инструкции <a class="reference internal" href="compound_stmts.html#try"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">try</span></code></a> с частью <a class="reference internal" href="compound_stmts.html#finally"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">finally</span></code></a>, то перед фактическим выходом из цикла выполняется эта часть <code class="xref std std-keyword docutils literal notranslate"><span class="pre">finally</span></code>.</p>
+</section>
+<section id="the-continue-statement">
+<span id="continue"></span><h2><span class="section-number">7.10. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">continue</span></code><a class="headerlink" href="#the-continue-statement" title="Link to this heading">¶</a></h2>
+<pre id="index-33">
+<strong id="grammar-token-python-grammar-continue_stmt">continue_stmt</strong> ::=  &quot;continue&quot;
+</pre>
+<p>Инструкция <a class="reference internal" href="#continue"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">continue</span></code></a> может использоваться только внутри циклов <a class="reference internal" href="compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a> или <a class="reference internal" href="compound_stmts.html#while"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">while</span></code></a>, но не внутри определения функции или класса, вложенного в такой цикл. Она немедленно переходит к следующей итерации ближайшего охватывающего цикла.</p>
+<p>Когда <a class="reference internal" href="#continue"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">continue</span></code></a> передаёт управление за пределы инструкции <a class="reference internal" href="compound_stmts.html#try"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">try</span></code></a> с частью <a class="reference internal" href="compound_stmts.html#finally"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">finally</span></code></a>, то перед фактическим началом следующей итерации цикла выполняется эта часть <code class="xref std std-keyword docutils literal notranslate"><span class="pre">finally</span></code>.</p>
+</section>
+<section id="the-import-statement">
+<span id="from"></span><span id="import"></span><h2><span class="section-number">7.11. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code><a class="headerlink" href="#the-import-statement" title="Link to this heading">¶</a></h2>
+<pre id="index-34">
+<strong id="grammar-token-python-grammar-import_stmt">import_stmt    </strong> ::=  &quot;import&quot; <a class="reference internal" href="#grammar-token-python-grammar-module"><code class="xref docutils literal notranslate"><span class="pre">module</span></code></a> [&quot;as&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>] (&quot;,&quot; <a class="reference internal" href="#grammar-token-python-grammar-module"><code class="xref docutils literal notranslate"><span class="pre">module</span></code></a> [&quot;as&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>])*
+                     | &quot;from&quot; <a class="reference internal" href="#grammar-token-python-grammar-relative_module"><code class="xref docutils literal notranslate"><span class="pre">relative_module</span></code></a> &quot;import&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a> [&quot;as&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>]
+                     (&quot;,&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a> [&quot;as&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>])*
+                     | &quot;from&quot; <a class="reference internal" href="#grammar-token-python-grammar-relative_module"><code class="xref docutils literal notranslate"><span class="pre">relative_module</span></code></a> &quot;import&quot; &quot;(&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a> [&quot;as&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>]
+                     (&quot;,&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a> [&quot;as&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>])* [&quot;,&quot;] &quot;)&quot;
+                     | &quot;from&quot; <a class="reference internal" href="#grammar-token-python-grammar-relative_module"><code class="xref docutils literal notranslate"><span class="pre">relative_module</span></code></a> &quot;import&quot; &quot;*&quot;
+<strong id="grammar-token-python-grammar-module">module         </strong> ::=  (<a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a> &quot;.&quot;)* <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>
+<strong id="grammar-token-python-grammar-relative_module">relative_module</strong> ::=  &quot;.&quot;* <a class="reference internal" href="#grammar-token-python-grammar-module"><code class="xref docutils literal notranslate"><span class="pre">module</span></code></a> | &quot;.&quot;+
+</pre>
+<p>Базовая форма инструкции импорта (без части <a class="reference internal" href="#from"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">from</span></code></a>) выполняется в два этапа:</p>
+<ol class="arabic simple">
+<li><p>находится модуль, который при необходимости загружается и инициализируется</p></li>
+<li><p>define a name or names in the local namespace for the scope where
+the <a class="reference internal" href="#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a> statement occurs.</p></li>
+</ol>
+<p>Когда инструкция содержит несколько частей (разделённых запятыми), эти два шага выполняются отдельно для каждой части, словно каждая из них была записана в виде отдельной инструкции импорта.</p>
+<p>Подробности первого шага — поиска и загрузки модулей — описаны в разделе <a class="reference internal" href="import.html#importsystem"><span class="std std-ref">система импорта</span></a>, который также рассматривает различные типы пакетов и модулей, которые могут быть импортированы, а также все хуки, с помощью которых можно настраивать систему импорта. Обратите внимание, что ошибки на этом этапе могут означать то, что модуль не удалось найти, <em>либо</em> что ошибка произошла при инициализации модуля, которая включает выполнение его кода.</p>
+<p>Если запрошенный модуль успешно получен, он будет доступен в локальном пространстве имён одним из трёх способов:</p>
+<ul class="simple" id="index-35">
+<li><p>Если за именем модуля следует <code class="xref std std-keyword docutils literal notranslate"><span class="pre">as</span></code>, то имя после <code class="xref std std-keyword docutils literal notranslate"><span class="pre">as</span></code>, связывается непосредственно с импортированным модулем.</p></li>
+<li><p>Если другое имя не указано и импортируемый модуль является модулем верхнего уровня, имя модуля связывается в локальном пространстве имён как ссылка на импортированный модуль.</p></li>
+<li><p>Если импортируемый модуль <em>не</em> является модулем верхнего уровня, то имя пакета верхнего уровня, содержащего модуль, связывается в локальном пространстве имён как ссылка на этот пакет. Доступ к импортированному модулю должен осуществляться по его полному имени, а не напрямую.</p></li>
+</ul>
+<p id="index-36">Форма <a class="reference internal" href="#from"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">from</span></code></a> использует немного более сложный процесс:</p>
+<ol class="arabic simple">
+<li><p>находится модуль, указанный в части <a class="reference internal" href="#from"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">from</span></code></a>, при необходимости он загружается и инициализируется;</p></li>
+<li><p>для каждого идентификатора, указанного в части <a class="reference internal" href="#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a>:</p>
+<ol class="arabic simple">
+<li><p>проверяется, есть ли у импортированного модуля атрибут с этим именем</p></li>
+<li><p>если атрибут не найден, осуществляется попытка импортировать подмодуль с этим именем и снова проверить наличие атрибута в нём</p></li>
+<li><p>если атрибут всё ещё не найден, возбуждается исключение <a class="reference internal" href="../library/exceptions.html#ImportError" title="ImportError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ImportError</span></code></a></p></li>
+<li><p>otherwise, a reference to that value is stored in the local namespace,
+using the name in the <code class="xref std std-keyword docutils literal notranslate"><span class="pre">as</span></code> clause if it is present,
+otherwise using the attribute name</p></li>
+</ol>
+</li>
+</ol>
+<p>Примеры:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">foo</span>                 <span class="c1"># foo imported and bound locally</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">foo.bar.baz</span>         <span class="c1"># foo, foo.bar, and foo.bar.baz imported, foo bound locally</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">foo.bar.baz</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fbb</span>  <span class="c1"># foo, foo.bar, and foo.bar.baz imported, foo.bar.baz bound as fbb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">foo.bar</span><span class="w"> </span><span class="kn">import</span> <span class="n">baz</span>    <span class="c1"># foo, foo.bar, and foo.bar.baz imported, foo.bar.baz bound as baz</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">foo</span><span class="w"> </span><span class="kn">import</span> <span class="n">attr</span>       <span class="c1"># foo imported and foo.attr bound as attr</span>
+</pre></div>
+</div>
+<p id="index-37">Если список идентификаторов заменён на звёздочку (<code class="docutils literal notranslate"><span class="pre">'*'</span></code>), все общедоступные имена, определённые в модуле, связываются в локальном пространстве имён той области видимости, где встречается инструкция <a class="reference internal" href="#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a>.</p>
+<p id="index-38">The <em>public names</em> defined by a module are determined by checking the module’s
+namespace for a variable named <code class="docutils literal notranslate"><span class="pre">__all__</span></code>; if defined, it must be a sequence
+of strings which are names defined or imported by that module.  The names
+given in <code class="docutils literal notranslate"><span class="pre">__all__</span></code> are all considered public and are required to exist.  If
+<code class="docutils literal notranslate"><span class="pre">__all__</span></code> is not defined, the set of public names includes all names found
+in the module’s namespace which do not begin with an underscore character
+(<code class="docutils literal notranslate"><span class="pre">'_'</span></code>).  <code class="docutils literal notranslate"><span class="pre">__all__</span></code> should contain the entire public API. It is intended
+to avoid accidentally exporting items that are not part of the API (such as
+library modules which were imported and used within the module).</p>
+<p>Форма импорта с подстановочным знаком — <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">module</span> <span class="pre">import</span> <span class="pre">*</span></code> — разрешена только на уровне модуля. Попытка использовать её внутри определения класса или функции приводит к возбуждению исключения <a class="reference internal" href="../library/exceptions.html#SyntaxError" title="SyntaxError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">SyntaxError</span></code></a>.</p>
+<p id="index-39">При указании импортируемого модуля не обязательно задавать его абсолютное имя. Если модуль или пакет находится внутри другого пакета, можно выполнить относительный импорт в пределах того же верхнеуровневого пакета, не указывая его имя. Используя ведущие точки в имени модуля или пакета после ключевого слова <a class="reference internal" href="#from"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">from</span></code></a>, можно указать, на сколько уровней вверх по иерархии пакетов следует подняться, не перечисляя точные имена. Одна ведущая точка означает текущий пакет, в котором находится модуль, выполняющий импорт. Две точки — подъём на один уровень вверх, три точки — на два уровня и так далее. Так, при выполнении <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.</span> <span class="pre">import</span> <span class="pre">mod</span></code> из модуля в пакете <code class="docutils literal notranslate"><span class="pre">pkg</span></code> будет импортирован <code class="docutils literal notranslate"><span class="pre">pkg.mod</span></code>. При выполнении <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">..subpkg2</span> <span class="pre">import</span> <span class="pre">mod</span></code> из <code class="docutils literal notranslate"><span class="pre">pkg.subpkg1</span></code> будет импортирован <code class="docutils literal notranslate"><span class="pre">pkg.subpkg2.mod</span></code>. Спецификация относительных импортов приведена в разделе <a class="reference internal" href="import.html#relativeimports"><span class="std std-ref">Относительные импорты внутри пакета</span></a>.</p>
+<p>Функция <a class="reference internal" href="../library/importlib.html#importlib.import_module" title="importlib.import_module"><code class="xref py py-func docutils literal notranslate"><span class="pre">importlib.import_module()</span></code></a> предназначена для поддержки приложений, которые динамически определяют загружаемые модули.</p>
+<p class="audit-hook">Возбуждает <a class="reference internal" href="../library/sys.html#auditing"><span class="std std-ref">событие аудита</span></a> <code class="docutils literal notranslate"><span class="pre">import</span></code> с аргументами <code class="docutils literal notranslate"><span class="pre">module</span></code>, <code class="docutils literal notranslate"><span class="pre">filename</span></code>, <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>, <code class="docutils literal notranslate"><span class="pre">sys.meta_path</span></code> и <code class="docutils literal notranslate"><span class="pre">sys.path_hooks</span></code>.</p>
+<section id="future-statements">
+<span id="future"></span><h3><span class="section-number">7.11.1. </span>Инструкции будущих возможностей<a class="headerlink" href="#future-statements" title="Link to this heading">¶</a></h3>
+<p id="index-40"><em class="dfn">Инструкция будущих возможностей</em> — это директива компилятору, указывающая, что данный модуль должен компилироваться с использованием синтаксиса или семантики, которые станут стандартными в одном из будущих выпусков Python.</p>
+<p>Эти инструкции предназначены для упрощения перехода на будущие версии Python, которые вносят в язык несовместимые изменения. Они позволяют использовать новые возможности на уровне отдельных модулей ещё до того, как они станут стандартными в будущих выпусках Python.</p>
+<pre>
+<strong id="grammar-token-python-grammar-future_stmt">future_stmt</strong> ::=  &quot;from&quot; &quot;__future__&quot; &quot;import&quot; <a class="reference internal" href="#grammar-token-python-grammar-feature"><code class="xref docutils literal notranslate"><span class="pre">feature</span></code></a> [&quot;as&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>]
+                 (&quot;,&quot; <a class="reference internal" href="#grammar-token-python-grammar-feature"><code class="xref docutils literal notranslate"><span class="pre">feature</span></code></a> [&quot;as&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>])*
+                 | &quot;from&quot; &quot;__future__&quot; &quot;import&quot; &quot;(&quot; <a class="reference internal" href="#grammar-token-python-grammar-feature"><code class="xref docutils literal notranslate"><span class="pre">feature</span></code></a> [&quot;as&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>]
+                 (&quot;,&quot; <a class="reference internal" href="#grammar-token-python-grammar-feature"><code class="xref docutils literal notranslate"><span class="pre">feature</span></code></a> [&quot;as&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>])* [&quot;,&quot;] &quot;)&quot;
+<strong id="grammar-token-python-grammar-feature">feature    </strong> ::=  <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>
+</pre>
+<p>Инструкции будущих возможностей должны находиться в начале модуля. Перед ними могут встречаться только следующие строки:</p>
+<ul class="simple">
+<li><p>строка документации модуля (если она есть),</p></li>
+<li><p>комментарии,</p></li>
+<li><p>пустые строки и</p></li>
+<li><p>другие инструкции будущих возможностей.</p></li>
+</ul>
+<p>Единственная функциональность, требующая использования инструкции будущих возможностей — это <code class="docutils literal notranslate"><span class="pre">annotations</span></code> (см. <span class="target" id="index-56"></span><a class="pep reference external" href="https://peps.python.org/pep-0563/"><strong>PEP 563</strong></a>).</p>
+<p>Инструкции будущих возможностей, включающие историческую функциональность, по-прежнему распознаются интерпретатором Python 3. Список таких возможностей включает: <code class="docutils literal notranslate"><span class="pre">absolute_import</span></code>, <code class="docutils literal notranslate"><span class="pre">division</span></code>, <code class="docutils literal notranslate"><span class="pre">generators</span></code>, <code class="docutils literal notranslate"><span class="pre">generator_stop</span></code>, <code class="docutils literal notranslate"><span class="pre">unicode_literals</span></code>, <code class="docutils literal notranslate"><span class="pre">print_function</span></code>, <code class="docutils literal notranslate"><span class="pre">nested_scopes</span></code> и <code class="docutils literal notranslate"><span class="pre">with_statement</span></code>. Все такие инструкции избыточны, поскольку вся эта функциональность уже включена, и сохраняются только для обратной совместимости.</p>
+<p>Инструкции будущих возможностей распознаются и обрабатываются особым образом на этапе компиляции: изменения в семантике базовых конструкций часто реализуются за счёт генерации другого кода. В некоторых случаях новая возможность может даже вводить несовместимый синтаксис (например, новое зарезервированное слово), и тогда компилятору требуется по-другому анализировать модуль. Такие решения нельзя откладывать до времени выполнения.</p>
+<p>Для каждого конкретного выпуска Python компилятор знает, какие имена возможностей определены, и выдаёт ошибку на этапе компиляции, если инструкция будущих возможностей содержит неизвестное ему имя.</p>
+<p>Непосредственная семантика времени выполнения такая же, как у обычной инструкции импорта: существует стандартный модуль <a class="reference internal" href="../library/__future__.html#module-__future__" title="__future__: Future statement definitions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">__future__</span></code></a>, описанный далее, и он импортируется обычным образом в момент выполнения инструкции будущих возможностей.</p>
+<p>Более существенные аспекты семантики времени выполнения зависят от конкретной функциональности, включаемой инструкцией будущих возможностей.</p>
+<p>Обратите внимание, что в этой инструкции нет ничего особенного:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">__future__</span> <span class="p">[</span><span class="k">as</span> <span class="n">name</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Это не инструкция будущих возможностей, а обычная инструкция импорта, не имеющая ни специальной семантики, ни синтаксических ограничений.</p>
+<p>Код, который компилируется с помощью встроенных функций <a class="reference internal" href="../library/functions.html#exec" title="exec"><code class="xref py py-func docutils literal notranslate"><span class="pre">exec()</span></code></a> и <a class="reference internal" href="../library/functions.html#compile" title="compile"><code class="xref py py-func docutils literal notranslate"><span class="pre">compile()</span></code></a> и при этом находится в модуле <code class="xref py py-mod docutils literal notranslate"><span class="pre">M</span></code>, содержащем инструкцию будущих возможностей, по умолчанию будет использовать новый синтаксис или семантику, связанные с этой инструкцией. Это поведение можно изменить с помощью дополнительных аргументов функции <a class="reference internal" href="../library/functions.html#compile" title="compile"><code class="xref py py-func docutils literal notranslate"><span class="pre">compile()</span></code></a> — подробности см. в её документации.</p>
+<p>Инструкция будущих возможностей, введённая в интерактивной командной строке интерпретатора, действует до конца текущего сеанса. Если интерпретатор запущен с опцией <a class="reference internal" href="../using/cmdline.html#cmdoption-i"><code class="xref std std-option docutils literal notranslate"><span class="pre">-i</span></code></a>, ему передан скрипт для выполнения, и этот скрипт содержит инструкцию будущих возможностей, то она будет действовать и в интерактивном сеансе, который начинается после выполнения скрипта.</p>
+<div class="admonition seealso">
+<p class="admonition-title">См.также</p>
+<dl class="simple">
+<dt><span class="target" id="index-57"></span><a class="pep reference external" href="https://peps.python.org/pep-0236/"><strong>PEP 236</strong></a> — Назад в __будущее__</dt><dd><p>Первоначальное предложение механизма __future__.</p>
+</dd>
+</dl>
+</div>
+</section>
+</section>
+<section id="the-global-statement">
+<span id="global"></span><h2><span class="section-number">7.12. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code><a class="headerlink" href="#the-global-statement" title="Link to this heading">¶</a></h2>
+<pre id="index-43">
+<strong id="grammar-token-python-grammar-global_stmt">global_stmt</strong> ::=  &quot;global&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a> (&quot;,&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>)*
+</pre>
+<p>The <a class="reference internal" href="#global"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code></a> statement is a declaration which holds for the entire
+current code block.  It means that the listed identifiers are to be interpreted
+as globals.  It would be impossible to assign to a global variable without
+<code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code>, although free variables may refer to globals without being
+declared global.</p>
+<p>Names listed in a <a class="reference internal" href="#global"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code></a> statement must not be used in the same code
+block textually preceding that <code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code> statement.</p>
+<p>Names listed in a <a class="reference internal" href="#global"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code></a> statement must not be defined as formal
+parameters, or as targets in <a class="reference internal" href="compound_stmts.html#with"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">with</span></code></a> statements or <a class="reference internal" href="compound_stmts.html#except"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">except</span></code></a> clauses, or in a <a class="reference internal" href="compound_stmts.html#for"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a> target list, <a class="reference internal" href="compound_stmts.html#class"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">class</span></code></a>
+definition, function definition, <a class="reference internal" href="#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a> statement, or variable
+annotation.</p>
+<div class="impl-detail compound">
+<p><strong>Деталь реализации CPython:</strong> The current implementation does not enforce some of these restrictions, but
+programs should not abuse this freedom, as future implementations may enforce
+them or silently change the meaning of the program.</p>
+</div>
+<p id="index-44"><strong>Примечание для программиста:</strong> инструкция <a class="reference internal" href="#global"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code></a> является директивой для анализатора. Она применяется только к коду, который анализируется одновременно с инструкцией <code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code>. В частности, инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code> в строке или объекте кода, переданном встроенной функции <a class="reference internal" href="../library/functions.html#exec" title="exec"><code class="xref py py-func docutils literal notranslate"><span class="pre">exec()</span></code></a>, не влияет на блок кода, <em>содержащий</em> вызов функции, и код внутри такой строки не подчиняется инструкциям <code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code> из кода, содержащего вызов функции. То же самое относится к функциям <a class="reference internal" href="../library/functions.html#eval" title="eval"><code class="xref py py-func docutils literal notranslate"><span class="pre">eval()</span></code></a> и <a class="reference internal" href="../library/functions.html#compile" title="compile"><code class="xref py py-func docutils literal notranslate"><span class="pre">compile()</span></code></a>.</p>
+</section>
+<section id="the-nonlocal-statement">
+<span id="nonlocal"></span><h2><span class="section-number">7.13. </span>Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">nonlocal</span></code><a class="headerlink" href="#the-nonlocal-statement" title="Link to this heading">¶</a></h2>
+<pre id="index-45">
+<strong id="grammar-token-python-grammar-nonlocal_stmt">nonlocal_stmt</strong> ::=  &quot;nonlocal&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a> (&quot;,&quot; <a class="reference internal" href="lexical_analysis.html#grammar-token-python-grammar-identifier"><code class="xref docutils literal notranslate"><span class="pre">identifier</span></code></a>)*
+</pre>
+<p>The <a class="reference internal" href="#nonlocal"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">nonlocal</span></code></a> statement causes the listed identifiers to refer to
+previously bound variables in the nearest enclosing scope excluding globals.
+This is important because the default behavior for binding is to search the
+local namespace first.  The statement allows encapsulated code to rebind
+variables outside of the local scope besides the global (module) scope.</p>
+<p>Names listed in a <a class="reference internal" href="#nonlocal"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">nonlocal</span></code></a> statement, unlike those listed in a
+<a class="reference internal" href="#global"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">global</span></code></a> statement, must refer to pre-existing bindings in an
+enclosing scope (the scope in which a new binding should be created cannot
+be determined unambiguously).</p>
+<p>Names listed in a <a class="reference internal" href="#nonlocal"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">nonlocal</span></code></a> statement must not collide with
+pre-existing bindings in the local scope.</p>
+<div class="admonition seealso">
+<p class="admonition-title">См.также</p>
+<dl class="simple">
+<dt><span class="target" id="index-58"></span><a class="pep reference external" href="https://peps.python.org/pep-3104/"><strong>PEP 3104</strong></a> — Доступ к именам во внешних областях видимости</dt><dd><p>Спецификация инструкции <a class="reference internal" href="#nonlocal"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">nonlocal</span></code></a>.</p>
+</dd>
+</dl>
+</div>
+</section>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="expressions.html"><span>Предыдущий раздел</span><span class="section-number">6. </span>Выражения</a>
+    <a class="next" href="compound_stmts.html"><span>Следующий раздел</span><span class="section-number">8. </span>Составные инструкции</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Software Packaging and Distribution &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="distutils — Building and installing Python modules" href="distutils.html" />
+    <link rel="prev" title="tracemalloc — Trace memory allocations" href="tracemalloc.html" />
+    <link rel="canonical" href="https://docs.python.org/3/library/distribution.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="software-packaging-and-distribution">
+<h1>Software Packaging and Distribution<a class="headerlink" href="#software-packaging-and-distribution" title="Link to this heading">¶</a></h1>
+<p>These libraries help you with publishing and installing Python software.
+While these modules are designed to work in conjunction with the
+<a class="reference external" href="https://pypi.org">Python Package Index</a>, they can also be used
+with a local index server, or without any index server at all.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="distutils.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">distutils</span></code> — Building and installing Python modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ensurepip.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">ensurepip</span></code> — Bootstrapping the <code class="docutils literal notranslate"><span class="pre">pip</span></code> installer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="ensurepip.html#command-line-interface">Command line interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ensurepip.html#module-api">Module API</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="venv.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">venv</span></code> — Creation of virtual environments</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="venv.html#creating-virtual-environments">Creating virtual environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="venv.html#how-venvs-work">How venvs work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="venv.html#api">API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="venv.html#an-example-of-extending-envbuilder">An example of extending <code class="docutils literal notranslate"><span class="pre">EnvBuilder</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="zipapp.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">zipapp</span></code> — Manage executable Python zip archives</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="zipapp.html#basic-example">Basic Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zipapp.html#command-line-interface">Command-Line Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zipapp.html#python-api">Python API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zipapp.html#examples">Примеры</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zipapp.html#specifying-the-interpreter">Specifying the Interpreter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="zipapp.html#creating-standalone-applications-with-zipapp">Creating Standalone Applications with zipapp</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="zipapp.html#making-a-windows-executable">Making a Windows executable</a></li>
+<li class="toctree-l3"><a class="reference internal" href="zipapp.html#caveats">Caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="zipapp.html#the-python-zip-application-archive-format">The Python Zip Application Archive Format</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="tracemalloc.html"><span>Предыдущий раздел</span><code class="xref py py-mod docutils literal notranslate"><span class="pre">tracemalloc</span></code> — Trace memory allocations</a>
+    <a class="next" href="distutils.html"><span>Следующий раздел</span><code class="xref py py-mod docutils literal notranslate"><span class="pre">distutils</span></code> — Building and installing Python modules</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

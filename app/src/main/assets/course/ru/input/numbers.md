@@ -126,3 +126,5 @@ print(f"Это {height * 100} сантиметров")
 - Цена, рост, температура — могут быть дробными, `float`.
 
 Если не знаете, что введёт человек, выбирайте `float`: он поймёт и `5`, и `5.5`.
+
+**Справочник:** [функция int](docs:library/functions.html#int) и [функция float](docs:library/functions.html#float).

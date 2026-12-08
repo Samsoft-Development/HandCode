@@ -104,3 +104,5 @@ print(score)
 ```python error
 print(points)
 ```
+
+**Справочник:** [неформальное введение в Python](docs:tutorial/introduction.html).

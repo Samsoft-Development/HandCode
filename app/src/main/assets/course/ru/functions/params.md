@@ -160,3 +160,5 @@ rectangle(3)
 ```
 
 > Параметры живут только внутри функции. Снаружи переменных `width` и `height` нет — подробнее об этом через урок.
+
+**Справочник:** [значения по умолчанию](docs:tutorial/controlflow.html#default-argument-values).

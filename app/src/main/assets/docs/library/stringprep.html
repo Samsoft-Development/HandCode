@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>stringprep — Internet String Preparation &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="readline — GNU readline interface" href="readline.html" />
+    <link rel="prev" title="unicodedata — Unicode Database" href="unicodedata.html" />
+    <link rel="canonical" href="https://docs.python.org/3/library/stringprep.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="module-stringprep">
+<span id="stringprep-internet-string-preparation"></span><h1><a class="reference internal" href="#module-stringprep" title="stringprep: String preparation, as per RFC 3453"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stringprep</span></code></a> — Internet String Preparation<a class="headerlink" href="#module-stringprep" title="Link to this heading">¶</a></h1>
+<p><strong>Source code:</strong> <a class="reference external" href="https://github.com/python/cpython/tree/3.11/Lib/stringprep.py">Lib/stringprep.py</a></p>
+<hr class="docutils" />
+<p>When identifying things (such as host names) in the internet, it is often
+necessary to compare such identifications for «equality». Exactly how this
+comparison is executed may depend on the application domain, e.g. whether it
+should be case-insensitive or not. It may be also necessary to restrict the
+possible identifications, to allow only identifications consisting of
+«printable» characters.</p>
+<p><span class="target" id="index-0"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3454.html"><strong>RFC 3454</strong></a> defines a procedure for «preparing» Unicode strings in internet
+protocols. Before passing strings onto the wire, they are processed with the
+preparation procedure, after which they have a certain normalized form. The RFC
+defines a set of tables, which can be combined into profiles. Each profile must
+define which tables it uses, and what other optional parts of the <code class="docutils literal notranslate"><span class="pre">stringprep</span></code>
+procedure are part of the profile. One example of a <code class="docutils literal notranslate"><span class="pre">stringprep</span></code> profile is
+<code class="docutils literal notranslate"><span class="pre">nameprep</span></code>, which is used for internationalized domain names.</p>
+<p>The module <a class="reference internal" href="#module-stringprep" title="stringprep: String preparation, as per RFC 3453"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stringprep</span></code></a> only exposes the tables from <span class="target" id="index-1"></span><a class="rfc reference external" href="https://datatracker.ietf.org/doc/html/rfc3454.html"><strong>RFC 3454</strong></a>. As these
+tables would be very large to represent as dictionaries or lists, the
+module uses the Unicode character database internally. The module source code
+itself was generated using the <code class="docutils literal notranslate"><span class="pre">mkstringprep.py</span></code> utility.</p>
+<p>As a result, these tables are exposed as functions, not as data structures.
+There are two kinds of tables in the RFC: sets and mappings. For a set,
+<a class="reference internal" href="#module-stringprep" title="stringprep: String preparation, as per RFC 3453"><code class="xref py py-mod docutils literal notranslate"><span class="pre">stringprep</span></code></a> provides the «characteristic function», i.e. a function that
+returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the parameter is part of the set. For mappings, it provides the
+mapping function: given the key, it returns the associated value. Below is a
+list of all functions available in the module.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_a1">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_a1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_a1" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableA.1 (Unassigned code points in Unicode 3.2).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_b1">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_b1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_b1" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableB.1 (Commonly mapped to nothing).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.map_table_b2">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">map_table_b2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.map_table_b2" title="Link to this definition">¶</a></dt>
+<dd><p>Return the mapped value for <em>code</em> according to tableB.2 (Mapping for
+case-folding used with NFKC).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.map_table_b3">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">map_table_b3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.map_table_b3" title="Link to this definition">¶</a></dt>
+<dd><p>Return the mapped value for <em>code</em> according to tableB.3 (Mapping for
+case-folding used with no normalization).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c11">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c11</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c11" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.1.1  (ASCII space characters).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c12">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c12</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c12" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.1.2  (Non-ASCII space characters).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c11_c12">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c11_c12</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c11_c12" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.1  (Space characters, union of C.1.1 and
+C.1.2).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c21">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c21</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c21" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.2.1  (ASCII control characters).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c22">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c22</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c22" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.2.2  (Non-ASCII control characters).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c21_c22">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c21_c22</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c21_c22" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.2  (Control characters, union of C.2.1 and
+C.2.2).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c3">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c3" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.3  (Private use).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c4">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c4" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.4  (Non-character code points).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c5">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c5</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c5" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.5  (Surrogate codes).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c6">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c6</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c6" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.6  (Inappropriate for plain text).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c7">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c7</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c7" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.7  (Inappropriate for canonical
+representation).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c8">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c8</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c8" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.8  (Change display properties or are
+deprecated).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_c9">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_c9</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_c9" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableC.9  (Tagging characters).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_d1">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_d1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_d1" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableD.1  (Characters with bidirectional property
+«R» or «AL»).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stringprep.in_table_d2">
+<span class="sig-prename descclassname"><span class="pre">stringprep.</span></span><span class="sig-name descname"><span class="pre">in_table_d2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">code</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#stringprep.in_table_d2" title="Link to this definition">¶</a></dt>
+<dd><p>Determine whether <em>code</em> is in tableD.2  (Characters with bidirectional property
+«L»).</p>
+</dd></dl>
+
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="unicodedata.html"><span>Предыдущий раздел</span><code class="xref py py-mod docutils literal notranslate"><span class="pre">unicodedata</span></code> — Unicode Database</a>
+    <a class="next" href="readline.html"><span>Следующий раздел</span><code class="xref py py-mod docutils literal notranslate"><span class="pre">readline</span></code> — GNU readline interface</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

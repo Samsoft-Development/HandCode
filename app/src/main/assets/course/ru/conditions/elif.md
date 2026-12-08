@@ -135,3 +135,5 @@ elif temperature > 20:
 else:
     print("Прохладно")
 ```
+
+**Справочник:** [инструкция if и elif](docs:tutorial/controlflow.html#if-statements).

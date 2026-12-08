@@ -117,3 +117,5 @@ age = 14
 if age >= 12:
 print("Можно смотреть")
 ```
+
+**Справочник:** [инструкция if](docs:tutorial/controlflow.html#if-statements).

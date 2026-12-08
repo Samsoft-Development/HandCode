@@ -157,3 +157,5 @@ word = "кот"
 word = "р" + word[1:]
 print(word)
 ```
+
+**Справочник:** [операции со списками и строками](docs:library/stdtypes.html#common-sequence-operations).

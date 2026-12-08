@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3. Неформальное введение в Python &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="4. Больше инструментов управления потоком выполнения программы" href="controlflow.html" />
+    <link rel="prev" title="2. Использование интерпретатора Python" href="interpreter.html" />
+    <link rel="canonical" href="https://docs.python.org/3/tutorial/introduction.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="an-informal-introduction-to-python">
+<span id="tut-informal"></span><h1><span class="section-number">3. </span>Неформальное введение в Python<a class="headerlink" href="#an-informal-introduction-to-python" title="Link to this heading">¶</a></h1>
+<p>В следующих примерах ввод и вывод отличаются по наличию или отсутствию приглашений  (<a class="reference internal" href="../glossary.html#term-0"><span class="xref std std-term">&gt;&gt;&gt;</span></a> и <a class="reference internal" href="../glossary.html#term-..."><span class="xref std std-term">…</span></a>). Чтобы повторить пример, вы должны ввести всё, что в нём написано после приглашения, когда оно появится. Строки, которые не начинаются с приглашения, — это вывод интерпретатора. Обратите внимание, что вторичное приглашение, стоящее в примере на отдельной строке, означает, что вы должны ввести пустую строку. Это используется для завершения многострочной команды.</p>
+<p>You can toggle the display of prompts and output by clicking on <code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;</span></code>
+in the upper-right corner of an example box.  If you hide the prompts
+and output for an example, then you can easily copy and paste the input
+lines into your interpreter.</p>
+<p id="index-0">Многие примеры в этом руководстве, даже те, что вводятся в интерактивной оболочке, содержат комментарии. Комментарии в Python начинаются со знака решётки, <code class="docutils literal notranslate"><span class="pre">#</span></code>, и продолжаются до конца физической строки. Комментарий может стоять в начале строки или после пробелов или кода, но не внутри строкового литерала. Знак решётки внутри строкового литерала — это просто символ решётки. Поскольку комментарии предназначены для пояснения кода и не интерпретируются Python, их можно опускать при наборе примеров.</p>
+<p>Несколько примеров:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># this is the first comment</span>
+<span class="n">spam</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># and this is the second comment</span>
+          <span class="c1"># ... and now a third!</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"# This is not a comment because it's inside quotes."</span>
+</pre></div>
+</div>
+<section id="using-python-as-a-calculator">
+<span id="tut-calculator"></span><h2><span class="section-number">3.1. </span>Использование Python как калькулятор<a class="headerlink" href="#using-python-as-a-calculator" title="Link to this heading">¶</a></h2>
+<p>Давайте попробуем несколько простых команд Python. Запустите интерпретатор и дождитесь основного приглашения, <code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;</span></code>. (Это не должно занять много времени.)</p>
+<section id="numbers">
+<span id="tut-numbers"></span><h3><span class="section-number">3.1.1. </span>Числа<a class="headerlink" href="#numbers" title="Link to this heading">¶</a></h3>
+<p>The interpreter acts as a simple calculator: you can type an expression at it
+and it will write the value.  Expression syntax is straightforward: the
+operators <code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">*</span></code> and <code class="docutils literal notranslate"><span class="pre">/</span></code> can be used to perform
+arithmetic; parentheses (<code class="docutils literal notranslate"><span class="pre">()</span></code>) can be used for grouping.
+For example:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span>
+<span class="go">4</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">50</span> <span class="o">-</span> <span class="mi">5</span><span class="o">*</span><span class="mi">6</span>
+<span class="go">20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="mi">50</span> <span class="o">-</span> <span class="mi">5</span><span class="o">*</span><span class="mi">6</span><span class="p">)</span> <span class="o">/</span> <span class="mi">4</span>
+<span class="go">5.0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">8</span> <span class="o">/</span> <span class="mi">5</span>  <span class="c1"># division always returns a floating point number</span>
+<span class="go">1.6</span>
+</pre></div>
+</div>
+<p>Целые числа (например <code class="docutils literal notranslate"><span class="pre">2</span></code>, <code class="docutils literal notranslate"><span class="pre">4</span></code>, <code class="docutils literal notranslate"><span class="pre">20</span></code>) имеют тип <a class="reference internal" href="../library/functions.html#int" title="int"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, числа с дробной частью (например <code class="docutils literal notranslate"><span class="pre">5.0</span></code>, <code class="docutils literal notranslate"><span class="pre">1.6</span></code>) имеют тип <a class="reference internal" href="../library/functions.html#float" title="float"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>. Подробнее о числовых типах мы поговорим позже в этом учебнике.</p>
+<p>Деление (<code class="docutils literal notranslate"><span class="pre">/</span></code>) всегда возвращает значение с плавающей точкой. Чтобы выполнить <a class="reference internal" href="../glossary.html#term-floor-division"><span class="xref std std-term">деление с округлением вниз</span></a> и получить целочисленный результат, вы можете использовать оператор <code class="docutils literal notranslate"><span class="pre">//</span></code>; для вычисления остатка вы можете использовать <code class="docutils literal notranslate"><span class="pre">%</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">17</span> <span class="o">/</span> <span class="mi">3</span>  <span class="c1"># classic division returns a float</span>
+<span class="go">5.666666666666667</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">17</span> <span class="o">//</span> <span class="mi">3</span>  <span class="c1"># floor division discards the fractional part</span>
+<span class="go">5</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">17</span> <span class="o">%</span> <span class="mi">3</span>  <span class="c1"># the % operator returns the remainder of the division</span>
+<span class="go">2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">5</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">2</span>  <span class="c1"># floored quotient * divisor + remainder</span>
+<span class="go">17</span>
+</pre></div>
+</div>
+<p>В Python можно использовать оператор <code class="docutils literal notranslate"><span class="pre">**</span></code> для вычисления степеней <a class="footnote-reference brackets" href="#id3" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">5</span> <span class="o">**</span> <span class="mi">2</span>  <span class="c1"># 5 squared</span>
+<span class="go">25</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">2</span> <span class="o">**</span> <span class="mi">7</span>  <span class="c1"># 2 to the power of 7</span>
+<span class="go">128</span>
+</pre></div>
+</div>
+<p>Знак равенства (<code class="docutils literal notranslate"><span class="pre">=</span></code>) используется для присвоения значения переменной. После присваивания результат не выводится — интерпретатор просто переходит к следующему приглашению.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">width</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">height</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">9</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">width</span> <span class="o">*</span> <span class="n">height</span>
+<span class="go">900</span>
+</pre></div>
+</div>
+<p>Если переменная не «определена» (ей не присвоено значение), попытка её использования приведёт к ошибке:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">n</span>  <span class="c1"># try to access an undefined variable</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">NameError</span>: <span class="n">name 'n' is not defined</span>
+</pre></div>
+</div>
+<p>В Python есть полноценная поддержка чисел с плавающей точкой; операторы с операндами разных типов преобразуют целое число в число с плавающей точкой:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="mi">4</span> <span class="o">*</span> <span class="mf">3.75</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="go">14.0</span>
+</pre></div>
+</div>
+<p>В интерактивном режиме, последнее напечатанное выражение присваивается переменной <code class="docutils literal notranslate"><span class="pre">_</span></code>. Это означает, что при использовании Python в качестве настольного калькулятора продолжать вычисления становится немного проще, например:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tax</span> <span class="o">=</span> <span class="mf">12.5</span> <span class="o">/</span> <span class="mi">100</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">price</span> <span class="o">=</span> <span class="mf">100.50</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">price</span> <span class="o">*</span> <span class="n">tax</span>
+<span class="go">12.5625</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">price</span> <span class="o">+</span> <span class="n">_</span>
+<span class="go">113.0625</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="go">113.06</span>
+</pre></div>
+</div>
+<p>Эту переменную следует рассматривать как доступную только для чтения. Не присваивайте ей значение явно — иначе вы создадите обычную локальную переменную с тем же именем, скрыв встроенную переменную с её магическим поведением.</p>
+<p>В дополнение к <a class="reference internal" href="../library/functions.html#int" title="int"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> и <a class="reference internal" href="../library/functions.html#float" title="float"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, Python поддерживает другие типы чисел, такие, как <a class="reference internal" href="../library/decimal.html#decimal.Decimal" title="decimal.Decimal"><code class="xref py py-class docutils literal notranslate"><span class="pre">Decimal</span></code></a> и <a class="reference internal" href="../library/fractions.html#fractions.Fraction" title="fractions.Fraction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Fraction</span></code></a>. Python также имеет встроенную поддержку <a class="reference internal" href="../library/stdtypes.html#typesnumeric"><span class="std std-ref">комплексных чисел</span></a>, и использует суффиксы <code class="docutils literal notranslate"><span class="pre">j</span></code> или <code class="docutils literal notranslate"><span class="pre">J</span></code> для обозначения мнимой части (например <code class="docutils literal notranslate"><span class="pre">3+5j</span></code>).</p>
+</section>
+<section id="text">
+<span id="tut-strings"></span><h3><span class="section-number">3.1.2. </span>Текст<a class="headerlink" href="#text" title="Link to this heading">¶</a></h3>
+<p>Python может работать с текстом (представленным типом <a class="reference internal" href="../library/stdtypes.html#str" title="str"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, так называемыми «строками») так же, как и числами. К тексту относятся символы «<code class="docutils literal notranslate"><span class="pre">!</span></code>», слова «<code class="docutils literal notranslate"><span class="pre">rabbit</span></code>», имена «<code class="docutils literal notranslate"><span class="pre">Paris</span></code>», предложения «<code class="docutils literal notranslate"><span class="pre">Got</span> <span class="pre">your</span> <span class="pre">back.</span></code>», и т.д. «<code class="docutils literal notranslate"><span class="pre">Yay!</span> <span class="pre">:)</span></code>». Строки можно заключать как в одинарные кавычки (<code class="docutils literal notranslate"><span class="pre">'...'</span></code>), так и в двойные (<code class="docutils literal notranslate"><span class="pre">&quot;...&quot;</span></code>) — результат будет одинаковым <a class="footnote-reference brackets" href="#id4" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'spam eggs'</span>  <span class="c1"># single quotes</span>
+<span class="go">'spam eggs'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"Paris rabbit got your back :)! Yay!"</span>  <span class="c1"># double quotes</span>
+<span class="go">'Paris rabbit got your back :)! Yay!'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'1975'</span>  <span class="c1"># digits and numerals enclosed in quotes are also strings</span>
+<span class="go">'1975'</span>
+</pre></div>
+</div>
+<p>Чтобы вставить кавычку внутри строки, нужно экранировать её, поставив перед ней <code class="docutils literal notranslate"><span class="pre">\</span></code>. В качестве альтернативы можно использовать другой тип кавычек:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'doesn</span><span class="se">\'</span><span class="s1">t'</span>  <span class="c1"># use \' to escape the single quote...</span>
+<span class="go">"doesn't"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"doesn't"</span>  <span class="c1"># ...or use double quotes instead</span>
+<span class="go">"doesn't"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'"Yes," they said.'</span>
+<span class="go">'"Yes," they said.'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"</span><span class="se">\"</span><span class="s2">Yes,</span><span class="se">\"</span><span class="s2"> they said."</span>
+<span class="go">'"Yes," they said.'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s1">'"Isn</span><span class="se">\'</span><span class="s1">t," they said.'</span>
+<span class="go">'"Isn\'t," they said.'</span>
+</pre></div>
+</div>
+<p>В оболочке Python определение строки и то, как она выводится, может выглядеть по-разному. Функция <a class="reference internal" href="../library/functions.html#print" title="print"><code class="xref py py-func docutils literal notranslate"><span class="pre">print()</span></code></a> обеспечивает более читаемый вывод, опуская окружающие кавычки и печатая экранированные и специальные символы:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="s1">'First line.</span><span class="se">\n</span><span class="s1">Second line.'</span>  <span class="c1"># \n means newline</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span>  <span class="c1"># without print(), special characters are included in the string</span>
+<span class="go">'First line.\nSecond line.'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>  <span class="c1"># with print(), special characters are interpreted, so \n produces new line</span>
+<span class="go">First line.</span>
+<span class="go">Second line.</span>
+</pre></div>
+</div>
+<p>Если вы не хотите, чтобы символы, перед которыми стоит <code class="docutils literal notranslate"><span class="pre">\</span></code>, интерпретировались как специальные, можно использовать <em>сырые строки</em>, добавив <code class="docutils literal notranslate"><span class="pre">r</span></code> перед открывающей кавычкой:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'C:\some</span><span class="se">\n</span><span class="s1">ame'</span><span class="p">)</span>  <span class="c1"># here \n means newline!</span>
+<span class="go">C:\some</span>
+<span class="go">ame</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">r</span><span class="s1">'C:\some\name'</span><span class="p">)</span>  <span class="c1"># note the r before the quote</span>
+<span class="go">C:\some\name</span>
+</pre></div>
+</div>
+<p>У сырых строк есть одна тонкая особенность: сырая строка не может заканчиваться нечётным количеством символов <code class="docutils literal notranslate"><span class="pre">\</span></code>. Подробнее об этом, а также о возможных обходных путях см. <a class="reference internal" href="../faq/programming.html#faq-programming-raw-string-backslash"><span class="std std-ref">соответствующий пункт ЧаВо</span></a>.</p>
+<p>String literals can span multiple lines.  One way is using triple-quotes:
+<code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;...&quot;&quot;&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">'''...'''</span></code>.  End of lines are automatically
+included in the string, but it’s possible to prevent this by adding a <code class="docutils literal notranslate"><span class="pre">\</span></code> at
+the end of the line.  The following example:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"""</span><span class="se">\</span>
+<span class="s2">Usage: thingy [OPTIONS]</span>
+<span class="s2">     -h                        Display this usage message</span>
+<span class="s2">     -H hostname               Hostname to connect to</span>
+<span class="s2">"""</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>produces the following output (note that the initial newline is not included):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: thingy [OPTIONS]
+     -h                        Display this usage message
+     -H hostname               Hostname to connect to
+</pre></div>
+</div>
+<p>Строки можно конкатенировать (склеивать) с помощью оператора <code class="docutils literal notranslate"><span class="pre">+</span></code> и повторять с помощью <code class="docutils literal notranslate"><span class="pre">*</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># 3 times 'un', followed by 'ium'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">3</span> <span class="o">*</span> <span class="s1">'un'</span> <span class="o">+</span> <span class="s1">'ium'</span>
+<span class="go">'unununium'</span>
+</pre></div>
+</div>
+<p>Два или более <em>строковых литерала</em> (то есть заключённых в кавычки) подряд автоматически объединяются.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'Py'</span> <span class="s1">'thon'</span>
+<span class="go">'Python'</span>
+</pre></div>
+</div>
+<p>Эта возможность особенно полезна, когда вы хотите разбить длинную строку:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Put several strings within parentheses '</span>
+<span class="gp">... </span>        <span class="s1">'to have them joined together.'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span>
+<span class="go">'Put several strings within parentheses to have them joined together.'</span>
+</pre></div>
+</div>
+<p>Это работает только с литералами, но не с переменными или выражениями:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">prefix</span> <span class="o">=</span> <span class="s1">'Py'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">prefix</span> <span class="s1">'thon'</span>  <span class="c1"># can't concatenate a variable and a string literal</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>
+<span class="w">    </span><span class="n">prefix</span> <span class="s1">'thon'</span>
+<span class="w">           </span><span class="pm">^^^^^^</span>
+<span class="gr">SyntaxError</span>: <span class="n">invalid syntax</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="s1">'un'</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span> <span class="s1">'ium'</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>
+<span class="w">    </span><span class="p">(</span><span class="s1">'un'</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span> <span class="s1">'ium'</span>
+<span class="w">               </span><span class="pm">^^^^^</span>
+<span class="gr">SyntaxError</span>: <span class="n">invalid syntax</span>
+</pre></div>
+</div>
+<p>Если вы хотите объединить переменные или переменную и литерал, используйте <code class="docutils literal notranslate"><span class="pre">+</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">prefix</span> <span class="o">+</span> <span class="s1">'thon'</span>
+<span class="go">'Python'</span>
+</pre></div>
+</div>
+<p>Строки можно <em>индексировать</em> (обращаться к символу по индексу), при этом первый символ имеет индекс 0. Отдельного символьного типа в Python нет — символом считается строка длины один:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span> <span class="o">=</span> <span class="s1">'Python'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># character in position 0</span>
+<span class="go">'P'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>  <span class="c1"># character in position 5</span>
+<span class="go">'n'</span>
+</pre></div>
+</div>
+<p>Индексы могут также иметь отрицательные значения и начинают отсчитываться справа:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># last character</span>
+<span class="go">'n'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># second-last character</span>
+<span class="go">'o'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">6</span><span class="p">]</span>
+<span class="go">'P'</span>
+</pre></div>
+</div>
+<p>Обратите внимание, что поскольку -0 равно 0, отрицательные индексы начинаются с -1.</p>
+<p>In addition to indexing, <em>slicing</em> is also supported.  While indexing is used
+to obtain individual characters, <em>slicing</em> allows you to obtain substring:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># characters from position 0 (included) to 2 (excluded)</span>
+<span class="go">'Py'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span>  <span class="c1"># characters from position 2 (included) to 5 (excluded)</span>
+<span class="go">'tho'</span>
+</pre></div>
+</div>
+<p>У срезов есть удобные значения по умолчанию: пропущенный первый индекс принимается равным нулю, пропущенный второй — длине разрезаемой строки.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>   <span class="c1"># character from the beginning to position 2 (excluded)</span>
+<span class="go">'Py'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">4</span><span class="p">:]</span>   <span class="c1"># characters from position 4 (included) to the end</span>
+<span class="go">'on'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>  <span class="c1"># characters from the second-last (included) to the end</span>
+<span class="go">'on'</span>
+</pre></div>
+</div>
+<p>Обратите внимание, что начало среза всегда включается, а конец — всегда исключается. Это гарантирует, что выражение <code class="docutils literal notranslate"><span class="pre">s[:i]</span> <span class="pre">+</span> <span class="pre">s[i:]</span></code> всегда равно <code class="docutils literal notranslate"><span class="pre">s</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">word</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span>
+<span class="go">'Python'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span> <span class="o">+</span> <span class="n">word</span><span class="p">[</span><span class="mi">4</span><span class="p">:]</span>
+<span class="go">'Python'</span>
+</pre></div>
+</div>
+<p>Один из способов запомнить, как работают срезы, — представить, что индексы указывают <em>между</em> символами, и левая граница первого символа имеет индекс 0. Тогда правая граница последнего символа строки длины <em>n</em> имеет индекс <em>n</em>, например:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span> <span class="o">+---+---+---+---+---+---+</span>
+ <span class="o">|</span> <span class="n">P</span> <span class="o">|</span> <span class="n">y</span> <span class="o">|</span> <span class="n">t</span> <span class="o">|</span> <span class="n">h</span> <span class="o">|</span> <span class="n">o</span> <span class="o">|</span> <span class="n">n</span> <span class="o">|</span>
+ <span class="o">+---+---+---+---+---+---+</span>
+ <span class="mi">0</span>   <span class="mi">1</span>   <span class="mi">2</span>   <span class="mi">3</span>   <span class="mi">4</span>   <span class="mi">5</span>   <span class="mi">6</span>
+<span class="o">-</span><span class="mi">6</span>  <span class="o">-</span><span class="mi">5</span>  <span class="o">-</span><span class="mi">4</span>  <span class="o">-</span><span class="mi">3</span>  <span class="o">-</span><span class="mi">2</span>  <span class="o">-</span><span class="mi">1</span>
+</pre></div>
+</div>
+<p>Верхняя строка чисел показывает позиции индексов 0…6 в строке; нижняя строка — соответствующие отрицательные индексы. Срез от <em>i</em> до <em>j</em> состоит из всех символов между границами, помеченными <em>i</em> и <em>j</em> соответственно.</p>
+<p>Для неотрицательных индексов длина среза равна разности индексов, если оба они находятся в допустимых пределах. Например, длина <code class="docutils literal notranslate"><span class="pre">word[1:3]</span></code> равна 2.</p>
+<p>Попытка использовать слишком большой индекс приведёт к ошибке:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">42</span><span class="p">]</span>  <span class="c1"># the word only has 6 characters</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">IndexError</span>: <span class="n">string index out of range</span>
+</pre></div>
+</div>
+<p>Однако выход за границы допустимого диапазона индексов в случае срезов обрабатывается корректно:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">42</span><span class="p">]</span>
+<span class="go">'on'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">42</span><span class="p">:]</span>
+<span class="go">''</span>
+</pre></div>
+</div>
+<p>Строки в Python нельзя изменять — они <a class="reference internal" href="../glossary.html#term-immutable"><span class="xref std std-term">неизменяемые</span></a>. Поэтому попытка присвоить значение элементу по индексу приводит к ошибке:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'J'</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">'str' object does not support item assignment</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span> <span class="o">=</span> <span class="s1">'py'</span>
+<span class="gt">Traceback (most recent call last):</span>
+  File <span class="nb">"&lt;stdin&gt;"</span>, line <span class="m">1</span>, in <span class="n">&lt;module&gt;</span>
+<span class="gr">TypeError</span>: <span class="n">'str' object does not support item assignment</span>
+</pre></div>
+</div>
+<p>Если вам нужна другая строка, вам следует создать новую:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="s1">'J'</span> <span class="o">+</span> <span class="n">word</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+<span class="go">'Jython'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">word</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="s1">'py'</span>
+<span class="go">'Pypy'</span>
+</pre></div>
+</div>
+<p>Встроенная функция <a class="reference internal" href="../library/functions.html#len" title="len"><code class="xref py py-func docutils literal notranslate"><span class="pre">len()</span></code></a> возвращает длину строки:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="s1">'supercalifragilisticexpialidocious'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="go">34</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">См.также</p>
+<dl class="simple">
+<dt><a class="reference internal" href="../library/stdtypes.html#textseq"><span class="std std-ref">Text Sequence Type — str</span></a></dt><dd><p>Строки являются примером <em>типа последовательностей</em> и поддерживают общие для них операции.</p>
+</dd>
+<dt><a class="reference internal" href="../library/stdtypes.html#string-methods"><span class="std std-ref">String Methods</span></a></dt><dd><p>Строки поддерживают множество методов для простых преобразований и поиска.</p>
+</dd>
+<dt><a class="reference internal" href="../reference/lexical_analysis.html#f-strings"><span class="std std-ref">f-строки</span></a></dt><dd><p>Строковые литералы со встроенными выражениями.</p>
+</dd>
+<dt><a class="reference internal" href="../library/string.html#formatstrings"><span class="std std-ref">Format String Syntax</span></a></dt><dd><p>Информацию о форматировании строк методом <a class="reference internal" href="../library/stdtypes.html#str.format" title="str.format"><code class="xref py py-meth docutils literal notranslate"><span class="pre">str.format()</span></code></a>.</p>
+</dd>
+<dt><a class="reference internal" href="../library/stdtypes.html#old-string-formatting"><span class="std std-ref">printf-style String Formatting</span></a></dt><dd><p>Старые операции форматирования, которые выполняются при применении оператора <code class="docutils literal notranslate"><span class="pre">%</span></code> к строке, описаны здесь подробнее.</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="lists">
+<span id="tut-lists"></span><h3><span class="section-number">3.1.3. </span>Списки<a class="headerlink" href="#lists" title="Link to this heading">¶</a></h3>
+<p>Python поддерживает ряд <em>составных</em> типов данных, которые используются для объединения других значений. Наиболее универсальный из них — <em>список</em>. Он записывается как набор значений (элементов), разделённых запятыми, заключённых в квадратные скобки. Списки могут содержать элементы разных типов, но обычно элементы имеют один и тот же тип.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">25</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span>
+<span class="go">[1, 4, 9, 16, 25]</span>
+</pre></div>
+</div>
+<p>Подобно строкам (и всем другим встроенным типам <a class="reference internal" href="../glossary.html#term-sequence"><span class="xref std std-term">последовательностей</span></a>), списки можно индексировать и брать из них срезы:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># indexing returns the item</span>
+<span class="go">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">25</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">:]</span>  <span class="c1"># slicing returns a new list</span>
+<span class="go">[9, 16, 25]</span>
+</pre></div>
+</div>
+<p>Списки также поддерживают такие операции, как конкатенация:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">squares</span> <span class="o">+</span> <span class="p">[</span><span class="mi">36</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">81</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
+<span class="go">[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]</span>
+</pre></div>
+</div>
+<p>В отличие от строк, которые являются <a class="reference internal" href="../glossary.html#term-immutable"><span class="xref std std-term">неизменяемыми</span></a>, списки — <a class="reference internal" href="../glossary.html#term-mutable"><span class="xref std std-term">изменяемый</span></a> тип, то есть их содержимое можно изменять:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">27</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">125</span><span class="p">]</span>  <span class="c1"># something's wrong here</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="mi">4</span> <span class="o">**</span> <span class="mi">3</span>  <span class="c1"># the cube of 4 is 64, not 65!</span>
+<span class="go">64</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mi">64</span>  <span class="c1"># replace the wrong value</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span>
+<span class="go">[1, 8, 27, 64, 125]</span>
+</pre></div>
+</div>
+<p>You can also add new items at the end of the list, by using
+the <code class="xref py py-meth docutils literal notranslate"><span class="pre">list.append()</span></code> <em>method</em> (we will see more about methods later):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">216</span><span class="p">)</span>  <span class="c1"># add the cube of 6</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">7</span> <span class="o">**</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># and the cube of 7</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cubes</span>
+<span class="go">[1, 8, 27, 64, 125, 216, 343]</span>
+</pre></div>
+</div>
+<p>Простое присваивание в Python никогда не копирует данные. Когда вы присваиваете список переменной, переменная начинает ссылаться на <em>существующий список</em>. Любые изменения, которые вы вносите в список через одну переменную, будут видны и через все другие переменные, которые ссылаются на него.:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">rgb</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Red"</span><span class="p">,</span> <span class="s2">"Green"</span><span class="p">,</span> <span class="s2">"Blue"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rgba</span> <span class="o">=</span> <span class="n">rgb</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">id</span><span class="p">(</span><span class="n">rgb</span><span class="p">)</span> <span class="o">==</span> <span class="nb">id</span><span class="p">(</span><span class="n">rgba</span><span class="p">)</span>  <span class="c1"># they reference the same object</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rgba</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Alph"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rgb</span>
+<span class="go">["Red", "Green", "Blue", "Alph"]</span>
+</pre></div>
+</div>
+<p>Все операции среза возвращают новый список, содержащий запрошенные элементы. Это означает, что следующий срез возвращает <a class="reference internal" href="../library/copy.html#shallow-vs-deep-copy"><span class="std std-ref">поверхностную копию</span></a> списка:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">correct_rgba</span> <span class="o">=</span> <span class="n">rgba</span><span class="p">[:]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">correct_rgba</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Alpha"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">correct_rgba</span>
+<span class="go">["Red", "Green", "Blue", "Alpha"]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rgba</span>
+<span class="go">["Red", "Green", "Blue", "Alph"]</span>
+</pre></div>
+</div>
+<p>Присваивание срезам также возможно, и это может даже менять размер списка или полностью его очищать.</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">,</span> <span class="s1">'d'</span><span class="p">,</span> <span class="s1">'e'</span><span class="p">,</span> <span class="s1">'f'</span><span class="p">,</span> <span class="s1">'g'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span>
+<span class="go">['a', 'b', 'c', 'd', 'e', 'f', 'g']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># replace some values</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'C'</span><span class="p">,</span> <span class="s1">'D'</span><span class="p">,</span> <span class="s1">'E'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span>
+<span class="go">['a', 'b', 'C', 'D', 'E', 'f', 'g']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># now remove them</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span>
+<span class="go">['a', 'b', 'f', 'g']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># clear the list by replacing all the elements with an empty list</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span>
+<span class="go">[]</span>
+</pre></div>
+</div>
+<p>Встроенная функция <a class="reference internal" href="../library/functions.html#len" title="len"><code class="xref py py-func docutils literal notranslate"><span class="pre">len()</span></code></a> также применима к спискам:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">letters</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">,</span> <span class="s1">'d'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span>
+<span class="go">4</span>
+</pre></div>
+</div>
+<p>Можно создавать вложенные списки (то есть списки, содержащие другие списки), например:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span>
+<span class="go">[['a', 'b', 'c'], [1, 2, 3]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="go">['a', 'b', 'c']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">'b'</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="first-steps-towards-programming">
+<span id="tut-firststeps"></span><h2><span class="section-number">3.2. </span>Первые шаги в программировании<a class="headerlink" href="#first-steps-towards-programming" title="Link to this heading">¶</a></h2>
+<p>Конечно, мы можем использовать Python для более сложных задач, чем складывать два и два. Например, мы можем выписать начальную подпоследовательность <a class="reference external" href="https://en.wikipedia.org/wiki/Fibonacci_sequence">ряда Фибоначчи</a> следующим образом:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Fibonacci series:</span>
+<span class="gp">... </span><span class="c1"># the sum of two elements defines the next</span>
+<span class="gp">... </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+<span class="gp">...</span>
+<span class="go">0</span>
+<span class="go">1</span>
+<span class="go">1</span>
+<span class="go">2</span>
+<span class="go">3</span>
+<span class="go">5</span>
+<span class="go">8</span>
+</pre></div>
+</div>
+<p>Этот пример представляет несколько новых возможностей.</p>
+<ul>
+<li><p>Первая строка содержит <em>множественное присваивание</em>: переменные <code class="docutils literal notranslate"><span class="pre">a</span></code> и <code class="docutils literal notranslate"><span class="pre">b</span></code> одновременно получают новые значения, 0 и 1. В последней строке это используется снова, демонстрируя, что выражения справа вычисляются полностью до выполнения любого присваивания. Выражение с правой стороны вычисляется слева направо.</p></li>
+<li><p>Цикл <a class="reference internal" href="../reference/compound_stmts.html#while"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">while</span></code></a> выполняется до тех пор, пока условие (здесь: <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&lt;</span> <span class="pre">10</span></code>) остаётся истинным. В Python, как и в C, любое ненулевое целое значение равно true; ноль равен false. Условием также может быть строка или список, фактически любая последовательность. Всё, что имеет ненулевую длину, является истинным, пустые последовательности — ложными. В примере используется простое сравнение. Стандартные операторы сравнения записываются так же, как и в C: <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> (меньше), <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> (больше), <code class="docutils literal notranslate"><span class="pre">==</span></code> (равно), <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> (меньше или равно), <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> (больше или равно) и <code class="docutils literal notranslate"><span class="pre">!=</span></code> (не равно).</p></li>
+<li><p><em>Тело</em> цикла должно иметь <em>отступ</em> — это способ группировать инструкции в Python. В интерактивной оболочке вы должны вводить табуляцию или пробелы для каждой строки с отступом. На практике более сложные программы готовят в текстовом редакторе, приличные из которых имеют средства автоматического отступа. Когда составная инструкция вводится интерактивно, за ней должна следовать пустая строка, чтобы обозначить завершение (парсер не может угадать, что вы ввели последнюю строку). Обратите внимание, что каждая строка внутри одного блока должна иметь одинаковый отступ.</p></li>
+<li><p>The <a class="reference internal" href="../library/functions.html#print" title="print"><code class="xref py py-func docutils literal notranslate"><span class="pre">print()</span></code></a> function writes the value of the argument(s) it is given.
+It differs from just writing the expression you want to write (as we did
+earlier in the calculator examples) in the way it handles multiple arguments,
+floating point quantities, and strings.  Strings are printed without quotes,
+and a space is inserted between items, so you can format things nicely, like
+this:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="mi">256</span><span class="o">*</span><span class="mi">256</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="s1">'The value of i is'</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+<span class="go">The value of i is 65536</span>
+</pre></div>
+</div>
+<p>Именованный аргумент <em>end</em> позволяет избежать перевода строки после вывода или завершить вывод другой строкой:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">while</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="mi">1000</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">','</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="o">+</span><span class="n">b</span>
+<span class="gp">...</span>
+<span class="go">0,1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p class="rubric">Примечания</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id3" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Так как <code class="docutils literal notranslate"><span class="pre">**</span></code> имеет более высокий приоритет, чем <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">-3**2</span></code> будет интерпретировано как <code class="docutils literal notranslate"><span class="pre">-(3**2)</span></code> и даст результат <code class="docutils literal notranslate"><span class="pre">-9</span></code>. Чтобы этого избежать, и получить <code class="docutils literal notranslate"><span class="pre">9</span></code>, вы можете использовать <code class="docutils literal notranslate"><span class="pre">(-3)**2</span></code>.</p>
+</aside>
+<aside class="footnote brackets" id="id4" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
+<p>В отличие от других языков, специальные символы как <code class="docutils literal notranslate"><span class="pre">\n</span></code> имеют ожинаковое значение как с одинарными (<code class="docutils literal notranslate"><span class="pre">'...'</span></code>), так и с двойными (<code class="docutils literal notranslate"><span class="pre">&quot;...&quot;</span></code>) кавычками. Единственное отличие между ними состоит в том, что внутри одинарных кавычек вам не нужно экранировать <code class="docutils literal notranslate"><span class="pre">&quot;</span></code> (но вам нужно экранировать <code class="docutils literal notranslate"><span class="pre">\'</span></code>) и наоборот.</p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="interpreter.html"><span>Предыдущий раздел</span><span class="section-number">2. </span>Использование интерпретатора Python</a>
+    <a class="next" href="controlflow.html"><span>Следующий раздел</span><span class="section-number">4. </span>Больше инструментов управления потоком выполнения программы</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

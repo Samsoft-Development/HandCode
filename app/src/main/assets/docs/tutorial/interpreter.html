@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2. Использование интерпретатора Python &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="3. Неформальное введение в Python" href="introduction.html" />
+    <link rel="prev" title="1. Пробуждая интерес" href="appetite.html" />
+    <link rel="canonical" href="https://docs.python.org/3/tutorial/interpreter.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="using-the-python-interpreter">
+<span id="tut-using"></span><h1><span class="section-number">2. </span>Использование интерпретатора Python<a class="headerlink" href="#using-the-python-interpreter" title="Link to this heading">¶</a></h1>
+<section id="invoking-the-interpreter">
+<span id="tut-invoking"></span><h2><span class="section-number">2.1. </span>Запуск интерпретатора<a class="headerlink" href="#invoking-the-interpreter" title="Link to this heading">¶</a></h2>
+<p>The Python interpreter is usually installed as <code class="file docutils literal notranslate"><span class="pre">/usr/local/bin/python3.11</span></code>
+on those machines where it is available; putting <code class="file docutils literal notranslate"><span class="pre">/usr/local/bin</span></code> in your
+Unix shell’s search path makes it possible to start it by typing the command:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>python3.11
+</pre></div>
+</div>
+<p>в командную оболочку. <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> Поскольку выбор каталога, где находится интерпретатор, является опциональным, возможны и другие места; уточните у своего местного гуру по Python или системного администратора. (Например, <code class="file docutils literal notranslate"><span class="pre">/usr/local/python</span></code> - популярное альтернативное место.)</p>
+<p>On Windows machines where you have installed Python from the <a class="reference internal" href="../using/windows.html#windows-store"><span class="std std-ref">Microsoft Store</span></a>, the <code class="file docutils literal notranslate"><span class="pre">python3.11</span></code> command will be available. If you have
+the <a class="reference internal" href="../using/windows.html#launcher"><span class="std std-ref">py.exe launcher</span></a> installed, you can use the <code class="file docutils literal notranslate"><span class="pre">py</span></code>
+command. See <a class="reference internal" href="../using/windows.html#setting-envvars"><span class="std std-ref">Excursus: Setting environment variables</span></a> for other ways to launch Python.</p>
+<p>Ввод символа конца файла (<kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Control</kbd>-<kbd class="kbd docutils literal notranslate">D</kbd></kbd> в Unix, <kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Control</kbd>-<kbd class="kbd docutils literal notranslate">Z</kbd></kbd> в Windows) в основном запросе заставляет интерпретатор завершиться с нулевым кодом завершения. Если это не работает, вы можете выйти из интерпретатора, набрав следующую команду: <code class="docutils literal notranslate"><span class="pre">quit()</span></code>.</p>
+<p>The interpreter’s line-editing features include interactive editing, history
+substitution and code completion on systems that support the <a class="reference external" href="https://tiswww.case.edu/php/chet/readline/rltop.html">GNU Readline</a> library.
+Perhaps the quickest check to see whether command line editing is supported is
+typing <kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Control</kbd>-<kbd class="kbd docutils literal notranslate">P</kbd></kbd> to the first Python prompt you get.  If it beeps, you
+have command line editing; see Appendix <a class="reference internal" href="interactive.html#tut-interacting"><span class="std std-ref">Интерактивное редактирование ввода и подстановка истории</span></a> for an
+introduction to the keys.  If nothing appears to happen, or if <code class="docutils literal notranslate"><span class="pre">^P</span></code> is
+echoed, command line editing isn’t available; you’ll only be able to use
+backspace to remove characters from the current line.</p>
+<p>Интерпретатор работает примерно так же, как оболочка Unix: при вызове со стандартным вводом, подключенным к tty-устройству, он считывает и выполняет команды в интерактивном режиме; при вызове с аргументом имени файла или с файлом в качестве стандартного ввода она читает и выполняет <em>скрипт</em> из этого файла.</p>
+<p>Вторым способом запуска интерпретатора является <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-c</span> <span class="pre">command</span> <span class="pre">[arg]</span> <span class="pre">...</span></code>, которая выполняет инструкции в <em>command</em>, аналогично опции командной оболочки <a class="reference internal" href="../using/cmdline.html#cmdoption-c"><code class="xref std std-option docutils literal notranslate"><span class="pre">-c</span></code></a>. Поскольку инструкции Python часто содержат пробелы или другие символы, характерные для командной строки, обычно рекомендуется заключать <em>command</em> в кавычки целиком.</p>
+<p>Некоторые модули Python также полезны в качестве скриптов. Их можно вызвать с помощью <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">module</span> <span class="pre">[arg]</span> <span class="pre">...</span></code>, который запускает исходный файл для <em>module</em> так, как если бы вы указали его полное название в командной строке.</p>
+<p>Когда используется файл скрипта, иногда полезно иметь возможность запустить скрипт и перейти в интерактивный режим после этого. Это можно сделать, передав <a class="reference internal" href="../using/cmdline.html#cmdoption-i"><code class="xref std std-option docutils literal notranslate"><span class="pre">-i</span></code></a> перед скриптом.</p>
+<p>Все параметры командной строки описаны в <a class="reference internal" href="../using/cmdline.html#using-on-general"><span class="std std-ref">Command line and environment</span></a>.</p>
+<section id="argument-passing">
+<span id="tut-argpassing"></span><h3><span class="section-number">2.1.1. </span>Передача аргументов<a class="headerlink" href="#argument-passing" title="Link to this heading">¶</a></h3>
+<p>Если интерпретатору известно имя скрипта, оно вместе со следующими за ним дополнительными аргументами преобразуется в список строк и присваивается переменной <code class="docutils literal notranslate"><span class="pre">argv</span></code> в модуле <code class="docutils literal notranslate"><span class="pre">sys</span></code>. Получить доступ к этому списку можно, выполнив <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">sys</span></code>. Длина списка составляет как минимум один элемент; если не указаны ни скрипт, ни аргументы, <code class="docutils literal notranslate"><span class="pre">sys.argv[0]</span></code> будет пустой строкой. Если имя скрипта задано как <code class="docutils literal notranslate"><span class="pre">'-'</span></code> (что означает стандартный ввод), для <code class="docutils literal notranslate"><span class="pre">sys.argv[0]</span></code> устанавливается значение <code class="docutils literal notranslate"><span class="pre">'-'</span></code>. Когда используется <a class="reference internal" href="../using/cmdline.html#cmdoption-c"><code class="xref std std-option docutils literal notranslate"><span class="pre">-c</span></code></a> <em>command</em>, для <code class="docutils literal notranslate"><span class="pre">sys.argv[0]</span></code> устанавливается значение <code class="docutils literal notranslate"><span class="pre">'-c'</span></code>. Когда используется <a class="reference internal" href="../using/cmdline.html#cmdoption-m"><code class="xref std std-option docutils literal notranslate"><span class="pre">-m</span></code></a> <em>module</em>, <code class="docutils literal notranslate"><span class="pre">sys.argv[0]</span></code> устанавливается в полное имя найденного модуля. Параметры, обнаруженные после <a class="reference internal" href="../using/cmdline.html#cmdoption-c"><code class="xref std std-option docutils literal notranslate"><span class="pre">-c</span></code></a> <em>command</em> или <a class="reference internal" href="../using/cmdline.html#cmdoption-m"><code class="xref std std-option docutils literal notranslate"><span class="pre">-m</span></code></a> <em>module</em>, не обрабатываются самим интерпретатором Python при разборе параметров, а остаются в <code class="docutils literal notranslate"><span class="pre">sys.argv</span></code> для обработки командой или модулем.</p>
+</section>
+<section id="interactive-mode">
+<span id="tut-interactive"></span><h3><span class="section-number">2.1.2. </span>Интерактивный режим<a class="headerlink" href="#interactive-mode" title="Link to this heading">¶</a></h3>
+<p>Когда команды считываются из tty, считается, что интерпретатор находится в «интерактивном режиме». В этом режиме он запрашивает следующую команду с помощью <em>основного запроса</em>, обычно с тремя знаками больше (<code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;</span></code>); для строк продолжения он запрашивает с помощью <em>вторичного запроса</em>, по умолчанию с тремя точками (<code class="docutils literal notranslate"><span class="pre">...</span></code>). Интерпретатор печатает приветственное сообщение с указанием номера своей версии и уведомления об авторских правах перед печатью первого приглашения:</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python3.11
+<span class="go">Python 3.11 (default, April 4 2021, 09:25:04)</span>
+<span class="go">[GCC 10.2.0] on linux</span>
+<span class="go">Type "help", "copyright", "credits" or "license" for more information.</span>
+<span class="go">&gt;&gt;&gt;</span>
+</pre></div>
+</div>
+<p>Строки продолжения необходимы при вводе многострочной конструкции. В качестве примера взгляните на эту инструкцию <a class="reference internal" href="../reference/compound_stmts.html#if"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">if</span></code></a>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">the_world_is_flat</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">if</span> <span class="n">the_world_is_flat</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Be careful not to fall off!"</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">Be careful not to fall off!</span>
+</pre></div>
+</div>
+<p>Подробнее об интерактивном режиме читайте по ссылке <a class="reference internal" href="appendix.html#tut-interac"><span class="std std-ref">Интерактивный режим</span></a>.</p>
+</section>
+</section>
+<section id="the-interpreter-and-its-environment">
+<span id="tut-interp"></span><h2><span class="section-number">2.2. </span>Интерпретатор и его окружение<a class="headerlink" href="#the-interpreter-and-its-environment" title="Link to this heading">¶</a></h2>
+<section id="source-code-encoding">
+<span id="tut-source-encoding"></span><h3><span class="section-number">2.2.1. </span>Кодирование исходного кода<a class="headerlink" href="#source-code-encoding" title="Link to this heading">¶</a></h3>
+<p>По умолчанию исходные файлы Python обрабатываются в кодировке UTF-8. В этой кодировке символы большинства языков мира могут использоваться одновременно в строковых литералах, идентификаторах и комментариях — хотя стандартная библиотека использует только символы ASCII для идентификаторов, это соглашение, которому должен следовать любой переносимый код. Чтобы правильно отобразить все эти символы, ваш редактор должен распознавать, что в файле используется UTF-8, и использовать шрифт, поддерживающий все символы в файле.</p>
+<p>Чтобы указать кодировку, отличную от используемой по умолчанию, в качестве первой строки файла следует добавить специальную строку комментария. Синтаксис следующий:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># -*- coding: encoding -*-</span>
+</pre></div>
+</div>
+<p>где <em>encoding</em> — один из допустимых <a class="reference internal" href="../library/codecs.html#module-codecs" title="codecs: Encode and decode data and streams."><code class="xref py py-mod docutils literal notranslate"><span class="pre">codecs</span></code></a>, поддерживаемых Python.</p>
+<p>Например, чтобы объявить, что будет использоваться кодировка Windows-1252, в первой строке вашего файла исходного кода должно быть:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># -*- coding: cp1252 -*-</span>
+</pre></div>
+</div>
+<p>Единственное исключение из правила «первая строка» — это когда исходный код начинается с <a class="reference internal" href="appendix.html#tut-scripts"><span class="std std-ref">UNIX «shebang» line</span></a>. В этом случае объявление кодировки должно быть добавлено во вторую строку файла. Например:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># -*- coding: cp1252 -*-</span>
+</pre></div>
+</div>
+<p class="rubric">Примечания</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>В Unix интерпретатор Python 3.x по умолчанию не устанавливается вместе с исполняемым файлом с именем <code class="docutils literal notranslate"><span class="pre">python</span></code>, чтобы он не конфликтовал с одновременно установленным исполняемым файлом Python 2.x.</p>
+</aside>
+</aside>
+</section>
+</section>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="appetite.html"><span>Предыдущий раздел</span><span class="section-number">1. </span>Пробуждая интерес</a>
+    <a class="next" href="introduction.html"><span>Следующий раздел</span><span class="section-number">3. </span>Неформальное введение в Python</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

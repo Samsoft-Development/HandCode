@@ -166,3 +166,5 @@ print("".isdigit())
 ```
 
 Пустая строка — не число, поэтому `False`.
+
+**Справочник:** [инструкция raise](docs:tutorial/errors.html#raising-exceptions).

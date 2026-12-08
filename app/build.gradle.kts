@@ -84,6 +84,15 @@ android {
         // Класс BuildConfig с номером версии: его показывает экран «О приложении».
         buildConfig = true
     }
+    androidResources {
+        // По умолчанию Android не кладёт в APK папки assets, имена которых начинаются с «_».
+        // А у справочника (собран Sphinx) стили, поиск и картинки лежат как раз в _static и _images.
+        // Поэтому правила те же, что по умолчанию, но без «<dir>_*».
+        ignoreAssetsPatterns.clear()
+        ignoreAssetsPatterns += listOf(
+            "!.svn", "!.git", "!.ds_store", "!*.scc", ".*", "!CVS", "!thumbs.db", "!picasa.ini", "!*~",
+        )
+    }
     dependenciesInfo {
         // Не вкладывать в APK зашифрованный список библиотек. Он нужен только Google Play,
         // а F-Droid требует, чтобы в APK не было ничего, что нельзя прочитать и проверить.
@@ -125,6 +134,8 @@ dependencies {
     // Уроки: Markdown-текст и YAML-шапка с задачами.
     implementation(libs.commonmark)
     implementation(libs.snakeyaml.engine)
+    // Справочник: страницы документации Python во встроенном окне браузера, без интернета.
+    implementation(libs.androidx.webkit)
     // Только для тестов: в готовое приложение JUnit не попадает.
     testImplementation(libs.junit)
     // Только для тестов на эмуляторе (автотест курса): в готовое приложение не попадают.

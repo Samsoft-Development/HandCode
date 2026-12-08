@@ -145,3 +145,5 @@ for letter in "кот":
 ```
 
 Сколько раз крутить цикл — `range(5)`, по чему пройти — `"кот"`. Это пишут после слова `in`.
+
+**Справочник:** [цикл for](docs:tutorial/controlflow.html#for-statements) и [функция range](docs:tutorial/controlflow.html#the-range-function).

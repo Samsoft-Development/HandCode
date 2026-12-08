@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>html.entities — Definitions of HTML general entities &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="XML Processing Modules" href="xml.html" />
+    <link rel="prev" title="html.parser — Simple HTML and XHTML parser" href="html.parser.html" />
+    <link rel="canonical" href="https://docs.python.org/3/library/html.entities.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="module-html.entities">
+<span id="html-entities-definitions-of-html-general-entities"></span><h1><a class="reference internal" href="#module-html.entities" title="html.entities: Definitions of HTML general entities."><code class="xref py py-mod docutils literal notranslate"><span class="pre">html.entities</span></code></a> — Definitions of HTML general entities<a class="headerlink" href="#module-html.entities" title="Link to this heading">¶</a></h1>
+<p><strong>Source code:</strong> <a class="reference external" href="https://github.com/python/cpython/tree/3.11/Lib/html/entities.py">Lib/html/entities.py</a></p>
+<hr class="docutils" />
+<p>This module defines four dictionaries, <a class="reference internal" href="#html.entities.html5" title="html.entities.html5"><code class="xref py py-data docutils literal notranslate"><span class="pre">html5</span></code></a>,
+<a class="reference internal" href="#html.entities.name2codepoint" title="html.entities.name2codepoint"><code class="xref py py-data docutils literal notranslate"><span class="pre">name2codepoint</span></code></a>, <a class="reference internal" href="#html.entities.codepoint2name" title="html.entities.codepoint2name"><code class="xref py py-data docutils literal notranslate"><span class="pre">codepoint2name</span></code></a>, and <a class="reference internal" href="#html.entities.entitydefs" title="html.entities.entitydefs"><code class="xref py py-data docutils literal notranslate"><span class="pre">entitydefs</span></code></a>.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="html.entities.html5">
+<span class="sig-prename descclassname"><span class="pre">html.entities.</span></span><span class="sig-name descname"><span class="pre">html5</span></span><a class="headerlink" href="#html.entities.html5" title="Link to this definition">¶</a></dt>
+<dd><p>A dictionary that maps HTML5 named character references <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> to the
+equivalent Unicode character(s), e.g. <code class="docutils literal notranslate"><span class="pre">html5['gt;']</span> <span class="pre">==</span> <span class="pre">'&gt;'</span></code>.
+Note that the trailing semicolon is included in the name (e.g. <code class="docutils literal notranslate"><span class="pre">'gt;'</span></code>),
+however some of the names are accepted by the standard even without the
+semicolon: in this case the name is present with and without the <code class="docutils literal notranslate"><span class="pre">';'</span></code>.
+See also <a class="reference internal" href="html.html#html.unescape" title="html.unescape"><code class="xref py py-func docutils literal notranslate"><span class="pre">html.unescape()</span></code></a>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Добавлено в версии 3.3.</span></p>
+</div>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="html.entities.entitydefs">
+<span class="sig-prename descclassname"><span class="pre">html.entities.</span></span><span class="sig-name descname"><span class="pre">entitydefs</span></span><a class="headerlink" href="#html.entities.entitydefs" title="Link to this definition">¶</a></dt>
+<dd><p>A dictionary mapping XHTML 1.0 entity definitions to their replacement text in
+ISO Latin-1.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="html.entities.name2codepoint">
+<span class="sig-prename descclassname"><span class="pre">html.entities.</span></span><span class="sig-name descname"><span class="pre">name2codepoint</span></span><a class="headerlink" href="#html.entities.name2codepoint" title="Link to this definition">¶</a></dt>
+<dd><p>A dictionary that maps HTML entity names to the Unicode code points.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="html.entities.codepoint2name">
+<span class="sig-prename descclassname"><span class="pre">html.entities.</span></span><span class="sig-name descname"><span class="pre">codepoint2name</span></span><a class="headerlink" href="#html.entities.codepoint2name" title="Link to this definition">¶</a></dt>
+<dd><p>A dictionary that maps Unicode code points to HTML entity names.</p>
+</dd></dl>
+
+<p class="rubric">Примечания</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>See <a class="reference external" href="https://html.spec.whatwg.org/multipage/named-characters.html#named-character-references">https://html.spec.whatwg.org/multipage/named-characters.html#named-character-references</a></p>
+</aside>
+</aside>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="html.parser.html"><span>Предыдущий раздел</span><code class="xref py py-mod docutils literal notranslate"><span class="pre">html.parser</span></code> — Simple HTML and XHTML parser</a>
+    <a class="next" href="xml.html"><span>Следующий раздел</span>XML Processing Modules</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

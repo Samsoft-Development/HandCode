@@ -1,0 +1,31 @@
+{#- Разметка страницы справочника HandCode: только текст статьи, внизу «предыдущая / следующая»
+    и подвал с лицензией. Навигация (назад, оглавление, поиск) — в верхней панели приложения. -#}
+{%- extends "basic/layout.html" %}
+
+{%- block relbar1 %}{% endblock %}
+{%- block relbar2 %}{% endblock %}
+
+{%- block content %}
+  <div class="document">
+    <div class="body" role="main">
+      {% block body %}{% endblock %}
+    </div>
+  </div>
+  {%- if prev or next %}
+  <nav class="pager">
+    {%- if prev %}
+    <a class="prev" href="{{ prev.link|e }}"><span>{{ _('Previous topic') }}</span>{{ prev.title }}</a>
+    {%- endif %}
+    {%- if next %}
+    <a class="next" href="{{ next.link|e }}"><span>{{ _('Next topic') }}</span>{{ next.title }}</a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
+{%- endblock %}
+
+{%- block footer %}
+  <footer class="footer">
+    <p>&copy; {{ copyright }}. Документация Python распространяется по <a href="{{ pathto('license') }}">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+{%- endblock %}

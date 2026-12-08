@@ -179,3 +179,5 @@ for side in sorted(counts):
 ```
 
 У честного кубика каждая грань выпадает примерно 100 раз из 600.
+
+**Справочник:** [метод get](docs:library/stdtypes.html#dict.get).

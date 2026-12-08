@@ -129,3 +129,5 @@ x = 5
 if x = 5:
     print("Пять")
 ```
+
+**Справочник:** [сравнения](docs:library/stdtypes.html#comparisons).

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Работа с ошибками &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="_static/handcode.css?v=1822f6b4" />
+    <script src="_static/documentation_options.js?v=eb0be668"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="about.html" />
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="copyright" title="Авторские права" href="copyright.html" />
+    <link rel="next" title="Авторские права" href="copyright.html" />
+    <link rel="prev" title="About these documents" href="about.html" />
+    <link rel="canonical" href="https://docs.python.org/3/bugs.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="dealing-with-bugs">
+<span id="reporting-bugs"></span><h1>Работа с ошибками<a class="headerlink" href="#dealing-with-bugs" title="Link to this heading">¶</a></h1>
+<p>Python - это зрелый язык программирования, завоевавший репутацию благодаря своей стабильности. Для поддержания такой репутации разработчики хотели бы знать о любых найденных вами в Python недочётах.</p>
+<p>It can be sometimes faster to fix bugs yourself and contribute patches to
+Python as it streamlines the process and involves less people. Learn how to
+<a class="reference internal" href="#contributing-to-python"><span class="std std-ref">contribute</span></a>.</p>
+<section id="documentation-bugs">
+<h2>Ошибки в документации<a class="headerlink" href="#documentation-bugs" title="Link to this heading">¶</a></h2>
+<p>If you find a bug in this documentation or would like to propose an improvement,
+please submit a bug report on the <a class="reference internal" href="#using-the-tracker"><span class="std std-ref">tracker</span></a>.  If you
+have a suggestion on how to fix it, include that as well.</p>
+<p>Вы также можете начать обсуждение на нашем <a class="reference external" href="https://discuss.python.org/c/documentation/26">форуме Documentation Discourse</a>.</p>
+<p>If you’re short on time, you can also email documentation bug reports to
+<a class="reference external" href="mailto:docs&#37;&#52;&#48;python&#46;org">docs<span>&#64;</span>python<span>&#46;</span>org</a> (behavioral bugs can be sent to <a class="reference external" href="mailto:python-list&#37;&#52;&#48;python&#46;org">python-list<span>&#64;</span>python<span>&#46;</span>org</a>).
+„docs&#64;“ is a mailing list run by volunteers; your request will be noticed,
+though it may take a while to be processed.</p>
+<div class="admonition seealso">
+<p class="admonition-title">См.также</p>
+<dl class="simple">
+<dt><a class="reference external" href="https://github.com/python/cpython/issues?q=is%3Aissue+is%3Aopen+label%3Adocs">Ошибки в документации</a></dt><dd><p>Список ошибок в документации, которые были отправлены в систему отслеживания ошибок Python.</p>
+</dd>
+<dt><a class="reference external" href="https://devguide.python.org/tracker/">Система отслеживания ошибок</a></dt><dd><p>Обзор процесса отправки улучшений через трекер.</p>
+</dd>
+<dt><a class="reference external" href="https://devguide.python.org/docquality/#helping-with-documentation">Помощь с документацией</a></dt><dd><p>Подробное руководство для тех, кто хочет внести свой вклад в документацию Python.</p>
+</dd>
+<dt><a class="reference external" href="https://devguide.python.org/documentation/translating/">Documentation Translations</a></dt><dd><p>A list of GitHub pages for documentation translation and their primary contacts.</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="using-the-python-issue-tracker">
+<span id="using-the-tracker"></span><h2>Использование системы отслеживания ошибок Python<a class="headerlink" href="#using-the-python-issue-tracker" title="Link to this heading">¶</a></h2>
+<p>Отчеты об ошибках для самого Python следует отправлять через трекер ошибок GitHub (<a class="reference external" href="https://github.com/python/cpython/issues">https://github.com/python/cpython/issues</a>). Трекер GitHub предлагает веб-форму, которая позволяет заполнить соответствующую информацию и отправить её разработчикам.</p>
+<p>Первый шаг при подаче отчета — проверить, было ли уже сообщено об этой проблеме. Этот шаг не только помогает сэкономить время разработчикам, но и позволяет понять, какие усилия были приложены для устранения проблемы; возможно, проблема уже была исправлена в следующем релизе, или требуется дополнительная информация (в этом случае, если у вас есть возможность, пожалуйста, предоставьте её!). Для этого воспользуйтесь поиском в трекере, используя поле поиска в верхней части страницы.</p>
+<p>Если вашей проблемы нет в списке, войдите в GitHub. Если у вас ещё нет учетной записи GitHub, создайте её, перейдя по ссылке «Sign up». Невозможно отправить отчёт об ошибке анонимно.</p>
+<p>После входа в систему вы можете отправить отчёт об ошибке. Нажмите на кнопку «New issue» в верхней панели, чтобы сообщить о новой проблеме.</p>
+<p>Форма отправки содержит два поля: «Title» и «Comment».</p>
+<p>В поле «Title» введите <em>очень</em> краткое описание проблемы; меньше десяти слов — это хорошо.</p>
+<p>В поле «Comment» подробно опишите проблему, включая то, что вы ожидали и что произошло на самом деле. Обязательно укажите, были ли задействованы какие-либо модули расширений, а также информацию о используемом аппаратном и программном обеспечении (включая соответствующую версию).</p>
+<p>Каждый отчет о проблеме будет рассмотрен разработчиком, который определит, что нужно сделать для устранения проблемы. Вы будете получать уведомления о каждом действии по вашему отчёту.</p>
+<div class="admonition seealso">
+<p class="admonition-title">См.также</p>
+<dl class="simple">
+<dt><a class="reference external" href="https://www.chiark.greenend.org.uk/~sgtatham/bugs-ru.html">Как эффективно сообщать об ошибках</a></dt><dd><p>Статья, которая подробно описывает, как создать полезный отчет об ошибке. В ней описывается, какая информация является полезной и почему.</p>
+</dd>
+<dt><a class="reference external" href="https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html">Руководство по написанию отчетов об ошибках</a></dt><dd><p>Информация о том, как написать хороший отчет об ошибке. Некоторые рекомендации относятся к проекту Mozilla, но описывают общие принципы.</p>
+</dd>
+</dl>
+</div>
+</section>
+<section id="getting-started-contributing-to-python-yourself">
+<span id="contributing-to-python"></span><h2>Как начать вносить свой вклад в Python<a class="headerlink" href="#getting-started-contributing-to-python-yourself" title="Link to this heading">¶</a></h2>
+<p>Помимо отправки сообщений об обнаруженных вами ошибках, вы также можете предложить исправления для них. Более подробную информацию о том, как начать исправлять ошибки в Python, вы можете найти в <a class="reference external" href="https://devguide.python.org/">Руководстве разработчика Python</a>. Если у вас возникнут вопросы, <a class="reference external" href="https://mail.python.org/mailman3/lists/core-mentorship.python.org/">список рассылки core-mentorship</a> — дружелюбное место, где можно получить ответы на любые вопросы, касающиеся процесса исправления ошибок в Python.</p>
+</section>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="about.html"><span>Предыдущий раздел</span>About these documents</a>
+    <a class="next" href="copyright.html"><span>Следующий раздел</span>Авторские права</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

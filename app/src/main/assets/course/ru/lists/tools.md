@@ -186,3 +186,5 @@ marks = [5, 4, 5, 3, 5]
 print(marks.count(5))
 print(marks.index(3))
 ```
+
+**Справочник:** [sum](docs:library/functions.html#sum), [min](docs:library/functions.html#min), [max](docs:library/functions.html#max), [round](docs:library/functions.html#round) и [sorted](docs:library/functions.html#sorted).

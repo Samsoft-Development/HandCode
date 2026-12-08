@@ -1,0 +1,12 @@
+{#- Страница поиска. Подсказка и кнопка — по-русски: в переводах Sphinx и Python их нет или они со строчной буквы. -#}
+{%- extends "basic/search.html" %}
+{% block searchtext %}
+  <p>Если ввести несколько слов, найдутся только места, где есть все эти слова.</p>
+{% endblock %}
+{% block searchbox %}
+  <form action="" method="get">
+    <input type="text" name="q" aria-labelledby="search-documentation" value="" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+    <input type="submit" value="Искать" />
+    <span id="search-progress" style="padding-left: 10px"></span>
+  </form>
+{% endblock %}

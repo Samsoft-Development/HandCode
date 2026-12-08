@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>14. Интерактивное редактирование ввода и подстановка истории &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="15. Floating Point Arithmetic: Issues and Limitations" href="floatingpoint.html" />
+    <link rel="prev" title="13. Что дальше?" href="whatnow.html" />
+    <link rel="canonical" href="https://docs.python.org/3/tutorial/interactive.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="interactive-input-editing-and-history-substitution">
+<span id="tut-interacting"></span><h1><span class="section-number">14. </span>Интерактивное редактирование ввода и подстановка истории<a class="headerlink" href="#interactive-input-editing-and-history-substitution" title="Link to this heading">¶</a></h1>
+<p>Некоторые версии интерпретатора Python поддерживают редактирование текущей строки ввода и подстановку из истории команд, аналогично возможностям оболочек Korn и GNU Bash. Это реализовано с помощью библиотеки <a class="reference external" href="https://tiswww.case.edu/php/chet/readline/rltop.html">GNU Readline</a>, которая поддерживает различные стили редактирования. У этой библиотеки есть собственная документация, которую мы не будем здесь дублировать.</p>
+<section id="tab-completion-and-history-editing">
+<span id="tut-keybindings"></span><h2><span class="section-number">14.1. </span>Автодополнение и редактирование истории<a class="headerlink" href="#tab-completion-and-history-editing" title="Link to this heading">¶</a></h2>
+<p>Автодополнение имён переменных и модулей <a class="reference internal" href="../library/site.html#rlcompleter-config"><span class="std std-ref">включено автоматически</span></a> при запуске интерпретатора, поэтому клавиша <kbd class="kbd docutils literal notranslate">Tab</kbd> вызывает функцию автодополнения, которая просматривает имена инструкций Python, текущие локальные переменные и доступные модули. Для точечных выражений, таких как <code class="docutils literal notranslate"><span class="pre">string.a</span></code>, она вычисляет выражение до последней <code class="docutils literal notranslate"><span class="pre">'.'</span></code> и затем предлагает варианты автодополнения из атрибутов полученного объекта. Обратите внимание, что это может выполнить код, определенный в приложении, если объект с методом <a class="reference internal" href="../reference/datamodel.html#object.__getattr__" title="object.__getattr__"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__getattr__()</span></code></a> является частью выражения. Конфигурация по умолчанию также сохраняет историю ваших команд в файл с именем <code class="file docutils literal notranslate"><span class="pre">.python_history</span></code> в домашнем каталоге вашего пользователя. История будет доступна снова во время следующей интерактивной сессии интерпретатора.</p>
+</section>
+<section id="alternatives-to-the-interactive-interpreter">
+<span id="tut-commentary"></span><h2><span class="section-number">14.2. </span>Альтернативы интерактивному интерпретатору<a class="headerlink" href="#alternatives-to-the-interactive-interpreter" title="Link to this heading">¶</a></h2>
+<p>This facility is an enormous step forward compared to earlier versions of the
+interpreter; however, some wishes are left: It would be nice if the proper
+indentation were suggested on continuation lines (the parser knows if an indent
+token is required next).  The completion mechanism might use the interpreter’s
+symbol table.  A command to check (or even suggest) matching parentheses,
+quotes, etc., would also be useful.</p>
+<p>Один из альтернативных улучшенных интерактивных интерпретаторов, который существует уже довольно долгое время, — это <a class="reference external" href="https://ipython.org/">IPython</a>, с функциями автодополнения по табуляции, исследования объектов и продвинутого управления историей. Его также можно полностью настраивать и встраивать в другие приложения. Ещё одна похожая улучшенная интерактивная среда — <a class="reference external" href="https://bpython-interpreter.org/">bpython</a>.</p>
+</section>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="whatnow.html"><span>Предыдущий раздел</span><span class="section-number">13. </span>Что дальше?</a>
+    <a class="next" href="floatingpoint.html"><span>Следующий раздел</span><span class="section-number">15. </span>Floating Point Arithmetic:  Issues and Limitations</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

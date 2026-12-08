@@ -106,3 +106,5 @@ print(total)
 ```python error
 print(10 / 0)
 ```
+
+**Справочник:** [числа](docs:tutorial/introduction.html#numbers).

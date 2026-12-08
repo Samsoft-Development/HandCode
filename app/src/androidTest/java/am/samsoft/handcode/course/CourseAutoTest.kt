@@ -1,5 +1,6 @@
 package am.samsoft.handcode.course
 
+import am.samsoft.handcode.docs.Docs
 import am.samsoft.handcode.python.PythonHost
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -10,6 +11,7 @@ import kotlinx.coroutines.withContext
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.IOException
 
 /**
  * Автотест всего курса. Идёт на эмуляторе или телефоне, потому что проверять нужно на том же
@@ -40,11 +42,16 @@ class CourseAutoTest {
         var runs = 0
 
         for (lesson in course.lessons) {
-            // Ссылки в уроке нажимаются и открываются в браузере: только защищённые адреса сайтов.
+            // Ссылки в уроке нажимаются: на сайты — только защищённые адреса,
+            // а «docs:…» ведёт на существующую страницу справочника и место на ней.
             val texts = styledTexts(Markdown.parse(lesson.body)) +
                 lesson.tasks.flatMap { styledTexts(Markdown.parse(it.text)) + it.hints.map(Markdown::parseInline) }
             for (url in texts.flatMap { text -> text.styles.mapNotNull { it.url } }) {
-                if (!url.startsWith("https://")) problems += "${lesson.key}: ссылка не на https: $url"
+                val page = Docs.linkPage(url)
+                when {
+                    page != null -> docsProblem(page)?.let { problems += "${lesson.key}: $it" }
+                    !url.startsWith("https://") -> problems += "${lesson.key}: ссылка не на https: $url"
+                }
             }
             for ((index, example) in codeBlocks(Markdown.parse(lesson.body)).withIndex()) {
                 if (!example.runnable) continue
@@ -79,6 +86,23 @@ class CourseAutoTest {
         Log.i(TAG, "Курс: ${course.modules.size} модулей, ${course.lessons.size} уроков, $tasks задач, $runs запусков")
         problems.forEach { Log.e(TAG, it) }
         assertTrue("Ошибки в курсе:\n" + problems.joinToString("\n"), problems.isEmpty())
+    }
+
+    // Страницы справочника читаем по одному разу: на одну страницу ссылаются многие уроки.
+    private val docsPages = mutableMapOf<String, String?>()
+
+    /** Что не так со ссылкой на справочник; null — всё в порядке. */
+    private fun docsProblem(page: String): String? {
+        val file = Docs.assetPath(page)
+        val html = docsPages.getOrPut(file) {
+            try {
+                context.assets.open(file).bufferedReader().use { it.readText() }
+            } catch (_: IOException) {
+                null
+            }
+        } ?: return "нет страницы справочника: $page"
+        val anchor = Docs.anchor(page) ?: return null
+        return if ("id=\"$anchor\"" in html) null else "на странице справочника нет места #$anchor: $page"
     }
 
     // Все блоки кода, в том числе внутри списков и цитат.

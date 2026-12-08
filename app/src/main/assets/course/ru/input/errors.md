@@ -95,3 +95,5 @@ price = float("2,5")
 age = int(input("Возраст (число): "))
 print(f"Через год тебе будет {age + 1}")
 ```
+
+**Справочник:** [ошибка ValueError](docs:library/exceptions.html#ValueError).

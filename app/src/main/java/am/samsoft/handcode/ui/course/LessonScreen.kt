@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
@@ -69,7 +70,11 @@ fun LessonScreen(lessonKey: String, navigator: Navigator) {
                     TopBar(
                         title = stringResource(R.string.lesson_place, module?.number ?: 0, lesson.number),
                         onBack = navigator::back,
-                    )
+                    ) {
+                        IconButton(onClick = { navigator.open(Route.Docs()) }) {
+                            Icon(painterResource(R.drawable.ic_book), contentDescription = stringResource(R.string.action_open_docs))
+                        }
+                    }
                     LessonContent(
                         lesson = lesson,
                         course = ready.course,

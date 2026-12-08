@@ -120,3 +120,5 @@ for i in range(1, 101):
 Без `break` цикл вывел бы все такие числа: 35 и 70. А с ним — только первое.
 
 > `break` выходит только из цикла. Строки после цикла всё равно выполнятся.
+
+**Справочник:** [break и continue](docs:tutorial/controlflow.html#break-and-continue-statements-and-else-clauses-on-loops).

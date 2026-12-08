@@ -113,3 +113,5 @@ print("Мне " + str(age) + " лет")
 age = 13
 print("Мне", age, "лет")
 ```
+
+**Справочник:** [строки](docs:tutorial/introduction.html#text).

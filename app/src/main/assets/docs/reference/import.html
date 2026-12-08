@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5. Система импорта &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="6. Выражения" href="expressions.html" />
+    <link rel="prev" title="4. Модель выполнения" href="executionmodel.html" />
+    <link rel="canonical" href="https://docs.python.org/3/reference/import.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="the-import-system">
+<span id="importsystem"></span><h1><span class="section-number">5. </span>Система импорта<a class="headerlink" href="#the-import-system" title="Link to this heading">¶</a></h1>
+<p id="index-0">Код Python в одном <a class="reference internal" href="../glossary.html#term-module"><span class="xref std std-term">модуле</span></a> получает доступ к коду в другом модуле в процессе его <a class="reference internal" href="../glossary.html#term-importing"><span class="xref std std-term">импортирования</span></a>. Инструкция <a class="reference internal" href="simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a> — самый распространённый способ вызвать механизм импорта, но не единственный. Для этого также можно использовать, например, функцию <a class="reference internal" href="../library/importlib.html#importlib.import_module" title="importlib.import_module"><code class="xref py py-func docutils literal notranslate"><span class="pre">importlib.import_module()</span></code></a> или встроенную функцию <a class="reference internal" href="../library/functions.html#import__" title="__import__"><code class="xref py py-func docutils literal notranslate"><span class="pre">__import__()</span></code></a>.</p>
+<p>The <a class="reference internal" href="simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a> statement combines two operations; it searches for the
+named module, then it binds the results of that search to a name in the local
+scope.  The search operation of the <code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code> statement is defined as
+a call to the <a class="reference internal" href="../library/functions.html#import__" title="__import__"><code class="xref py py-func docutils literal notranslate"><span class="pre">__import__()</span></code></a> function, with the appropriate arguments.
+The return value of <a class="reference internal" href="../library/functions.html#import__" title="__import__"><code class="xref py py-func docutils literal notranslate"><span class="pre">__import__()</span></code></a> is used to perform the name
+binding operation of the <code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code> statement.  See the
+<code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code> statement for the exact details of that name binding
+operation.</p>
+<p>Прямой вызов <a class="reference internal" href="../library/functions.html#import__" title="__import__"><code class="xref py py-func docutils literal notranslate"><span class="pre">__import__()</span></code></a> выполняет только поиск модуля и, если он найден, создание объекта модуля. Могут возникать некоторые побочные эффекты, например импорт родительских пакетов и обновление различных кешей (включая <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>), но операцию связывания имени выполняет только инструкция <a class="reference internal" href="simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a>.</p>
+<p>When an <a class="reference internal" href="simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a> statement is executed, the standard builtin
+<a class="reference internal" href="../library/functions.html#import__" title="__import__"><code class="xref py py-func docutils literal notranslate"><span class="pre">__import__()</span></code></a> function is called. Other mechanisms for invoking the
+import system (such as <a class="reference internal" href="../library/importlib.html#importlib.import_module" title="importlib.import_module"><code class="xref py py-func docutils literal notranslate"><span class="pre">importlib.import_module()</span></code></a>) may choose to bypass
+<a class="reference internal" href="../library/functions.html#import__" title="__import__"><code class="xref py py-func docutils literal notranslate"><span class="pre">__import__()</span></code></a> and use their own solutions to implement import semantics.</p>
+<p>Когда модуль импортируется впервые, Python ищет его и, если находит, создаёт объект модуля <a class="footnote-reference brackets" href="#fnmo" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> и инициализирует его. Если модуль с указанным именем найти не удаётся, возбуждается исключение <a class="reference internal" href="../library/exceptions.html#ModuleNotFoundError" title="ModuleNotFoundError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code></a>. При вызове механизма импорта Python использует различные стратегии поиска модуля с указанным именем. Эти стратегии можно изменять и расширять с помощью различных обработчиков импорта, описанных в разделах ниже.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.3: </span>Система импорта была обновлена и теперь полностью реализует вторую фазу <span class="target" id="index-39"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a>. Неявного механизма импорта больше нет — вся система импорта доступна через <a class="reference internal" href="../library/sys.html#sys.meta_path" title="sys.meta_path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.meta_path</span></code></a>. Кроме того, реализована встроенная поддержка пакетов пространства имён (см. <span class="target" id="index-40"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a>).</p>
+</div>
+<section id="importlib">
+<h2><span class="section-number">5.1. </span><a class="reference internal" href="../library/importlib.html#module-importlib" title="importlib: The implementation of the import machinery."><code class="xref py py-mod docutils literal notranslate"><span class="pre">importlib</span></code></a><a class="headerlink" href="#importlib" title="Link to this heading">¶</a></h2>
+<p>Модуль <a class="reference internal" href="../library/importlib.html#module-importlib" title="importlib: The implementation of the import machinery."><code class="xref py py-mod docutils literal notranslate"><span class="pre">importlib</span></code></a> предоставляет богатый API для взаимодействия с системой импорта. Например, <a class="reference internal" href="../library/importlib.html#importlib.import_module" title="importlib.import_module"><code class="xref py py-func docutils literal notranslate"><span class="pre">importlib.import_module()</span></code></a> — рекомендуемый API для вызова механизма импорта, более простой, чем у встроенной функции <a class="reference internal" href="../library/functions.html#import__" title="__import__"><code class="xref py py-func docutils literal notranslate"><span class="pre">__import__()</span></code></a>. Дополнительные сведения см. в документации библиотеки <a class="reference internal" href="../library/importlib.html#module-importlib" title="importlib: The implementation of the import machinery."><code class="xref py py-mod docutils literal notranslate"><span class="pre">importlib</span></code></a>.</p>
+</section>
+<section id="packages">
+<h2><span class="section-number">5.2. </span>Пакеты<a class="headerlink" href="#packages" title="Link to this heading">¶</a></h2>
+<p id="index-3">В Python есть только один тип объектов модулей, и все модули принадлежат к этому типу независимо от того, реализованы ли они на Python, на C или на чём-то ещё. Чтобы помочь организовать модули и обеспечить иерархию имён, в Python есть понятие <a class="reference internal" href="../glossary.html#term-package"><span class="xref std std-term">пакетов</span></a>.</p>
+<p>Пакеты можно представлять как каталоги в файловой системе, а модули — как файлы внутри каталогов, но не стоит понимать эту аналогию слишком буквально: пакеты и модули не обязаны происходить из файловой системы. В этой документации мы будем использовать эту удобную аналогию с каталогами и файлами. Как и каталоги файловой системы, пакеты организованы иерархически, и пакеты сами могут содержать подпакеты, а также обычные модули.</p>
+<p>Важно помнить, что все пакеты являются модулями, но не все модули являются пакетами. Иначе говоря, пакеты — это просто особый вид модулей. А именно, любой модуль, содержащий атрибут <code class="docutils literal notranslate"><span class="pre">__path__</span></code>, считается пакетом.</p>
+<p>У всех модулей есть имя. Имена подпакетов отделяются от имени родительского пакета точкой, подобно стандартному синтаксису доступа к атрибутам в Python. Так, у вас может быть пакет <a class="reference internal" href="../library/email.html#module-email" title="email: Package supporting the parsing, manipulating, and generating email messages."><code class="xref py py-mod docutils literal notranslate"><span class="pre">email</span></code></a>, у которого, в свою очередь, есть подпакет <a class="reference internal" href="../library/email.mime.html#module-email.mime" title="email.mime: Build MIME messages."><code class="xref py py-mod docutils literal notranslate"><span class="pre">email.mime</span></code></a>, а в этом подпакете — модуль <a class="reference internal" href="../library/email.mime.html#module-email.mime.text" title="email.mime.text"><code class="xref py py-mod docutils literal notranslate"><span class="pre">email.mime.text</span></code></a>.</p>
+<section id="regular-packages">
+<h3><span class="section-number">5.2.1. </span>Обычные пакеты<a class="headerlink" href="#regular-packages" title="Link to this heading">¶</a></h3>
+<p id="index-4">Python определяет два типа пакетов: <a class="reference internal" href="../glossary.html#term-regular-package"><span class="xref std std-term">обычные пакеты</span></a> и <a class="reference internal" href="../glossary.html#term-namespace-package"><span class="xref std std-term">пакеты пространства имён</span></a>. Обычные пакеты — это традиционные пакеты, какими они были в Python 3.2 и более ранних версиях. Обычный пакет, как правило, реализуется в виде каталога, содержащего файл <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code>. При импорте обычного пакета этот файл <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> неявно выполняется, а определённые в нём объекты связываются с именами в пространстве имён пакета. Файл <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> может содержать тот же код Python, что и любой другой модуль, а при импорте Python добавит к модулю некоторые дополнительные атрибуты.</p>
+<p>Например, следующая структура файловой системы определяет пакет верхнего уровня <code class="docutils literal notranslate"><span class="pre">parent</span></code> с тремя подпакетами:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">parent</span><span class="o">/</span>
+    <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+    <span class="n">one</span><span class="o">/</span>
+        <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+    <span class="n">two</span><span class="o">/</span>
+        <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+    <span class="n">three</span><span class="o">/</span>
+        <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>Импорт <code class="docutils literal notranslate"><span class="pre">parent.one</span></code> неявно выполнит <code class="docutils literal notranslate"><span class="pre">parent/__init__.py</span></code> и <code class="docutils literal notranslate"><span class="pre">parent/one/__init__.py</span></code>. Последующие импорты <code class="docutils literal notranslate"><span class="pre">parent.two</span></code> или <code class="docutils literal notranslate"><span class="pre">parent.three</span></code> выполнят <code class="docutils literal notranslate"><span class="pre">parent/two/__init__.py</span></code> и <code class="docutils literal notranslate"><span class="pre">parent/three/__init__.py</span></code> соответственно.</p>
+</section>
+<section id="namespace-packages">
+<h3><span class="section-number">5.2.2. </span>Пакеты пространства имён<a class="headerlink" href="#namespace-packages" title="Link to this heading">¶</a></h3>
+<p id="index-5">Пакет пространства имён составлен из различных <a class="reference internal" href="../glossary.html#term-portion"><span class="xref std std-term">частей</span></a>, каждая из которых вносит в родительский пакет один подпакет. Части могут находиться в разных местах файловой системы. Их можно также найти в zip-файлах, в сети или где-либо ещё, где Python выполняет поиск при импорте. Пакеты пространства имён могут как напрямую соответствовать объектам файловой системы, так и не соответствовать им. Они могут быть виртуальными модулями, не имеющими конкретного представления.</p>
+<p>Пакеты пространства имён не используют для своего атрибута <code class="docutils literal notranslate"><span class="pre">__path__</span></code> обычный список. Вместо этого они используют собственный итерируемый тип, который при следующей попытке импорта внутри этого пакета автоматически выполняет новый поиск частей пакета, если путь их родительского пакета (или <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a> для пакета верхнего уровня) изменился.</p>
+<p>У пакетов пространства имён нет файла <code class="docutils literal notranslate"><span class="pre">parent/__init__.py</span></code>. Более того, при поиске для импорта может найтись несколько каталогов <code class="docutils literal notranslate"><span class="pre">parent</span></code>, каждый из которых предоставлен отдельной частью. Поэтому <code class="docutils literal notranslate"><span class="pre">parent/one</span></code> может физически находиться не рядом с <code class="docutils literal notranslate"><span class="pre">parent/two</span></code>. В этом случае Python создаёт пакет пространства имён для пакета верхнего уровня <code class="docutils literal notranslate"><span class="pre">parent</span></code> всякий раз, когда импортируется он сам или один из его подпакетов.</p>
+<p>См. также <span class="target" id="index-41"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a> — спецификацию пакетов пространства имён.</p>
+</section>
+</section>
+<section id="searching">
+<h2><span class="section-number">5.3. </span>Поиск<a class="headerlink" href="#searching" title="Link to this heading">¶</a></h2>
+<p>Чтобы начать поиск, Python нужно <a class="reference internal" href="../glossary.html#term-qualified-name"><span class="xref std std-term">полное квалифицированное</span></a> имя импортируемого модуля (или пакета, но для целей этого обсуждения разница несущественна). Это имя может поступать из различных аргументов инструкции <a class="reference internal" href="simple_stmts.html#import"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">import</span></code></a> или из параметров функций <a class="reference internal" href="../library/importlib.html#importlib.import_module" title="importlib.import_module"><code class="xref py py-func docutils literal notranslate"><span class="pre">importlib.import_module()</span></code></a> и <a class="reference internal" href="../library/functions.html#import__" title="__import__"><code class="xref py py-func docutils literal notranslate"><span class="pre">__import__()</span></code></a>.</p>
+<p>Это имя будет использоваться на различных этапах поиска при импорте и может быть путём к подмодулю в точечной нотации, например <code class="docutils literal notranslate"><span class="pre">foo.bar.baz</span></code>. В этом случае Python сначала пытается импортировать <code class="docutils literal notranslate"><span class="pre">foo</span></code>, затем <code class="docutils literal notranslate"><span class="pre">foo.bar</span></code> и, наконец, <code class="docutils literal notranslate"><span class="pre">foo.bar.baz</span></code>. Если какой-либо из промежуточных импортов завершается неудачей, возбуждается исключение <a class="reference internal" href="../library/exceptions.html#ModuleNotFoundError" title="ModuleNotFoundError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code></a>.</p>
+<section id="the-module-cache">
+<h3><span class="section-number">5.3.1. </span>Кеш модулей<a class="headerlink" href="#the-module-cache" title="Link to this heading">¶</a></h3>
+<p id="index-7">Первое место, которое проверяется при поиске для импорта, — <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>. Это отображение служит кешем всех ранее импортированных модулей, включая промежуточные пути. Так, если ранее был импортирован <code class="docutils literal notranslate"><span class="pre">foo.bar.baz</span></code>, то <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a> будет содержать записи для <code class="docutils literal notranslate"><span class="pre">foo</span></code>, <code class="docutils literal notranslate"><span class="pre">foo.bar</span></code> и <code class="docutils literal notranslate"><span class="pre">foo.bar.baz</span></code>. Значением каждого ключа служит соответствующий объект модуля.</p>
+<p>При импорте имя модуля ищется в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>, и если оно там есть, то связанное с ним значение и есть модуль, удовлетворяющий импорту, а процесс на этом завершается. Однако если значение равно <code class="docutils literal notranslate"><span class="pre">None</span></code>, возбуждается исключение <a class="reference internal" href="../library/exceptions.html#ModuleNotFoundError" title="ModuleNotFoundError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code></a>. Если имя модуля отсутствует, Python продолжит поиск этого модуля.</p>
+<p><a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a> доступен для записи. Удаление ключа не обязательно уничтожит связанный с ним модуль (поскольку другие модули могут хранить на него ссылки), но сделает недействительной запись кеша для этого модуля, и при следующем импорте Python будет искать его заново. Ключу также можно присвоить <code class="docutils literal notranslate"><span class="pre">None</span></code>, чтобы следующий импорт модуля завершился исключением <a class="reference internal" href="../library/exceptions.html#ModuleNotFoundError" title="ModuleNotFoundError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code></a>.</p>
+<p>Но будьте осторожны: если вы сохраните ссылку на объект модуля, сделаете недействительной его запись в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>, а затем заново импортируете этот модуль, то два объекта модуля <em>не</em> будут одним и тем же объектом. Напротив, <a class="reference internal" href="../library/importlib.html#importlib.reload" title="importlib.reload"><code class="xref py py-func docutils literal notranslate"><span class="pre">importlib.reload()</span></code></a> использует <em>тот же самый</em> объект модуля и просто заново инициализирует его содержимое, повторно выполняя код модуля.</p>
+</section>
+<section id="finders-and-loaders">
+<span id="id2"></span><h3><span class="section-number">5.3.2. </span>Поисковики и загрузчики<a class="headerlink" href="#finders-and-loaders" title="Link to this heading">¶</a></h3>
+<p id="index-8">Если модуль с заданным именем не найден в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>, вызывается протокол импорта Python, чтобы найти и загрузить этот модуль. Протокол состоит из двух концептуальных объектов — <a class="reference internal" href="../glossary.html#term-finder"><span class="xref std std-term">поисковиков</span></a> и <a class="reference internal" href="../glossary.html#term-loader"><span class="xref std std-term">загрузчиков</span></a>. Задача поисковика — определить, может ли он найти модуль с заданным именем с помощью известной ему стратегии. Объекты, реализующие оба этих интерфейса, называются <a class="reference internal" href="../glossary.html#term-importer"><span class="xref std std-term">импортёрами</span></a>: они возвращают сами себя, когда обнаруживают, что могут загрузить запрошенный модуль.</p>
+<p>В Python есть несколько поисковиков и импортёров по умолчанию. Первый умеет находить встроенные модули, второй — замороженные. Третий поисковик по умолчанию ищет модули по <a class="reference internal" href="../glossary.html#term-import-path"><span class="xref std std-term">пути импорта</span></a>. <a class="reference internal" href="../glossary.html#term-import-path"><span class="xref std std-term">Путь импорта</span></a> — это список местоположений, которые могут указывать на пути файловой системы или zip-файлы. Его можно расширить так, чтобы поиск охватывал любой ресурс, местоположение которого можно определить, например ресурсы, заданные URL-адресами.</p>
+<p>Механизм импорта можно дополнять: чтобы расширить диапазон и область поиска модулей, достаточно добавить новые поисковики.</p>
+<p>Поисковики на самом деле не загружают модули. Если они могут найти модуль с заданным именем, то возвращают <em class="dfn">спецификацию модуля</em> — инкапсулированную информацию о модуле, связанную с его импортом, которую затем использует механизм импорта при загрузке модуля.</p>
+<p>В следующих разделах подробнее описан протокол поисковиков и загрузчиков, включая то, как создавать и регистрировать новые, чтобы расширить механизм импорта.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.4: </span>В предыдущих версиях Python поисковики возвращали <a class="reference internal" href="../glossary.html#term-loader"><span class="xref std std-term">загрузчики</span></a> напрямую, тогда как теперь они возвращают спецификации модулей, которые <em>содержат</em> загрузчики. Загрузчики по-прежнему используются при импорте, но у них стало меньше обязанностей.</p>
+</div>
+</section>
+<section id="import-hooks">
+<h3><span class="section-number">5.3.3. </span>Обработчики импорта<a class="headerlink" href="#import-hooks" title="Link to this heading">¶</a></h3>
+<p id="index-9">Механизм импорта спроектирован так, чтобы его можно было дополнять, и главным инструментом для этого служат <em>обработчики импорта</em>. Существует два типа обработчиков импорта: <em>мета-обработчики</em> и <em>обработчики пути импорта</em>.</p>
+<p>Мета-обработчики вызываются в начале обработки импорта, до любой другой обработки, кроме поиска в кеше <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>. Это позволяет им переопределять обработку <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a>, обработку замороженных и даже встроенных модулей. Мета-обработчики регистрируются добавлением новых объектов-поисковиков в <a class="reference internal" href="../library/sys.html#sys.meta_path" title="sys.meta_path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.meta_path</span></code></a>, как описано ниже.</p>
+<p>Обработчики пути импорта вызываются как часть обработки <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a> (или <code class="docutils literal notranslate"><span class="pre">package.__path__</span></code>) в тот момент, когда встречается связанный с ними элемент пути. Обработчики пути импорта регистрируются добавлением новых вызываемых объектов в <a class="reference internal" href="../library/sys.html#sys.path_hooks" title="sys.path_hooks"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_hooks</span></code></a>, как описано ниже.</p>
+</section>
+<section id="the-meta-path">
+<h3><span class="section-number">5.3.4. </span>Мета-путь<a class="headerlink" href="#the-meta-path" title="Link to this heading">¶</a></h3>
+<p id="index-10">When the named module is not found in <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>, Python next
+searches <a class="reference internal" href="../library/sys.html#sys.meta_path" title="sys.meta_path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.meta_path</span></code></a>, which contains a list of meta path finder
+objects.  These finders are queried in order to see if they know how to handle
+the named module.  Meta path finders must implement a method called
+<a class="reference internal" href="../library/importlib.html#importlib.abc.MetaPathFinder.find_spec" title="importlib.abc.MetaPathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a> which takes three arguments:
+a name, an import path, and (optionally) a target module.  The meta path
+finder can use any strategy it wants to determine whether it can handle
+the named module or not.</p>
+<p>Если поисковик мета-пути умеет обрабатывать модуль с заданным именем, он возвращает объект спецификации. Если он не может обработать модуль, он возвращает <code class="docutils literal notranslate"><span class="pre">None</span></code>. Если обработка <a class="reference internal" href="../library/sys.html#sys.meta_path" title="sys.meta_path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.meta_path</span></code></a> доходит до конца списка и спецификация не возвращена, возбуждается исключение <a class="reference internal" href="../library/exceptions.html#ModuleNotFoundError" title="ModuleNotFoundError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code></a>. Любые другие возбуждённые исключения просто передаются выше, прерывая процесс импорта.</p>
+<p>The <a class="reference internal" href="../library/importlib.html#importlib.abc.MetaPathFinder.find_spec" title="importlib.abc.MetaPathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a> method of meta path
+finders is called with two or three arguments.  The first is the fully
+qualified name of the module being imported, for example <code class="docutils literal notranslate"><span class="pre">foo.bar.baz</span></code>.
+The second argument is the path entries to use for the module search.  For
+top-level modules, the second argument is <code class="docutils literal notranslate"><span class="pre">None</span></code>, but for submodules or
+subpackages, the second argument is the value of the parent package’s
+<code class="docutils literal notranslate"><span class="pre">__path__</span></code> attribute. If the appropriate <code class="docutils literal notranslate"><span class="pre">__path__</span></code> attribute cannot
+be accessed, a <a class="reference internal" href="../library/exceptions.html#ModuleNotFoundError" title="ModuleNotFoundError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code></a> is raised.  The third argument
+is an existing module object that will be the target of loading later.
+The import system passes in a target module only during reload.</p>
+<p>Мета-путь может обходиться несколько раз для одного запроса на импорт. Например, если предположить, что ни один из задействованных модулей ещё не был кеширован, то импорт <code class="docutils literal notranslate"><span class="pre">foo.bar.baz</span></code> сначала выполнит импорт верхнего уровня, вызывая <code class="docutils literal notranslate"><span class="pre">mpf.find_spec(&quot;foo&quot;,</span> <span class="pre">None,</span> <span class="pre">None)</span></code> у каждого поисковика мета-пути (<code class="docutils literal notranslate"><span class="pre">mpf</span></code>). После того как <code class="docutils literal notranslate"><span class="pre">foo</span></code> будет импортирован, <code class="docutils literal notranslate"><span class="pre">foo.bar</span></code> будет импортирован вторым обходом мета-пути с вызовом <code class="docutils literal notranslate"><span class="pre">mpf.find_spec(&quot;foo.bar&quot;,</span> <span class="pre">foo.__path__,</span> <span class="pre">None)</span></code>. Когда <code class="docutils literal notranslate"><span class="pre">foo.bar</span></code> будет импортирован, последний обход вызовет <code class="docutils literal notranslate"><span class="pre">mpf.find_spec(&quot;foo.bar.baz&quot;,</span> <span class="pre">foo.bar.__path__,</span> <span class="pre">None)</span></code>.</p>
+<p>Некоторые поисковики мета-пути поддерживают только импорт верхнего уровня. Эти импортёры всегда возвращают <code class="docutils literal notranslate"><span class="pre">None</span></code>, если в качестве второго аргумента передано что-либо, кроме <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p>В <a class="reference internal" href="../library/sys.html#sys.meta_path" title="sys.meta_path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.meta_path</span></code></a> по умолчанию в Python есть три поисковика мета-пути: один умеет импортировать встроенные модули, другой — замороженные, а третий — модули из <a class="reference internal" href="../glossary.html#term-import-path"><span class="xref std std-term">пути импорта</span></a> (то есть <a class="reference internal" href="../glossary.html#term-path-based-finder"><span class="xref std std-term">поисковик на основе пути</span></a>).</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.4: </span>The <a class="reference internal" href="../library/importlib.html#importlib.abc.MetaPathFinder.find_spec" title="importlib.abc.MetaPathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a> method of meta path
+finders replaced <a class="reference internal" href="../library/importlib.html#importlib.abc.MetaPathFinder.find_module" title="importlib.abc.MetaPathFinder.find_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_module()</span></code></a>, which
+is now deprecated.  While it will continue to work without change, the
+import machinery will try it only if the finder does not implement
+<a class="reference internal" href="../library/importlib.html#importlib.abc.MetaPathFinder.find_spec" title="importlib.abc.MetaPathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a>.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.10: </span>Use of <a class="reference internal" href="../library/importlib.html#importlib.abc.MetaPathFinder.find_module" title="importlib.abc.MetaPathFinder.find_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_module()</span></code></a> by the import system
+now raises <a class="reference internal" href="../library/exceptions.html#ImportWarning" title="ImportWarning"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ImportWarning</span></code></a>.</p>
+</div>
+</section>
+</section>
+<section id="loading">
+<h2><span class="section-number">5.4. </span>Загрузка<a class="headerlink" href="#loading" title="Link to this heading">¶</a></h2>
+<p>Если и когда спецификация модуля найдена, механизм импорта использует её (и содержащийся в ней загрузчик) при загрузке модуля. Вот приблизительное описание того, что происходит на этапе загрузки при импорте:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">module</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">if</span> <span class="n">spec</span><span class="o">.</span><span class="n">loader</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">loader</span><span class="p">,</span> <span class="s1">'create_module'</span><span class="p">):</span>
+    <span class="c1"># It is assumed 'exec_module' will also be defined on the loader.</span>
+    <span class="n">module</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">loader</span><span class="o">.</span><span class="n">create_module</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">module</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">module</span> <span class="o">=</span> <span class="n">ModuleType</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="c1"># The import-related module attributes get set here:</span>
+<span class="n">_init_module_attrs</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">module</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">spec</span><span class="o">.</span><span class="n">loader</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># unsupported</span>
+    <span class="k">raise</span> <span class="ne">ImportError</span>
+<span class="k">if</span> <span class="n">spec</span><span class="o">.</span><span class="n">origin</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">spec</span><span class="o">.</span><span class="n">submodule_search_locations</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># namespace package</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">module</span>
+<span class="k">elif</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">loader</span><span class="p">,</span> <span class="s1">'exec_module'</span><span class="p">):</span>
+    <span class="n">module</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">loader</span><span class="o">.</span><span class="n">load_module</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="c1"># Set __loader__ and __package__ if missing.</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">module</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">spec</span><span class="o">.</span><span class="n">loader</span><span class="o">.</span><span class="n">exec_module</span><span class="p">(</span><span class="n">module</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">del</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">raise</span>
+<span class="k">return</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Обратите внимание на следующие детали:</p>
+<ul class="simple">
+<li><p>Если в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a> есть существующий объект модуля с заданным именем, то импорт к этому моменту уже вернул его.</p></li>
+<li><p>Модуль появляется в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a> до того, как загрузчик выполнит код модуля. Это принципиально важно, потому что код модуля может (прямо или косвенно) импортировать сам себя; добавление его в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a> заранее предотвращает неограниченную рекурсию в худшем случае и многократную загрузку в лучшем.</p></li>
+<li><p>Если загрузка завершается неудачей, сбойный модуль — и только он — удаляется из <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>. Любой модуль, уже находившийся в кеше <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>, а также любой модуль, успешно загруженный как побочный эффект, должен оставаться в кеше. Это отличается от перезагрузки, при которой в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a> остаётся даже сбойный модуль.</p></li>
+<li><p>После создания модуля, но до его выполнения механизм импорта устанавливает атрибуты модуля, связанные с импортом («_init_module_attrs» в примере псевдокода выше), как кратко описано в <a class="reference internal" href="#import-mod-attrs"><span class="std std-ref">разделе ниже</span></a>.</p></li>
+<li><p>Выполнение модуля — ключевой момент загрузки, в котором заполняется пространство имён модуля. Выполнение целиком делегируется загрузчику, который решает, что и как будет заполнено.</p></li>
+<li><p>Модуль, созданный при загрузке и переданный в exec_module(), может не совпадать с тем, который возвращается в конце импорта <a class="footnote-reference brackets" href="#fnlo" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>.</p></li>
+</ul>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.4: </span>The import system has taken over the boilerplate responsibilities of
+loaders.  These were previously performed by the
+<a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.load_module" title="importlib.abc.Loader.load_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">importlib.abc.Loader.load_module()</span></code></a> method.</p>
+</div>
+<section id="loaders">
+<h3><span class="section-number">5.4.1. </span>Загрузчики<a class="headerlink" href="#loaders" title="Link to this heading">¶</a></h3>
+<p>Загрузчики модулей обеспечивают важнейшую функцию загрузки — выполнение модуля. Механизм импорта вызывает метод <a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.exec_module" title="importlib.abc.Loader.exec_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">importlib.abc.Loader.exec_module()</span></code></a> с единственным аргументом — объектом модуля, который нужно выполнить. Любое значение, возвращённое из <a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.exec_module" title="importlib.abc.Loader.exec_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">exec_module()</span></code></a>, игнорируется.</p>
+<p>Загрузчики должны удовлетворять следующим требованиям:</p>
+<ul class="simple">
+<li><p>Если модуль является модулем Python (в отличие от встроенного модуля или динамически загружаемого расширения), загрузчик должен выполнять код модуля в глобальном пространстве имён модуля (<code class="docutils literal notranslate"><span class="pre">module.__dict__</span></code>).</p></li>
+<li><p>Если загрузчик не может выполнить модуль, он должен возбудить исключение <a class="reference internal" href="../library/exceptions.html#ImportError" title="ImportError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ImportError</span></code></a>, хотя любое другое исключение, возбуждённое при вызове <a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.exec_module" title="importlib.abc.Loader.exec_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">exec_module()</span></code></a>, будет передано выше.</p></li>
+</ul>
+<p>Во многих случаях поисковик и загрузчик могут быть одним и тем же объектом; тогда метод <a class="reference internal" href="../library/importlib.html#importlib.abc.MetaPathFinder.find_spec" title="importlib.abc.MetaPathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a> просто возвращал бы спецификацию, в которой загрузчиком назначен <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p>Загрузчики модулей могут по желанию создавать объект модуля во время загрузки, реализовав метод <a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.create_module" title="importlib.abc.Loader.create_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">create_module()</span></code></a>. Он принимает один аргумент — спецификацию модуля — и возвращает новый объект модуля, который будет использоваться при загрузке. <code class="docutils literal notranslate"><span class="pre">create_module()</span></code> не обязан устанавливать какие-либо атрибуты объекта модуля. Если метод возвращает <code class="docutils literal notranslate"><span class="pre">None</span></code>, механизм импорта создаст новый модуль самостоятельно.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Добавлено в версии 3.4: </span>Метод <a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.create_module" title="importlib.abc.Loader.create_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">create_module()</span></code></a> загрузчиков.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.4: </span>The <a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.load_module" title="importlib.abc.Loader.load_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load_module()</span></code></a> method was replaced by
+<a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.exec_module" title="importlib.abc.Loader.exec_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">exec_module()</span></code></a> and the import
+machinery assumed all the boilerplate responsibilities of loading.</p>
+<p>Для совместимости с существующими загрузчиками механизм импорта будет использовать метод <code class="docutils literal notranslate"><span class="pre">load_module()</span></code> загрузчика, если он существует, а метод <code class="docutils literal notranslate"><span class="pre">exec_module()</span></code> загрузчик не реализует. Однако метод <code class="docutils literal notranslate"><span class="pre">load_module()</span></code> объявлен устаревшим, и вместо него загрузчикам следует реализовывать <code class="docutils literal notranslate"><span class="pre">exec_module()</span></code>.</p>
+<p>Метод <code class="docutils literal notranslate"><span class="pre">load_module()</span></code> должен реализовывать всю описанную выше шаблонную функциональность загрузки в дополнение к выполнению модуля. Действуют все те же ограничения с некоторыми дополнительными уточнениями:</p>
+<ul class="simple">
+<li><p>Если в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a> есть существующий объект модуля с заданным именем, загрузчик должен использовать этот существующий модуль. (Иначе <a class="reference internal" href="../library/importlib.html#importlib.reload" title="importlib.reload"><code class="xref py py-func docutils literal notranslate"><span class="pre">importlib.reload()</span></code></a> не будет работать правильно.) Если модуля с заданным именем в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a> нет, загрузчик должен создать новый объект модуля и добавить его в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>.</p></li>
+<li><p>Модуль <em>должен</em> существовать в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a> до того, как загрузчик выполнит код модуля, чтобы предотвратить неограниченную рекурсию или многократную загрузку.</p></li>
+<li><p>Если загрузка завершается неудачей, загрузчик должен удалить все модули, которые он вставил в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>, но удалять он должен <strong>только</strong> сбойные модули, и только если загрузчик сам явно загрузил эти модули.</p></li>
+</ul>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.5: </span>Возбуждается <a class="reference internal" href="../library/exceptions.html#DeprecationWarning" title="DeprecationWarning"><code class="xref py py-exc docutils literal notranslate"><span class="pre">DeprecationWarning</span></code></a>, когда определён <code class="docutils literal notranslate"><span class="pre">exec_module()</span></code>, но не определён <code class="docutils literal notranslate"><span class="pre">create_module()</span></code>.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.6: </span>Возбуждается <a class="reference internal" href="../library/exceptions.html#ImportError" title="ImportError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ImportError</span></code></a>, когда определён <code class="docutils literal notranslate"><span class="pre">exec_module()</span></code>, но не определён <code class="docutils literal notranslate"><span class="pre">create_module()</span></code>.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.10: </span>Использование <code class="docutils literal notranslate"><span class="pre">load_module()</span></code> будет возбуждать <a class="reference internal" href="../library/exceptions.html#ImportWarning" title="ImportWarning"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ImportWarning</span></code></a>.</p>
+</div>
+</section>
+<section id="submodules">
+<h3><span class="section-number">5.4.2. </span>Подмодули<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h3>
+<p>Когда подмодуль загружается любым способом (например, через API <code class="docutils literal notranslate"><span class="pre">importlib</span></code>, инструкции <code class="docutils literal notranslate"><span class="pre">import</span></code> или <code class="docutils literal notranslate"><span class="pre">import-from</span></code>, либо встроенную функцию <code class="docutils literal notranslate"><span class="pre">__import__()</span></code>), в пространстве имён родительского модуля имя подмодуля связывается с его объектом. Например, если у пакета <code class="docutils literal notranslate"><span class="pre">spam</span></code> есть подмодуль <code class="docutils literal notranslate"><span class="pre">foo</span></code>, то после импорта <code class="docutils literal notranslate"><span class="pre">spam.foo</span></code> у <code class="docutils literal notranslate"><span class="pre">spam</span></code> будет атрибут <code class="docutils literal notranslate"><span class="pre">foo</span></code>, связанный с подмодулем. Допустим, у вас такая структура каталогов:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">spam</span><span class="o">/</span>
+    <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+    <span class="n">foo</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>и в <code class="docutils literal notranslate"><span class="pre">spam/__init__.py</span></code> есть следующая строка:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">.foo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Foo</span>
+</pre></div>
+</div>
+<p>то выполнение следующего кода связывает в модуле <code class="docutils literal notranslate"><span class="pre">spam</span></code> имена <code class="docutils literal notranslate"><span class="pre">foo</span></code> и <code class="docutils literal notranslate"><span class="pre">Foo</span></code>:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">spam</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spam</span><span class="o">.</span><span class="n">foo</span>
+<span class="go">&lt;module 'spam.foo' from '/tmp/imports/spam/foo.py'&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">spam</span><span class="o">.</span><span class="n">Foo</span>
+<span class="go">&lt;class 'spam.foo.Foo'&gt;</span>
+</pre></div>
+</div>
+<p>Учитывая привычные правила связывания имён в Python, это может показаться неожиданным, но на самом деле это фундаментальная особенность системы импорта. Выполняется следующий инвариант: если у вас есть <code class="docutils literal notranslate"><span class="pre">sys.modules['spam']</span></code> и <code class="docutils literal notranslate"><span class="pre">sys.modules['spam.foo']</span></code> (как после приведённого выше импорта), то последний должен присутствовать как атрибут <code class="docutils literal notranslate"><span class="pre">foo</span></code> первого.</p>
+</section>
+<section id="module-spec">
+<h3><span class="section-number">5.4.3. </span>Module spec<a class="headerlink" href="#module-spec" title="Link to this heading">¶</a></h3>
+<p>Механизм импорта использует различную информацию о каждом модуле во время импорта, особенно перед загрузкой. Большая часть этой информации одинакова для всех модулей. Назначение спецификации модуля — инкапсулировать эту связанную с импортом информацию для каждого модуля в отдельности.</p>
+<p>Использование спецификации при импорте позволяет передавать состояние между компонентами системы импорта, например между поисковиком, создающим спецификацию модуля, и загрузчиком, который его выполняет. Важнее всего то, что это позволяет механизму импорта выполнять шаблонные операции загрузки, тогда как без спецификации модуля эта обязанность лежала на загрузчике.</p>
+<p>The module’s spec is exposed as the <code class="docutils literal notranslate"><span class="pre">__spec__</span></code> attribute on a module object.
+See <a class="reference internal" href="../library/importlib.html#importlib.machinery.ModuleSpec" title="importlib.machinery.ModuleSpec"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModuleSpec</span></code></a> for details on the contents of
+the module spec.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Добавлено в версии 3.4.</span></p>
+</div>
+</section>
+<section id="import-related-module-attributes">
+<span id="import-mod-attrs"></span><h3><span class="section-number">5.4.4. </span>Import-related module attributes<a class="headerlink" href="#import-related-module-attributes" title="Link to this heading">¶</a></h3>
+<p>The import machinery fills in these attributes on each module object
+during loading, based on the module’s spec, before the loader executes
+the module.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="name__">
+<span class="sig-name descname"><span class="pre">__name__</span></span><a class="headerlink" href="#name__" title="Link to this definition">¶</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">__name__</span></code> attribute must be set to the fully qualified name of
+the module.  This name is used to uniquely identify the module in
+the import system.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="loader__">
+<span class="sig-name descname"><span class="pre">__loader__</span></span><a class="headerlink" href="#loader__" title="Link to this definition">¶</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">__loader__</span></code> attribute must be set to the loader object that
+the import machinery used when loading the module.  This is mostly
+for introspection, but can be used for additional loader-specific
+functionality, for example getting data associated with a loader.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="package__">
+<span class="sig-name descname"><span class="pre">__package__</span></span><a class="headerlink" href="#package__" title="Link to this definition">¶</a></dt>
+<dd><p>The module’s <code class="docutils literal notranslate"><span class="pre">__package__</span></code> attribute must be set.  Its value must
+be a string, but it can be the same value as its <code class="docutils literal notranslate"><span class="pre">__name__</span></code>.  When
+the module is a package, its <code class="docutils literal notranslate"><span class="pre">__package__</span></code> value should be set to
+its <code class="docutils literal notranslate"><span class="pre">__name__</span></code>.  When the module is not a package, <code class="docutils literal notranslate"><span class="pre">__package__</span></code>
+should be set to the empty string for top-level modules, or for
+submodules, to the parent package’s name.  See <span class="target" id="index-11"></span><a class="pep reference external" href="https://peps.python.org/pep-0366/"><strong>PEP 366</strong></a> for further
+details.</p>
+<p>This attribute is used instead of <code class="docutils literal notranslate"><span class="pre">__name__</span></code> to calculate explicit
+relative imports for main modules, as defined in <span class="target" id="index-12"></span><a class="pep reference external" href="https://peps.python.org/pep-0366/"><strong>PEP 366</strong></a>. It is
+expected to have the same value as <code class="docutils literal notranslate"><span class="pre">__spec__.parent</span></code>.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.6: </span>The value of <code class="docutils literal notranslate"><span class="pre">__package__</span></code> is expected to be the same as
+<code class="docutils literal notranslate"><span class="pre">__spec__.parent</span></code>.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="spec__">
+<span class="sig-name descname"><span class="pre">__spec__</span></span><a class="headerlink" href="#spec__" title="Link to this definition">¶</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">__spec__</span></code> attribute must be set to the module spec that was
+used when importing the module. Setting <code class="docutils literal notranslate"><span class="pre">__spec__</span></code>
+appropriately applies equally to <a class="reference internal" href="toplevel_components.html#programs"><span class="std std-ref">modules initialized during
+interpreter startup</span></a>.  The one exception is <code class="docutils literal notranslate"><span class="pre">__main__</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">__spec__</span></code> is <a class="reference internal" href="#main-spec"><span class="std std-ref">set to None in some cases</span></a>.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">__package__</span></code> is not defined, <code class="docutils literal notranslate"><span class="pre">__spec__.parent</span></code> is used as
+a fallback.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Добавлено в версии 3.4.</span></p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.6: </span><code class="docutils literal notranslate"><span class="pre">__spec__.parent</span></code> is used as a fallback when <code class="docutils literal notranslate"><span class="pre">__package__</span></code> is
+not defined.</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="path__">
+<span class="sig-name descname"><span class="pre">__path__</span></span><a class="headerlink" href="#path__" title="Link to this definition">¶</a></dt>
+<dd><p>If the module is a package (either regular or namespace), the module
+object’s <code class="docutils literal notranslate"><span class="pre">__path__</span></code> attribute must be set.  The value must be
+iterable, but may be empty if <code class="docutils literal notranslate"><span class="pre">__path__</span></code> has no further significance.
+If <code class="docutils literal notranslate"><span class="pre">__path__</span></code> is not empty, it must produce strings when iterated
+over. More details on the semantics of <code class="docutils literal notranslate"><span class="pre">__path__</span></code> are given
+<a class="reference internal" href="#package-path-rules"><span class="std std-ref">below</span></a>.</p>
+<p>Non-package modules should not have a <code class="docutils literal notranslate"><span class="pre">__path__</span></code> attribute.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="file__">
+<span class="sig-name descname"><span class="pre">__file__</span></span><a class="headerlink" href="#file__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="cached__">
+<span class="sig-name descname"><span class="pre">__cached__</span></span><a class="headerlink" href="#cached__" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">__file__</span></code> is optional (if set, value must be a string). It indicates
+the pathname of the file from which the module was loaded (if
+loaded from a file), or the pathname of the shared library file
+for extension modules loaded dynamically from a shared library.
+It might be missing for certain types of modules, such as C
+modules that are statically linked into the interpreter, and the
+import system may opt to leave it unset if it has no semantic
+meaning (e.g. a module loaded from a database).</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">__file__</span></code> is set then the <code class="docutils literal notranslate"><span class="pre">__cached__</span></code> attribute might also
+be set,  which is the path to any compiled version of
+the code (e.g. byte-compiled file). The file does not need to exist
+to set this attribute; the path can simply point to where the
+compiled file would exist (see <span class="target" id="index-13"></span><a class="pep reference external" href="https://peps.python.org/pep-3147/"><strong>PEP 3147</strong></a>).</p>
+<p>Note that <code class="docutils literal notranslate"><span class="pre">__cached__</span></code> may be set even if <code class="docutils literal notranslate"><span class="pre">__file__</span></code> is not
+set.  However, that scenario is quite atypical.  Ultimately, the
+loader is what makes use of the module spec provided by the finder
+(from which <code class="docutils literal notranslate"><span class="pre">__file__</span></code> and <code class="docutils literal notranslate"><span class="pre">__cached__</span></code> are derived).  So
+if a loader can load from a cached module but otherwise does not load
+from a file, that atypical scenario may be appropriate.</p>
+</dd></dl>
+
+</section>
+<section id="module-path">
+<span id="package-path-rules"></span><h3><span class="section-number">5.4.5. </span>module.__path__<a class="headerlink" href="#module-path" title="Link to this heading">¶</a></h3>
+<p>By definition, if a module has a <code class="docutils literal notranslate"><span class="pre">__path__</span></code> attribute, it is a package.</p>
+<p>A package’s <code class="docutils literal notranslate"><span class="pre">__path__</span></code> attribute is used during imports of its subpackages.
+Within the import machinery, it functions much the same as <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a>,
+i.e. providing a list of locations to search for modules during import.
+However, <code class="docutils literal notranslate"><span class="pre">__path__</span></code> is typically much more constrained than
+<a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">__path__</span></code> must be an iterable of strings, but it may be empty.
+The same rules used for <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a> also apply to a package’s
+<code class="docutils literal notranslate"><span class="pre">__path__</span></code>, and <a class="reference internal" href="../library/sys.html#sys.path_hooks" title="sys.path_hooks"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_hooks</span></code></a> (described below) are
+consulted when traversing a package’s <code class="docutils literal notranslate"><span class="pre">__path__</span></code>.</p>
+<p>A package’s <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> file may set or alter the package’s <code class="docutils literal notranslate"><span class="pre">__path__</span></code>
+attribute, and this was typically the way namespace packages were implemented
+prior to <span class="target" id="index-14"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a>.  With the adoption of <span class="target" id="index-15"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a>, namespace packages no
+longer need to supply <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> files containing only <code class="docutils literal notranslate"><span class="pre">__path__</span></code>
+manipulation code; the import machinery automatically sets <code class="docutils literal notranslate"><span class="pre">__path__</span></code>
+correctly for the namespace package.</p>
+</section>
+<section id="module-reprs">
+<h3><span class="section-number">5.4.6. </span>Представления модулей<a class="headerlink" href="#module-reprs" title="Link to this heading">¶</a></h3>
+<p>По умолчанию у всех модулей есть пригодное для использования представление, однако в зависимости от описанных выше атрибутов и спецификации модуля можно более явно управлять представлением объектов модулей.</p>
+<p>Если у модуля есть спецификация (<code class="docutils literal notranslate"><span class="pre">__spec__</span></code>), механизм импорта попытается сгенерировать из неё представление. Если это не удаётся или спецификации нет, система импорта создаст представление по умолчанию, используя любую информацию, доступную в модуле. Она попытается использовать <code class="docutils literal notranslate"><span class="pre">module.__name__</span></code>, <code class="docutils literal notranslate"><span class="pre">module.__file__</span></code> и <code class="docutils literal notranslate"><span class="pre">module.__loader__</span></code> в качестве входных данных для представления, подставляя значения по умолчанию вместо недостающей информации.</p>
+<p>Вот точные правила, которые применяются:</p>
+<ul class="simple">
+<li><p>Если у модуля есть атрибут <code class="docutils literal notranslate"><span class="pre">__spec__</span></code>, для генерации представления используется информация из спецификации. Учитываются атрибуты «name», «loader», «origin» и «has_location».</p></li>
+<li><p>Если у модуля есть атрибут <code class="docutils literal notranslate"><span class="pre">__file__</span></code>, он используется как часть представления модуля.</p></li>
+<li><p>Если у модуля нет <code class="docutils literal notranslate"><span class="pre">__file__</span></code>, но есть <code class="docutils literal notranslate"><span class="pre">__loader__</span></code>, не равный <code class="docutils literal notranslate"><span class="pre">None</span></code>, то в качестве части представления модуля используется представление загрузчика.</p></li>
+<li><p>В остальных случаях в представлении используется просто <code class="docutils literal notranslate"><span class="pre">__name__</span></code> модуля.</p></li>
+</ul>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.4: </span>Use of <a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.module_repr" title="importlib.abc.Loader.module_repr"><code class="xref py py-meth docutils literal notranslate"><span class="pre">loader.module_repr()</span></code></a>
+has been deprecated and the module spec is now used by the import
+machinery to generate a module repr.</p>
+<p>For backward compatibility with Python 3.3, the module repr will be
+generated by calling the loader’s
+<a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.module_repr" title="importlib.abc.Loader.module_repr"><code class="xref py py-meth docutils literal notranslate"><span class="pre">module_repr()</span></code></a> method, if defined, before
+trying either approach described above.  However, the method is deprecated.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.10: </span>Calling <a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.module_repr" title="importlib.abc.Loader.module_repr"><code class="xref py py-meth docutils literal notranslate"><span class="pre">module_repr()</span></code></a> now occurs after trying to
+use a module’s <code class="docutils literal notranslate"><span class="pre">__spec__</span></code> attribute but before falling back on
+<code class="docutils literal notranslate"><span class="pre">__file__</span></code>. Use of <a class="reference internal" href="../library/importlib.html#importlib.abc.Loader.module_repr" title="importlib.abc.Loader.module_repr"><code class="xref py py-meth docutils literal notranslate"><span class="pre">module_repr()</span></code></a> is slated to
+stop in Python 3.12.</p>
+</div>
+</section>
+<section id="cached-bytecode-invalidation">
+<span id="pyc-invalidation"></span><h3><span class="section-number">5.4.7. </span>Инвалидация кешированного байт-кода<a class="headerlink" href="#cached-bytecode-invalidation" title="Link to this heading">¶</a></h3>
+<p>Прежде чем загрузить кешированный байт-код из файла <code class="docutils literal notranslate"><span class="pre">.pyc</span></code>, Python проверяет, актуален ли кеш по отношению к исходному файлу <code class="docutils literal notranslate"><span class="pre">.py</span></code>. По умолчанию Python делает это, сохраняя в файле кеша при его записи временную метку последнего изменения и размер исходного файла. Во время выполнения система импорта затем проверяет файл кеша, сравнивая сохранённые в нём метаданные с метаданными исходного файла.</p>
+<p>Python также поддерживает файлы кеша «на основе хеша», в которых хранится хеш содержимого исходного файла, а не его метаданные. Существует два варианта файлов <code class="docutils literal notranslate"><span class="pre">.pyc</span></code> на основе хеша: проверяемые и непроверяемые. Для проверяемых файлов <code class="docutils literal notranslate"><span class="pre">.pyc</span></code> на основе хеша Python проверяет файл кеша, вычисляя хеш исходного файла и сравнивая полученный хеш с хешем в файле кеша. Если проверяемый файл кеша на основе хеша оказывается недействительным, Python пересоздаёт его и записывает новый проверяемый файл кеша на основе хеша. Для непроверяемых файлов <code class="docutils literal notranslate"><span class="pre">.pyc</span></code> на основе хеша Python просто считает файл кеша действительным, если он существует. Поведение при проверке файлов <code class="docutils literal notranslate"><span class="pre">.pyc</span></code> на основе хеша можно переопределить с помощью флага <a class="reference internal" href="../using/cmdline.html#cmdoption-check-hash-based-pycs"><code class="xref std std-option docutils literal notranslate"><span class="pre">--check-hash-based-pycs</span></code></a>.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.7: </span>Добавлены файлы <code class="docutils literal notranslate"><span class="pre">.pyc</span></code> на основе хеша. Ранее Python поддерживал только инвалидацию кешей байт-кода на основе временных меток.</p>
+</div>
+</section>
+</section>
+<section id="the-path-based-finder">
+<h2><span class="section-number">5.5. </span>Поисковик на основе пути<a class="headerlink" href="#the-path-based-finder" title="Link to this heading">¶</a></h2>
+<p id="index-16">Как уже упоминалось, Python поставляется с несколькими поисковиками мета-пути по умолчанию. Один из них, называемый <a class="reference internal" href="../glossary.html#term-path-based-finder"><span class="xref std std-term">поисковиком на основе пути</span></a> (<a class="reference internal" href="../library/importlib.html#importlib.machinery.PathFinder" title="importlib.machinery.PathFinder"><code class="xref py py-class docutils literal notranslate"><span class="pre">PathFinder</span></code></a>), выполняет поиск по <a class="reference internal" href="../glossary.html#term-import-path"><span class="xref std std-term">пути импорта</span></a>, содержащему список <a class="reference internal" href="../glossary.html#term-path-entry"><span class="xref std std-term">элементов пути</span></a>. Каждый элемент пути указывает место для поиска модулей.</p>
+<p>Сам по себе поисковик на основе пути не умеет ничего импортировать. Вместо этого он обходит отдельные элементы пути, сопоставляя каждому из них поисковик элемента пути, который умеет обрабатывать данный конкретный вид путей.</p>
+<p>Набор поисковиков элементов пути по умолчанию реализует всю семантику поиска модулей в файловой системе и обрабатывает особые типы файлов, такие как исходный код Python (файлы <code class="docutils literal notranslate"><span class="pre">.py</span></code>), байт-код Python (файлы <code class="docutils literal notranslate"><span class="pre">.pyc</span></code>) и разделяемые библиотеки (например, файлы <code class="docutils literal notranslate"><span class="pre">.so</span></code>). Если это поддерживается модулем <a class="reference internal" href="../library/zipimport.html#module-zipimport" title="zipimport: Support for importing Python modules from ZIP archives."><code class="xref py py-mod docutils literal notranslate"><span class="pre">zipimport</span></code></a> стандартной библиотеки, поисковики элементов пути по умолчанию также загружают все эти типы файлов (кроме разделяемых библиотек) из zip-файлов.</p>
+<p>Элементы пути не обязаны ограничиваться местами в файловой системе. Они могут ссылаться на URL, запросы к базе данных или любое другое место, которое можно задать в виде строки.</p>
+<p>Поисковик на основе пути предоставляет дополнительные обработчики и протоколы, чтобы вы могли расширять и настраивать типы элементов пути, по которым возможен поиск. Например, чтобы поддерживать элементы пути в виде сетевых URL, можно написать обработчик, реализующий семантику HTTP для поиска модулей в Интернете. Этот обработчик (вызываемый объект) возвращал бы <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">поисковик элемента пути</span></a>, который поддерживает описанный ниже протокол и используется для получения загрузчика модуля из Интернета.</p>
+<p>Небольшое предостережение: в этом и предыдущем разделах используется термин <em>поисковик</em>, а различаются они с помощью терминов <a class="reference internal" href="../glossary.html#term-meta-path-finder"><span class="xref std std-term">поисковик мета-пути</span></a> и <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">поисковик элемента пути</span></a>. Эти два типа поисковиков очень похожи, поддерживают сходные протоколы и схожим образом работают в процессе импорта, но важно помнить, что между ними есть тонкие различия. В частности, поисковики мета-пути работают в начале процесса импорта и запускаются обходом <a class="reference internal" href="../library/sys.html#sys.meta_path" title="sys.meta_path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.meta_path</span></code></a>.</p>
+<p>Напротив, поисковики элементов пути в некотором смысле — деталь реализации поисковика на основе пути: если удалить поисковик на основе пути из <a class="reference internal" href="../library/sys.html#sys.meta_path" title="sys.meta_path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.meta_path</span></code></a>, семантика поисковиков элементов пути вообще не будет задействована.</p>
+<section id="path-entry-finders">
+<h3><span class="section-number">5.5.1. </span>Поисковики элементов пути<a class="headerlink" href="#path-entry-finders" title="Link to this heading">¶</a></h3>
+<p id="index-17"><a class="reference internal" href="../glossary.html#term-path-based-finder"><span class="xref std std-term">Поисковик на основе пути</span></a> отвечает за поиск и загрузку модулей и пакетов Python, расположение которых задаётся строковым <a class="reference internal" href="../glossary.html#term-path-entry"><span class="xref std std-term">элементом пути</span></a>. Большинство элементов пути указывают места в файловой системе, но ими дело не ограничивается.</p>
+<p>Будучи поисковиком мета-пути, <a class="reference internal" href="../glossary.html#term-path-based-finder"><span class="xref std std-term">поисковик на основе пути</span></a> реализует описанный ранее протокол <a class="reference internal" href="../library/importlib.html#importlib.abc.MetaPathFinder.find_spec" title="importlib.abc.MetaPathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a>, однако он предоставляет дополнительные обработчики, с помощью которых можно настраивать, как модули ищутся и загружаются по <a class="reference internal" href="../glossary.html#term-import-path"><span class="xref std std-term">пути импорта</span></a>.</p>
+<p><a class="reference internal" href="../glossary.html#term-path-based-finder"><span class="xref std std-term">Поисковик на основе пути</span></a> использует три переменные: <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a>, <a class="reference internal" href="../library/sys.html#sys.path_hooks" title="sys.path_hooks"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_hooks</span></code></a> и <a class="reference internal" href="../library/sys.html#sys.path_importer_cache" title="sys.path_importer_cache"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_importer_cache</span></code></a>. Кроме того, используются атрибуты <code class="docutils literal notranslate"><span class="pre">__path__</span></code> объектов пакетов. Всё это даёт дополнительные способы настройки механизма импорта.</p>
+<p><a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a> содержит список строк, задающих места поиска модулей и пакетов. Он инициализируется из переменной окружения <span class="target" id="index-42"></span><a class="reference internal" href="../using/cmdline.html#envvar-PYTHONPATH"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">PYTHONPATH</span></code></a>, а также из ряда других значений по умолчанию, зависящих от конкретной установки и реализации. Элементы <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a> могут указывать каталоги в файловой системе, zip-файлы и потенциально другие «места» (см. модуль <a class="reference internal" href="../library/site.html#module-site" title="site: Module responsible for site-specific configuration."><code class="xref py py-mod docutils literal notranslate"><span class="pre">site</span></code></a>), в которых нужно искать модули, например URL или запросы к базе данных. В <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a> должны присутствовать только строки. Данные всех остальных типов игнорируются.</p>
+<p><a class="reference internal" href="../glossary.html#term-path-based-finder"><span class="xref std std-term">Поисковик на основе пути</span></a> является <a class="reference internal" href="../glossary.html#term-meta-path-finder"><span class="xref std std-term">поисковиком мета-пути</span></a>, поэтому механизм импорта начинает поиск по <a class="reference internal" href="../glossary.html#term-import-path"><span class="xref std std-term">пути импорта</span></a>, вызывая метод <a class="reference internal" href="../library/importlib.html#importlib.machinery.PathFinder.find_spec" title="importlib.machinery.PathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a> поисковика на основе пути, как описано ранее. Если аргумент <code class="docutils literal notranslate"><span class="pre">path</span></code> метода <a class="reference internal" href="../library/importlib.html#importlib.machinery.PathFinder.find_spec" title="importlib.machinery.PathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a> задан, то это список строковых путей для обхода — обычно атрибут <code class="docutils literal notranslate"><span class="pre">__path__</span></code> пакета при импорте внутри этого пакета. Если аргумент <code class="docutils literal notranslate"><span class="pre">path</span></code> равен <code class="docutils literal notranslate"><span class="pre">None</span></code>, это означает импорт верхнего уровня, и используется <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a>.</p>
+<p>The path based finder iterates over every entry in the search path, and
+for each of these, looks for an appropriate <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">path entry finder</span></a>
+(<a class="reference internal" href="../library/importlib.html#importlib.abc.PathEntryFinder" title="importlib.abc.PathEntryFinder"><code class="xref py py-class docutils literal notranslate"><span class="pre">PathEntryFinder</span></code></a>) for the
+path entry.  Because this can be an expensive operation (e.g. there may be
+<code class="docutils literal notranslate"><span class="pre">stat()</span></code> call overheads for this search), the path based finder maintains
+a cache mapping path entries to path entry finders.  This cache is maintained
+in <a class="reference internal" href="../library/sys.html#sys.path_importer_cache" title="sys.path_importer_cache"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_importer_cache</span></code></a> (despite the name, this cache actually
+stores finder objects rather than being limited to <a class="reference internal" href="../glossary.html#term-importer"><span class="xref std std-term">importer</span></a> objects).
+In this way, the expensive search for a particular <a class="reference internal" href="../glossary.html#term-path-entry"><span class="xref std std-term">path entry</span></a>
+location’s <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">path entry finder</span></a> need only be done once.  User code is
+free to remove cache entries from <a class="reference internal" href="../library/sys.html#sys.path_importer_cache" title="sys.path_importer_cache"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_importer_cache</span></code></a> forcing
+the path based finder to perform the path entry search again <a class="footnote-reference brackets" href="#fnpic" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>.</p>
+<p>Если элемента пути нет в кеше, поисковик на основе пути перебирает все вызываемые объекты в <a class="reference internal" href="../library/sys.html#sys.path_hooks" title="sys.path_hooks"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_hooks</span></code></a>. Каждый из <a class="reference internal" href="../glossary.html#term-path-entry-hook"><span class="xref std std-term">обработчиков элементов пути</span></a> в этом списке вызывается с единственным аргументом — элементом пути, по которому нужно выполнить поиск. Этот вызываемый объект может либо вернуть <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">поисковик элемента пути</span></a>, способный обработать данный элемент пути, либо возбудить <a class="reference internal" href="../library/exceptions.html#ImportError" title="ImportError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ImportError</span></code></a>. Исключение <a class="reference internal" href="../library/exceptions.html#ImportError" title="ImportError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ImportError</span></code></a> используется поисковиком на основе пути как сигнал, что обработчик не может найти <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">поисковик элемента пути</span></a> для этого <a class="reference internal" href="../glossary.html#term-path-entry"><span class="xref std std-term">элемента пути</span></a>. Это исключение игнорируется, и перебор <a class="reference internal" href="../glossary.html#term-import-path"><span class="xref std std-term">пути импорта</span></a> продолжается. Обработчик должен ожидать строку или объект bytes; кодировка объектов bytes остаётся на усмотрение обработчика (например, это может быть кодировка файловой системы, UTF-8 или что-то другое), и если обработчик не может декодировать аргумент, он должен возбудить <a class="reference internal" href="../library/exceptions.html#ImportError" title="ImportError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ImportError</span></code></a>.</p>
+<p>Если перебор <a class="reference internal" href="../library/sys.html#sys.path_hooks" title="sys.path_hooks"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_hooks</span></code></a> завершается, а <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">поисковик элемента пути</span></a> не возвращён, то метод <a class="reference internal" href="../library/importlib.html#importlib.machinery.PathFinder.find_spec" title="importlib.machinery.PathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a> поисковика на основе пути сохранит <code class="docutils literal notranslate"><span class="pre">None</span></code> в <a class="reference internal" href="../library/sys.html#sys.path_importer_cache" title="sys.path_importer_cache"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_importer_cache</span></code></a> (чтобы показать, что для этого элемента пути поисковика нет) и вернёт <code class="docutils literal notranslate"><span class="pre">None</span></code>, указывая, что этот <a class="reference internal" href="../glossary.html#term-meta-path-finder"><span class="xref std std-term">поисковик мета-пути</span></a> не смог найти модуль.</p>
+<p>Если <a class="reference internal" href="../glossary.html#term-path-entry-hook"><span class="xref std std-term">обработчик элемента пути</span></a> из <a class="reference internal" href="../library/sys.html#sys.path_hooks" title="sys.path_hooks"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_hooks</span></code></a> <em>всё же</em> возвращает <a class="reference internal" href="../glossary.html#term-path-entry-finder"><span class="xref std std-term">поисковик элемента пути</span></a>, то у этого поисковика запрашивается спецификация модуля, необходимая для его дальнейшей загрузки, по следующему протоколу.</p>
+<p>The current working directory – denoted by an empty string – is handled
+slightly differently from other entries on <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a>. First, if the
+current working directory is found to not exist, no value is stored in
+<a class="reference internal" href="../library/sys.html#sys.path_importer_cache" title="sys.path_importer_cache"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_importer_cache</span></code></a>. Second, the value for the current working
+directory is looked up fresh for each module lookup. Third, the path used for
+<a class="reference internal" href="../library/sys.html#sys.path_importer_cache" title="sys.path_importer_cache"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_importer_cache</span></code></a> and returned by
+<a class="reference internal" href="../library/importlib.html#importlib.machinery.PathFinder.find_spec" title="importlib.machinery.PathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">importlib.machinery.PathFinder.find_spec()</span></code></a> will be the actual current
+working directory and not the empty string.</p>
+</section>
+<section id="path-entry-finder-protocol">
+<h3><span class="section-number">5.5.2. </span>Протокол поисковика элемента пути<a class="headerlink" href="#path-entry-finder-protocol" title="Link to this heading">¶</a></h3>
+<p>Чтобы поддерживать импорт модулей и инициализированных пакетов, а также вносить части в пакеты пространства имён, поисковики элементов пути должны реализовывать метод <a class="reference internal" href="../library/importlib.html#importlib.abc.PathEntryFinder.find_spec" title="importlib.abc.PathEntryFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a>.</p>
+<p><a class="reference internal" href="../library/importlib.html#importlib.abc.PathEntryFinder.find_spec" title="importlib.abc.PathEntryFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a> принимает два аргумента: полное квалифицированное имя импортируемого модуля и (необязательный) целевой модуль. <code class="docutils literal notranslate"><span class="pre">find_spec()</span></code> возвращает полностью заполненную спецификацию модуля. В этой спецификации всегда будет задан «загрузчик» — за одним исключением.</p>
+<p>To indicate to the import machinery that the spec represents a namespace
+<a class="reference internal" href="../glossary.html#term-portion"><span class="xref std std-term">portion</span></a>, the path entry finder sets «submodule_search_locations» to
+a list containing the portion.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.4: </span><a class="reference internal" href="../library/importlib.html#importlib.abc.PathEntryFinder.find_spec" title="importlib.abc.PathEntryFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a> replaced
+<a class="reference internal" href="../library/importlib.html#importlib.abc.PathEntryFinder.find_loader" title="importlib.abc.PathEntryFinder.find_loader"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_loader()</span></code></a> and
+<a class="reference internal" href="../library/importlib.html#importlib.abc.PathEntryFinder.find_module" title="importlib.abc.PathEntryFinder.find_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_module()</span></code></a>, both of which
+are now deprecated, but will be used if <code class="docutils literal notranslate"><span class="pre">find_spec()</span></code> is not defined.</p>
+<p>Более старые поисковики элементов пути могут вместо <code class="docutils literal notranslate"><span class="pre">find_spec()</span></code> реализовывать один из этих двух устаревших методов. Эти методы по-прежнему учитываются ради обратной совместимости. Однако если у поисковика элемента пути реализован <code class="docutils literal notranslate"><span class="pre">find_spec()</span></code>, устаревшие методы игнорируются.</p>
+<p><a class="reference internal" href="../library/importlib.html#importlib.abc.PathEntryFinder.find_loader" title="importlib.abc.PathEntryFinder.find_loader"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_loader()</span></code></a> takes one argument, the
+fully qualified name of the module being imported.  <code class="docutils literal notranslate"><span class="pre">find_loader()</span></code>
+returns a 2-tuple where the first item is the loader and the second item
+is a namespace <a class="reference internal" href="../glossary.html#term-portion"><span class="xref std std-term">portion</span></a>.</p>
+<p>Для обратной совместимости с другими реализациями протокола импорта многие поисковики элементов пути также поддерживают тот же традиционный метод <code class="docutils literal notranslate"><span class="pre">find_module()</span></code>, что и поисковики мета-пути. Однако методы <code class="docutils literal notranslate"><span class="pre">find_module()</span></code> поисковиков элементов пути никогда не вызываются с аргументом <code class="docutils literal notranslate"><span class="pre">path</span></code> (предполагается, что они запоминают нужную информацию о пути при первоначальном вызове обработчика пути).</p>
+<p>Метод <code class="docutils literal notranslate"><span class="pre">find_module()</span></code> у поисковиков элементов пути объявлен устаревшим, поскольку он не позволяет поисковику элемента пути вносить части в пакеты пространства имён. Если у поисковика элемента пути есть и <code class="docutils literal notranslate"><span class="pre">find_loader()</span></code>, и <code class="docutils literal notranslate"><span class="pre">find_module()</span></code>, система импорта всегда вызывает <code class="docutils literal notranslate"><span class="pre">find_loader()</span></code>, а не <code class="docutils literal notranslate"><span class="pre">find_module()</span></code>.</p>
+</div>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Изменено в версии 3.10: </span>Calls to <a class="reference internal" href="../library/importlib.html#importlib.abc.PathEntryFinder.find_module" title="importlib.abc.PathEntryFinder.find_module"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_module()</span></code></a> and
+<a class="reference internal" href="../library/importlib.html#importlib.abc.PathEntryFinder.find_loader" title="importlib.abc.PathEntryFinder.find_loader"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_loader()</span></code></a> by the import
+system will raise <a class="reference internal" href="../library/exceptions.html#ImportWarning" title="ImportWarning"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ImportWarning</span></code></a>.</p>
+</div>
+</section>
+</section>
+<section id="replacing-the-standard-import-system">
+<h2><span class="section-number">5.6. </span>Замена стандартной системы импорта<a class="headerlink" href="#replacing-the-standard-import-system" title="Link to this heading">¶</a></h2>
+<p>Самый надёжный способ заменить всю систему импорта — удалить содержимое <a class="reference internal" href="../library/sys.html#sys.meta_path" title="sys.meta_path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.meta_path</span></code></a> по умолчанию и полностью заменить его пользовательским обработчиком мета-пути.</p>
+<p>If it is acceptable to only alter the behaviour of import statements
+without affecting other APIs that access the import system, then replacing
+the builtin <a class="reference internal" href="../library/functions.html#import__" title="__import__"><code class="xref py py-func docutils literal notranslate"><span class="pre">__import__()</span></code></a> function may be sufficient. This technique
+may also be employed at the module level to only alter the behaviour of
+import statements within that module.</p>
+<p>Чтобы выборочно запретить импорт некоторых модулей из обработчика, стоящего в начале мета-пути (а не отключать стандартную систему импорта целиком), достаточно возбудить исключение <a class="reference internal" href="../library/exceptions.html#ModuleNotFoundError" title="ModuleNotFoundError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code></a> прямо из <a class="reference internal" href="../library/importlib.html#importlib.abc.MetaPathFinder.find_spec" title="importlib.abc.MetaPathFinder.find_spec"><code class="xref py py-meth docutils literal notranslate"><span class="pre">find_spec()</span></code></a>, вместо возврата <code class="docutils literal notranslate"><span class="pre">None</span></code>. Последнее означает, что поиск по мета-пути должен продолжаться, тогда как возбуждение исключения немедленно его прекращает.</p>
+</section>
+<section id="package-relative-imports">
+<span id="relativeimports"></span><h2><span class="section-number">5.7. </span>Относительные импорты внутри пакета<a class="headerlink" href="#package-relative-imports" title="Link to this heading">¶</a></h2>
+<p>Относительные импорты используют ведущие точки. Одна ведущая точка обозначает относительный импорт, начинающийся с текущего пакета. Две или более ведущих точек обозначают относительный импорт из родительских пакетов текущего пакета, по одному уровню на каждую точку после первой. Например, пусть дана следующая структура пакета:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">package</span><span class="o">/</span>
+    <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+    <span class="n">subpackage1</span><span class="o">/</span>
+        <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+        <span class="n">moduleX</span><span class="o">.</span><span class="n">py</span>
+        <span class="n">moduleY</span><span class="o">.</span><span class="n">py</span>
+    <span class="n">subpackage2</span><span class="o">/</span>
+        <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+        <span class="n">moduleZ</span><span class="o">.</span><span class="n">py</span>
+    <span class="n">moduleA</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+<p>В файле <code class="docutils literal notranslate"><span class="pre">subpackage1/moduleX.py</span></code> или <code class="docutils literal notranslate"><span class="pre">subpackage1/__init__.py</span></code> допустимы следующие относительные импорты:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">.moduleY</span><span class="w"> </span><span class="kn">import</span> <span class="n">spam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.moduleY</span><span class="w"> </span><span class="kn">import</span> <span class="n">spam</span> <span class="k">as</span> <span class="n">ham</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">moduleY</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..subpackage1</span><span class="w"> </span><span class="kn">import</span> <span class="n">moduleY</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..subpackage2.moduleZ</span><span class="w"> </span><span class="kn">import</span> <span class="n">eggs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..moduleA</span><span class="w"> </span><span class="kn">import</span> <span class="n">foo</span>
+</pre></div>
+</div>
+<p>Абсолютные импорты могут использовать любую из форм <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">&lt;&gt;</span></code> или <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">&lt;&gt;</span> <span class="pre">import</span> <span class="pre">&lt;&gt;</span></code>, а относительные — только вторую. Причина в том, что инструкция:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">XXX.YYY.ZZZ</span>
+</pre></div>
+</div>
+<p>должна делать <code class="docutils literal notranslate"><span class="pre">XXX.YYY.ZZZ</span></code> пригодным для использования выражением, но .moduleY допустимым выражением не является.</p>
+</section>
+<section id="special-considerations-for-main">
+<span id="import-dunder-main"></span><h2><span class="section-number">5.8. </span>Особенности модуля __main__<a class="headerlink" href="#special-considerations-for-main" title="Link to this heading">¶</a></h2>
+<p>Модуль <a class="reference internal" href="../library/__main__.html#module-__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py py-mod docutils literal notranslate"><span class="pre">__main__</span></code></a> — особый случай по отношению к системе импорта Python. Как отмечено <a class="reference internal" href="toplevel_components.html#programs"><span class="std std-ref">в другом месте</span></a>, модуль <code class="docutils literal notranslate"><span class="pre">__main__</span></code> инициализируется непосредственно при запуске интерпретатора, подобно <a class="reference internal" href="../library/sys.html#module-sys" title="sys: Access system-specific parameters and functions."><code class="xref py py-mod docutils literal notranslate"><span class="pre">sys</span></code></a> и <a class="reference internal" href="../library/builtins.html#module-builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py py-mod docutils literal notranslate"><span class="pre">builtins</span></code></a>. Однако, в отличие от этих двух, он не вполне подходит под определение встроенного модуля. Это связано с тем, что способ инициализации <code class="docutils literal notranslate"><span class="pre">__main__</span></code> зависит от флагов и других параметров, с которыми запущен интерпретатор.</p>
+<section id="main-spec">
+<span id="id5"></span><h3><span class="section-number">5.8.1. </span>__main__.__spec__<a class="headerlink" href="#main-spec" title="Link to this heading">¶</a></h3>
+<p>В зависимости от способа инициализации <a class="reference internal" href="../library/__main__.html#module-__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py py-mod docutils literal notranslate"><span class="pre">__main__</span></code></a> атрибут <code class="docutils literal notranslate"><span class="pre">__main__.__spec__</span></code> устанавливается соответствующим образом или в <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p>Когда Python запускается с параметром <a class="reference internal" href="../using/cmdline.html#cmdoption-m"><code class="xref std std-option docutils literal notranslate"><span class="pre">-m</span></code></a>, <code class="docutils literal notranslate"><span class="pre">__spec__</span></code> устанавливается в спецификацию соответствующего модуля или пакета. <code class="docutils literal notranslate"><span class="pre">__spec__</span></code> также заполняется, когда модуль <code class="docutils literal notranslate"><span class="pre">__main__</span></code> загружается при выполнении каталога, zip-файла или другого элемента <a class="reference internal" href="../library/sys.html#sys.path" title="sys.path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path</span></code></a>.</p>
+<p>В <a class="reference internal" href="../using/cmdline.html#using-on-interface-options"><span class="std std-ref">остальных случаях</span></a> <code class="docutils literal notranslate"><span class="pre">__main__.__spec__</span></code> устанавливается в <code class="docutils literal notranslate"><span class="pre">None</span></code>, поскольку код, использованный для заполнения <a class="reference internal" href="../library/__main__.html#module-__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py py-mod docutils literal notranslate"><span class="pre">__main__</span></code></a>, не соответствует непосредственно импортируемому модулю:</p>
+<ul class="simple">
+<li><p>интерактивное приглашение</p></li>
+<li><p>параметр <a class="reference internal" href="../using/cmdline.html#cmdoption-c"><code class="xref std std-option docutils literal notranslate"><span class="pre">-c</span></code></a></p></li>
+<li><p>запуск из стандартного ввода</p></li>
+<li><p>запуск непосредственно из файла с исходным кодом или байт-кодом</p></li>
+</ul>
+<p>Обратите внимание, что в последнем случае <code class="docutils literal notranslate"><span class="pre">__main__.__spec__</span></code> всегда равен <code class="docutils literal notranslate"><span class="pre">None</span></code>, <em>даже если</em> файл технически можно было бы импортировать напрямую как модуль. Если в <a class="reference internal" href="../library/__main__.html#module-__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py py-mod docutils literal notranslate"><span class="pre">__main__</span></code></a> нужны корректные метаданные модуля, используйте параметр <a class="reference internal" href="../using/cmdline.html#cmdoption-m"><code class="xref std std-option docutils literal notranslate"><span class="pre">-m</span></code></a>.</p>
+<p>Заметьте также, что даже если <code class="docutils literal notranslate"><span class="pre">__main__</span></code> соответствует импортируемому модулю и <code class="docutils literal notranslate"><span class="pre">__main__.__spec__</span></code> установлен соответственно, они всё равно считаются <em>разными</em> модулями. Это связано с тем, что блоки, защищённые проверками <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">&quot;__main__&quot;:</span></code>, выполняются только когда модуль используется для заполнения пространства имён <code class="docutils literal notranslate"><span class="pre">__main__</span></code>, а не при обычном импорте.</p>
+</section>
+</section>
+<section id="references">
+<h2><span class="section-number">5.9. </span>Ссылки<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<p>Механизм импорта значительно изменился со времён ранних версий Python. Исходная <a class="reference external" href="https://www.python.org/doc/essays/packages/">спецификация пакетов</a> по-прежнему доступна для чтения, хотя некоторые детали изменились с момента написания этого документа.</p>
+<p>Исходной спецификацией для <a class="reference internal" href="../library/sys.html#sys.meta_path" title="sys.meta_path"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.meta_path</span></code></a> был <span class="target" id="index-43"></span><a class="pep reference external" href="https://peps.python.org/pep-0302/"><strong>PEP 302</strong></a> с последующим расширением в <span class="target" id="index-44"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a>.</p>
+<p><span class="target" id="index-21"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a> introduced <a class="reference internal" href="../glossary.html#term-namespace-package"><span class="xref std std-term">namespace packages</span></a> for
+Python 3.3.  <span class="target" id="index-22"></span><a class="pep reference external" href="https://peps.python.org/pep-0420/"><strong>PEP 420</strong></a> also introduced the <code class="xref py py-meth docutils literal notranslate"><span class="pre">find_loader()</span></code> protocol as an
+alternative to <code class="xref py py-meth docutils literal notranslate"><span class="pre">find_module()</span></code>.</p>
+<p><span class="target" id="index-45"></span><a class="pep reference external" href="https://peps.python.org/pep-0366/"><strong>PEP 366</strong></a> описывает добавление атрибута <code class="docutils literal notranslate"><span class="pre">__package__</span></code> для явных относительных импортов в главных модулях.</p>
+<p><span class="target" id="index-46"></span><a class="pep reference external" href="https://peps.python.org/pep-0328/"><strong>PEP 328</strong></a> ввёл абсолютные и явные относительные импорты и изначально предлагал <code class="docutils literal notranslate"><span class="pre">__name__</span></code> для семантики, которую <span class="target" id="index-47"></span><a class="pep reference external" href="https://peps.python.org/pep-0366/"><strong>PEP 366</strong></a> в итоге определил для <code class="docutils literal notranslate"><span class="pre">__package__</span></code>.</p>
+<p><span class="target" id="index-48"></span><a class="pep reference external" href="https://peps.python.org/pep-0338/"><strong>PEP 338</strong></a> определяет выполнение модулей как скриптов.</p>
+<p><span class="target" id="index-49"></span><a class="pep reference external" href="https://peps.python.org/pep-0451/"><strong>PEP 451</strong></a> добавляет инкапсуляцию состояния импорта каждого модуля в объектах спецификации. Он также перекладывает большую часть шаблонных обязанностей загрузчиков обратно на механизм импорта. Эти изменения позволяют объявить устаревшими несколько API системы импорта, а также добавить новые методы в поисковики и загрузчики.</p>
+<p class="rubric">Примечания</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="fnmo" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>См. <a class="reference internal" href="../library/types.html#types.ModuleType" title="types.ModuleType"><code class="xref py py-class docutils literal notranslate"><span class="pre">types.ModuleType</span></code></a>.</p>
+</aside>
+<aside class="footnote brackets" id="fnlo" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">2</a><span class="fn-bracket">]</span></span>
+<p>Реализация importlib избегает прямого использования возвращаемого значения. Вместо этого она получает объект модуля, выполняя поиск имени модуля в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>. Косвенный эффект этого состоит в том, что импортированный модуль может заменить сам себя в <a class="reference internal" href="../library/sys.html#sys.modules" title="sys.modules"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.modules</span></code></a>. Это специфичное для реализации поведение, которое не гарантированно работает в других реализациях Python.</p>
+</aside>
+<aside class="footnote brackets" id="fnpic" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">3</a><span class="fn-bracket">]</span></span>
+<p>In legacy code, it is possible to find instances of
+<a class="reference internal" href="../library/imp.html#imp.NullImporter" title="imp.NullImporter"><code class="xref py py-class docutils literal notranslate"><span class="pre">imp.NullImporter</span></code></a> in the <a class="reference internal" href="../library/sys.html#sys.path_importer_cache" title="sys.path_importer_cache"><code class="xref py py-data docutils literal notranslate"><span class="pre">sys.path_importer_cache</span></code></a>.  It
+is recommended that code be changed to use <code class="docutils literal notranslate"><span class="pre">None</span></code> instead.  See
+<a class="reference internal" href="../whatsnew/3.3.html#portingpythoncode"><span class="std std-ref">Porting Python code</span></a> for more details.</p>
+</aside>
+</aside>
+</section>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="executionmodel.html"><span>Предыдущий раздел</span><span class="section-number">4. </span>Модель выполнения</a>
+    <a class="next" href="expressions.html"><span>Следующий раздел</span><span class="section-number">6. </span>Выражения</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

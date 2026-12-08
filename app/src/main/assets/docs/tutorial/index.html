@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Руководство по Python &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="1. Пробуждая интерес" href="appetite.html" />
+    <link rel="prev" title="What’s New in Python 2.0" href="../whatsnew/2.0.html" />
+    <link rel="canonical" href="https://docs.python.org/3/tutorial/index.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="the-python-tutorial">
+<span id="tutorial-index"></span><h1>Руководство по Python<a class="headerlink" href="#the-python-tutorial" title="Link to this heading">¶</a></h1>
+<p>Python — это простой в изучении и мощный язык программирования. Он обладает эффективными высокоуровневыми структурами данных и простым, но эффективным подходом к объектно-ориентированному программированию. Элегантный синтаксис и динамическая типизация, вместе с интерпретируемой природой Python, делают его идеальным языком для написания скриптов и быстрой разработки приложений во многих областях на большинстве платформ.</p>
+<p>The Python interpreter and the extensive standard library are freely available
+in source or binary form for all major platforms from the Python web site,
+<a class="reference external" href="https://www.python.org/">https://www.python.org/</a>, and may be freely distributed. The same site also
+contains distributions of and pointers to many free third party Python modules,
+programs and tools, and additional documentation.</p>
+<p>Интерпретатор Python легко расширяется новыми функциями и типами данных, реализованными на C или C++ (или на других языках, вызываемых из C). Python также подходит в качестве языка расширения для настраиваемых приложений.</p>
+<p>This tutorial introduces the reader informally to the basic concepts and
+features of the Python language and system. It helps to have a Python
+interpreter handy for hands-on experience, but all examples are self-contained,
+so the tutorial can be read off-line as well.</p>
+<p>For a description of standard objects and modules, see <a class="reference internal" href="../library/index.html#library-index"><span class="std std-ref">The Python Standard Library</span></a>.
+<a class="reference internal" href="../reference/index.html#reference-index"><span class="std std-ref">Справочник по языку Python</span></a> gives a more formal definition of the language.  To write
+extensions in C or C++, read <a class="reference internal" href="../extending/index.html#extending-index"><span class="std std-ref">Extending and Embedding the Python Interpreter</span></a> and
+<a class="reference internal" href="../c-api/index.html#c-api-index"><span class="std std-ref">Python/C API Reference Manual</span></a>. There are also several books covering Python in depth.</p>
+<p>Это руководство не стремится быть исчерпывающим и охватить все особенности языка — даже самые распространённые. Вместо этого оно знакомит с наиболее важными возможностями Python и даёт общее представление о стиле и духе языка. После его прочтения вы сможете писать и понимать модули и программы на Python и будете готовы узнать больше о различных модулях стандартной библиотеки, описанных в разделе <a class="reference internal" href="../library/index.html#library-index"><span class="std std-ref">The Python Standard Library</span></a>.</p>
+<p>Также стоит ознакомиться с <a class="reference internal" href="../glossary.html#glossary"><span class="std std-ref">Глоссарий</span></a>.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appetite.html">1. Пробуждая интерес</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interpreter.html">2. Использование интерпретатора Python</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="interpreter.html#invoking-the-interpreter">2.1. Запуск интерпретатора</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interpreter.html#argument-passing">2.1.1. Передача аргументов</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interpreter.html#interactive-mode">2.1.2. Интерактивный режим</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="interpreter.html#the-interpreter-and-its-environment">2.2. Интерпретатор и его окружение</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interpreter.html#source-code-encoding">2.2.1. Кодирование исходного кода</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">3. Неформальное введение в Python</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#using-python-as-a-calculator">3.1. Использование Python как калькулятор</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="introduction.html#numbers">3.1.1. Числа</a></li>
+<li class="toctree-l3"><a class="reference internal" href="introduction.html#text">3.1.2. Текст</a></li>
+<li class="toctree-l3"><a class="reference internal" href="introduction.html#lists">3.1.3. Списки</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#first-steps-towards-programming">3.2. Первые шаги в программировании</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="controlflow.html">4. Больше инструментов управления потоком выполнения программы</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="controlflow.html#if-statements">4.1. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">if</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlflow.html#for-statements">4.2. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">for</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlflow.html#the-range-function">4.3. Функция <code class="xref py py-func docutils literal notranslate"><span class="pre">range()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlflow.html#break-and-continue-statements-and-else-clauses-on-loops">4.4. <code class="xref std std-keyword docutils literal notranslate"><span class="pre">break</span></code> and <code class="xref std std-keyword docutils literal notranslate"><span class="pre">continue</span></code> Statements, and <code class="xref std std-keyword docutils literal notranslate"><span class="pre">else</span></code> Clauses on Loops</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlflow.html#pass-statements">4.5. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">pass</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlflow.html#match-statements">4.6. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">match</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlflow.html#defining-functions">4.7. Определение функций</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controlflow.html#more-on-defining-functions">4.8. Подробнее об определении функций</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="controlflow.html#default-argument-values">4.8.1. Значения аргументов по умолчанию</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controlflow.html#keyword-arguments">4.8.2. Именованные аргументы</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controlflow.html#special-parameters">4.8.3. Специальные параметры</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="controlflow.html#positional-or-keyword-arguments">4.8.3.1. Позиционные или именованные аргументы</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controlflow.html#positional-only-parameters">4.8.3.2. Только позиционные параметры</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controlflow.html#keyword-only-arguments">4.8.3.3. Только именованные аргументы</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controlflow.html#function-examples">4.8.3.4. Примеры функций</a></li>
+<li class="toctree-l4"><a class="reference internal" href="controlflow.html#recap">4.8.3.5. Краткое повторение</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="controlflow.html#arbitrary-argument-lists">4.8.4. Произвольные списки аргументов</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controlflow.html#unpacking-argument-lists">4.8.5. Распаковка списков аргументов</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controlflow.html#lambda-expressions">4.8.6. Лямбда-выражения</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controlflow.html#documentation-strings">4.8.7. Строки документации</a></li>
+<li class="toctree-l3"><a class="reference internal" href="controlflow.html#function-annotations">4.8.8. Аннотации функций</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="controlflow.html#intermezzo-coding-style">4.9. Отступление: стиль написания программ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="datastructures.html">5. Структуры данных</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="datastructures.html#more-on-lists">5.1. Подробнее о списках</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="datastructures.html#using-lists-as-stacks">5.1.1. Использование списка в качестве стека</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datastructures.html#using-lists-as-queues">5.1.2. Использование списка в качестве очереди</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datastructures.html#list-comprehensions">5.1.3. Списковые включения</a></li>
+<li class="toctree-l3"><a class="reference internal" href="datastructures.html#nested-list-comprehensions">5.1.4. Вложенные списковые включения</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="datastructures.html#the-del-statement">5.2. Инструкция <code class="xref std std-keyword docutils literal notranslate"><span class="pre">del</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="datastructures.html#tuples-and-sequences">5.3. Кортежи и последовательности</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datastructures.html#sets">5.4. Множества</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datastructures.html#dictionaries">5.5. Словари</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datastructures.html#looping-techniques">5.6. Техники перебора</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datastructures.html#more-on-conditions">5.7. Больше о условиях</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datastructures.html#comparing-sequences-and-other-types">5.8. Сравнение последовательностей и других типов</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html">6. Модули</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules.html#more-on-modules">6.1. Подробнее о модулях</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="modules.html#executing-modules-as-scripts">6.1.1. Выполнение модулей как скриптов</a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules.html#the-module-search-path">6.1.2. Путь поиска модулей</a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules.html#compiled-python-files">6.1.3. «Скомпилированные» файлы Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="modules.html#standard-modules">6.2. Стандартные модули</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules.html#the-dir-function">6.3. Функция <code class="xref py py-func docutils literal notranslate"><span class="pre">dir()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules.html#packages">6.4. Пакеты</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="modules.html#importing-from-a-package">6.4.1. Импорт * из пакета</a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules.html#intra-package-references">6.4.2. Внутрипакетные ссылки</a></li>
+<li class="toctree-l3"><a class="reference internal" href="modules.html#packages-in-multiple-directories">6.4.3. Packages in Multiple Directories</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="inputoutput.html">7. Input and Output</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="inputoutput.html#fancier-output-formatting">7.1. Fancier Output Formatting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="inputoutput.html#formatted-string-literals">7.1.1. Formatted String Literals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputoutput.html#the-string-format-method">7.1.2. The String format() Method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputoutput.html#manual-string-formatting">7.1.3. Manual String Formatting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputoutput.html#old-string-formatting">7.1.4. Старое форматирование строк</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="inputoutput.html#reading-and-writing-files">7.2. Reading and Writing Files</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="inputoutput.html#methods-of-file-objects">7.2.1. Methods of File Objects</a></li>
+<li class="toctree-l3"><a class="reference internal" href="inputoutput.html#saving-structured-data-with-json">7.2.2. Сохранение структурированных данных с <code class="xref py py-mod docutils literal notranslate"><span class="pre">json</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="errors.html">8. Ошибки и исключения</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="errors.html#syntax-errors">8.1. Синтаксические ошибки</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html#exceptions">8.2. Исключения</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html#handling-exceptions">8.3. Обработка исключений</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html#raising-exceptions">8.4. Выбрасывание исключений</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html#exception-chaining">8.5. Цепочка исключений</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html#user-defined-exceptions">8.6. Пользовательские исключения</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html#defining-clean-up-actions">8.7. Определение действий по очистке</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html#predefined-clean-up-actions">8.8. Предопределённые действие по очистке</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html#raising-and-handling-multiple-unrelated-exceptions">8.9. Выбрасывание и обработка нескольких несвязанных исключений</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html#enriching-exceptions-with-notes">8.10. Дополнение исключений заметками</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="classes.html">9. Классы</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#a-word-about-names-and-objects">9.1. Несколько слов об именах и объектах</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#python-scopes-and-namespaces">9.2. Области видимости и пространства имён в Python</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="classes.html#scopes-and-namespaces-example">9.2.1. Пример областей видимости и пространств имён</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#a-first-look-at-classes">9.3. Первый взгляд на классы</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="classes.html#class-definition-syntax">9.3.1. Синтаксис определения класса</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classes.html#class-objects">9.3.2. Объекты классов</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classes.html#instance-objects">9.3.3. Объекты экземпляров</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classes.html#method-objects">9.3.4. Объекта методов</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classes.html#class-and-instance-variables">9.3.5. Переменные класса и экземпляра</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#random-remarks">9.4. Полезные замечания</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#inheritance">9.5. Наследование</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="classes.html#multiple-inheritance">9.5.1. Множественное наследование</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#private-variables">9.6. Закрытые переменные</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#odds-and-ends">9.7. Разное и полезное</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#iterators">9.8. Итераторы</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#generators">9.9. Генераторы</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classes.html#generator-expressions">9.10. Генераторные выражения</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib.html">10. Brief Tour of the Standard Library</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#operating-system-interface">10.1. Operating System Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#file-wildcards">10.2. File Wildcards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#command-line-arguments">10.3. Command Line Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#error-output-redirection-and-program-termination">10.4. Error Output Redirection and Program Termination</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#string-pattern-matching">10.5. String Pattern Matching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#mathematics">10.6. Математика</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#internet-access">10.7. Internet Access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#dates-and-times">10.8. Dates and Times</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#data-compression">10.9. Data Compression</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#performance-measurement">10.10. Performance Measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#quality-control">10.11. Quality Control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib.html#batteries-included">10.12. Batteries Included</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="stdlib2.html">11. Brief Tour of the Standard Library — Part II</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="stdlib2.html#output-formatting">11.1. Output Formatting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib2.html#templating">11.2. Шаблоны</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib2.html#working-with-binary-data-record-layouts">11.3. Working with Binary Data Record Layouts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib2.html#multi-threading">11.4. Многопоточность</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib2.html#logging">11.5. Логирование</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib2.html#weak-references">11.6. Weak References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib2.html#tools-for-working-with-lists">11.7. Tools for Working with Lists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="stdlib2.html#decimal-floating-point-arithmetic">11.8. Decimal Floating Point Arithmetic</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="venv.html">12. Виртуальные окружения и пакеты</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="venv.html#introduction">12.1. Введение</a></li>
+<li class="toctree-l2"><a class="reference internal" href="venv.html#creating-virtual-environments">12.2. Создание виртуального окружения</a></li>
+<li class="toctree-l2"><a class="reference internal" href="venv.html#managing-packages-with-pip">12.3. Управление пакетами с помощью pip</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="whatnow.html">13. Что дальше?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interactive.html">14. Интерактивное редактирование ввода и подстановка истории</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="interactive.html#tab-completion-and-history-editing">14.1. Автодополнение и редактирование истории</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive.html#alternatives-to-the-interactive-interpreter">14.2. Альтернативы интерактивному интерпретатору</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="floatingpoint.html">15. Floating Point Arithmetic:  Issues and Limitations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="floatingpoint.html#representation-error">15.1. Ошибка представления</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix.html">16. Приложение</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="appendix.html#interactive-mode">16.1. Интерактивный режим</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="appendix.html#error-handling">16.1.1. Обработка ошибок</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix.html#executable-python-scripts">16.1.2. Исполняемые Python скрипты</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix.html#the-interactive-startup-file">16.1.3. Файл интерактивного запуска</a></li>
+<li class="toctree-l3"><a class="reference internal" href="appendix.html#the-customization-modules">16.1.4. Модули настройки</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="../whatsnew/2.0.html"><span>Предыдущий раздел</span>What’s New in Python 2.0</a>
+    <a class="next" href="appetite.html"><span>Следующий раздел</span><span class="section-number">1. </span>Пробуждая интерес</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

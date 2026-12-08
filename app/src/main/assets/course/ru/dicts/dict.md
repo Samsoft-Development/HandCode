@@ -163,3 +163,5 @@ print(ages["Аня"], days[2])
 ```
 
 Пустой словарь — это `{}`. Его можно пополнять по ходу программы.
+
+**Справочник:** [словари](docs:tutorial/datastructures.html#dictionaries).

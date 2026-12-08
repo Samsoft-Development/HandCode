@@ -108,6 +108,7 @@ fun HomeScreen(navigator: Navigator) {
                 }
             }
             item { SandboxCard(onClick = { navigator.open(Route.Sandbox) }) }
+            item { DocsCard(onClick = { navigator.open(Route.Docs()) }) }
         }
     }
 }
@@ -177,14 +178,25 @@ private fun ModuleCard(module: CourseModule, completed: Int, open: Boolean, onCl
 
 @Composable
 private fun SandboxCard(onClick: () -> Unit) {
-    OutlinedCard(onClick = onClick, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+    ToolCard(R.drawable.ic_code, R.string.home_sandbox, R.string.home_sandbox_text, onClick, Modifier.padding(top = 8.dp))
+}
+
+@Composable
+private fun DocsCard(onClick: () -> Unit) {
+    ToolCard(R.drawable.ic_book, R.string.home_docs, R.string.home_docs_text, onClick)
+}
+
+/** Карточка инструмента на главной: значок, название, пояснение и стрелка. */
+@Composable
+private fun ToolCard(icon: Int, title: Int, text: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    OutlinedCard(onClick = onClick, modifier = modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(painterResource(R.drawable.ic_code), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.home_sandbox), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    stringResource(R.string.home_sandbox_text),
+                    stringResource(text),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

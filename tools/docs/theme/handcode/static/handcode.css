@@ -1,0 +1,355 @@
+/*
+ * Оформление справочника HandCode. Подключается после basic.css из Sphinx.
+ * Стиль студии: чёрно-белое, шрифты Montserrat и JetBrains Mono, цвета подсветки кода
+ * такие же, как в редакторе приложения (editor/CodeColors.kt).
+ * Тему выбирает приложение: класс light или dark на <html>. Без класса — как в системе.
+ */
+
+@import url("basic.css");
+
+@font-face { font-family: "Montserrat"; src: url("fonts/montserrat_regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Montserrat"; src: url("fonts/montserrat_semibold.ttf"); font-weight: 600; }
+@font-face { font-family: "Montserrat"; src: url("fonts/montserrat_bold.ttf"); font-weight: 700; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular.ttf"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold.ttf"); font-weight: 700; }
+
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #000000;
+    --muted: #444444;
+    --line: #cccccc;
+    --code-bg: #f1f1f1;
+    --mark: #e5e5e5;
+    --error: #b3261e;
+    --kw: #7b1fa2;
+    --builtin: #00796b;
+    --str: #2e7d32;
+    --comment: #757575;
+    --num: #1565c0;
+    --def: #bf360c;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+        color-scheme: dark;
+        --bg: #000000;
+        --fg: #ffffff;
+        --muted: #bdbdbd;
+        --line: #3a3a3a;
+        --code-bg: #161616;
+        --mark: #333333;
+        --error: #f2b8b5;
+        --kw: #ce93d8;
+        --builtin: #80cbc4;
+        --str: #a5d6a7;
+        --comment: #9e9e9e;
+        --num: #90caf9;
+        --def: #ffcc80;
+    }
+}
+
+:root.dark {
+    color-scheme: dark;
+    --bg: #000000;
+    --fg: #ffffff;
+    --muted: #bdbdbd;
+    --line: #3a3a3a;
+    --code-bg: #161616;
+    --mark: #333333;
+    --error: #f2b8b5;
+    --kw: #ce93d8;
+    --builtin: #80cbc4;
+    --str: #a5d6a7;
+    --comment: #9e9e9e;
+    --num: #90caf9;
+    --def: #ffcc80;
+}
+
+/* Основа */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+div.document {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 16px 8px;
+}
+
+div.body {
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    background: none;
+    color: var(--fg);
+}
+
+div.body p, div.body dd, div.body li, div.body blockquote {
+    hyphens: none;
+    text-align: left;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--fg);
+    background: none;
+    border: none;
+}
+
+h1 { font-size: 1.6em; margin: 0.2em 0 0.6em; }
+h2 { font-size: 1.3em; margin: 1.6em 0 0.5em; }
+h3 { font-size: 1.12em; margin: 1.4em 0 0.4em; }
+h4, h5, h6 { font-size: 1em; margin: 1.2em 0 0.4em; }
+
+a, a:visited {
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+a.headerlink { display: none; }
+
+hr { border: none; border-top: 1px solid var(--line); }
+
+img { max-width: 100%; height: auto; }
+:root.dark img { background: #ffffff; border-radius: 8px; }
+
+ul, ol { padding-left: 1.4em; }
+li > p { margin: 0.3em 0; }
+blockquote { margin: 1em 0 1em 1em; }
+
+/* Код */
+
+code, pre, tt, kbd, samp, .pre {
+    font-family: "JetBrains Mono", monospace;
+}
+
+code.literal, code.xref {
+    font-size: 0.9em;
+    background: var(--code-bg);
+    border-radius: 4px;
+    padding: 0.08em 0.3em;
+}
+
+div.highlight {
+    background: var(--code-bg);
+    border-radius: 12px;
+    margin: 1em 0;
+}
+
+.highlight { background: var(--code-bg); }
+
+div.highlight pre, pre {
+    margin: 0;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.5;
+    background: none;
+    border: none;
+    color: var(--fg);
+    white-space: pre;
+}
+
+div.literal-block-wrapper div.code-block-caption { color: var(--muted); font-size: 0.9em; }
+
+/* Подсветка: как в редакторе HandCode */
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp,
+.highlight .kr, .highlight .kt, .highlight .ow { color: var(--kw); font-weight: 700; }
+.highlight .nb, .highlight .bp, .highlight .fm, .highlight .vm { color: var(--builtin); font-weight: 400; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sa, .highlight .sb, .highlight .sc,
+.highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr,
+.highlight .ss, .highlight .dl { color: var(--str); font-style: normal; }
+.highlight .c, .highlight .c1, .highlight .ch, .highlight .cm, .highlight .cp, .highlight .cpf,
+.highlight .cs { color: var(--comment); font-style: italic; }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .mb,
+.highlight .il { color: var(--num); }
+.highlight .nf, .highlight .nc, .highlight .nn, .highlight .nd { color: var(--def); font-weight: 700; }
+.highlight .gp { color: var(--comment); font-weight: 400; }
+.highlight .go { color: var(--fg); }
+.highlight .gt, .highlight .gr, .highlight .ne { color: var(--error); font-weight: 400; }
+.highlight .err { border: none; color: var(--error); }
+.highlight .o, .highlight .p, .highlight .n, .highlight .nv, .highlight .w { color: var(--fg); font-weight: 400; }
+
+/* Описания функций, классов и методов */
+
+dl.py > dt, dl.c > dt, dl.std > dt, dl.describe > dt, dl.option > dt, dl.cmdoption > dt,
+dl.function > dt, dl.class > dt, dl.method > dt, dl.attribute > dt, dl.data > dt,
+dl.exception > dt, dl.opcode > dt, dl.pdbcommand > dt {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.92em;
+    background: var(--code-bg);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 1.2em;
+    overflow-wrap: anywhere;
+}
+
+dl dt code, dl dt .pre { background: none; padding: 0; }
+.sig-name, .descname { font-weight: 700; }
+em.property, .sig-prename, .descclassname { color: var(--muted); }
+dl > dd { margin-left: 1em; }
+
+dt:target, span.highlighted, .highlighted {
+    background-color: var(--mark);
+}
+
+/* Таблицы */
+
+table.docutils, table.indextable, table.contentstable, table.modindextable {
+    border-collapse: collapse;
+    border: none;
+    max-width: 100%;
+    margin: 1em 0;
+}
+
+table.docutils {
+    display: block;
+    overflow-x: auto;
+}
+
+table.docutils td, table.docutils th {
+    border: 1px solid var(--line);
+    padding: 6px 10px;
+    vertical-align: top;
+    text-align: left;
+    background: none;
+}
+
+table.docutils thead, table.docutils th { background: var(--code-bg); }
+table.docutils td p, table.docutils th p { margin: 0.2em 0; }
+
+/* Главная страница справочника: разделы одной колонкой */
+table.contentstable, table.contentstable tbody, table.contentstable tr, table.contentstable td {
+    display: block;
+    width: auto !important;
+}
+
+p.biglink { margin: 0 0 1em; }
+a.biglink { font-weight: 600; font-size: 1.05em; }
+span.linkdescr { color: var(--muted); font-size: 0.9em; }
+
+/* Указатель (genindex) и список модулей: одной колонкой */
+table.indextable, table.indextable tbody, table.indextable tr, table.indextable td {
+    display: block;
+    width: auto !important;
+}
+table.indextable ul { padding-left: 1em; margin: 0; }
+table.modindextable td { padding: 2px 6px; vertical-align: top; }
+
+/* Заметки, предупреждения, «добавлено в версии» */
+
+div.admonition, div.topic, aside.topic, div.seealso, div.note, div.warning {
+    background: none;
+    border: none;
+    border-left: 3px solid var(--fg);
+    border-radius: 0;
+    padding: 2px 0 2px 14px;
+    margin: 1em 0;
+}
+
+p.admonition-title, p.topic-title {
+    font-weight: 600;
+    margin: 0.4em 0 0.2em;
+}
+
+p.admonition-title::after { content: ""; }
+
+div.versionadded, div.versionchanged, div.deprecated, div.deprecated-removed {
+    border-left: 3px solid var(--line);
+    padding-left: 14px;
+    margin: 1em 0;
+}
+
+span.versionmodified { font-style: italic; color: var(--muted); }
+
+/* Поиск */
+
+form input[type="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+form input[type="submit"] {
+    font: inherit;
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--fg);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    margin-top: 10px;
+}
+
+ul.search { padding-left: 0; }
+ul.search li { list-style: none; background: none; padding: 0.6em 0; border-bottom: 1px solid var(--line); }
+ul.search li p.context { color: var(--muted); font-size: 0.9em; margin: 0.3em 0 0; }
+
+/* Внизу страницы: «предыдущая / следующая» и подвал */
+
+nav.pager {
+    display: flex;
+    gap: 12px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 8px 16px 0;
+}
+
+nav.pager a {
+    flex: 1;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-decoration: none;
+    line-height: 1.35;
+    min-width: 0;
+}
+
+nav.pager a span {
+    display: block;
+    font-size: 0.8em;
+    color: var(--muted);
+    margin-bottom: 2px;
+}
+
+nav.pager a.next { text-align: right; margin-left: auto; }
+
+footer.footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px;
+    font-size: 0.8em;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+footer.footer p { margin: 0 0 0.6em; }
+footer.footer a { color: var(--muted); }
+
+/* Лишнее на телефоне */
+#outdated-warning, #deployment-preview-warning, div.related, div.sphinxsidebar, div.clearer { display: none; }

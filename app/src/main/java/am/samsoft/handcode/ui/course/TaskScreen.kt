@@ -1,6 +1,8 @@
 package am.samsoft.handcode.ui.course
 
 import am.samsoft.handcode.R
+import am.samsoft.handcode.docs.Docs
+import am.samsoft.handcode.ui.docs.LocalOpenDocs
 import am.samsoft.handcode.course.CheckReport
 import am.samsoft.handcode.course.Course
 import am.samsoft.handcode.course.Lesson
@@ -240,6 +242,10 @@ private fun StatementPanel(
             )
         }
         Spacer(Modifier.weight(1f))
+        val openDocs = LocalOpenDocs.current
+        IconButton(onClick = { openDocs(Docs.INDEX) }) {
+            Icon(painterResource(R.drawable.ic_book), contentDescription = stringResource(R.string.action_open_docs))
+        }
         IconButton(onClick = { editor.undoState.undo() }, enabled = editor.undoState.canUndo) {
             Icon(painterResource(R.drawable.ic_undo), contentDescription = stringResource(R.string.action_undo))
         }

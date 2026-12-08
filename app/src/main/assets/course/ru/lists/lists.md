@@ -141,3 +141,5 @@ print(fruits)
 ```
 
 Остальные элементы остаются на своих местах.
+
+**Справочник:** [списки](docs:tutorial/introduction.html#lists).

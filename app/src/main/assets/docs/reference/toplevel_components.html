@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>9. Компоненты верхнего уровня &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="10. Полная спецификация грамматики" href="grammar.html" />
+    <link rel="prev" title="8. Составные инструкции" href="compound_stmts.html" />
+    <link rel="canonical" href="https://docs.python.org/3/reference/toplevel_components.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="top-level-components">
+<span id="top-level"></span><h1><span class="section-number">9. </span>Компоненты верхнего уровня<a class="headerlink" href="#top-level-components" title="Link to this heading">¶</a></h1>
+<p id="index-0">Интерпретатор Python может получать входные данные из нескольких источников: из сценария, переданного ему в качестве стандартного ввода или в качестве аргумента программы, из данных, введённых в интерактивном режиме, из исходного файла модуля и т. д. В этой главе описывается синтаксис, используемый в этих случаях.</p>
+<section id="complete-python-programs">
+<span id="programs"></span><h2><span class="section-number">9.1. </span>Полные программы Python<a class="headerlink" href="#complete-python-programs" title="Link to this heading">¶</a></h2>
+<p id="index-2"><span id="index-1"></span>Хотя спецификация языка не обязана предписывать, как вызывается интерпретатор языка, полезно иметь понятие полной программы Python. Полная программа Python выполняется в минимально инициализированном окружении: доступны все встроенные и стандартные модули, но ни один из них не инициализирован, за исключением <a class="reference internal" href="../library/sys.html#module-sys" title="sys: Access system-specific parameters and functions."><code class="xref py py-mod docutils literal notranslate"><span class="pre">sys</span></code></a> (различные системные службы), <a class="reference internal" href="../library/builtins.html#module-builtins" title="builtins: The module that provides the built-in namespace."><code class="xref py py-mod docutils literal notranslate"><span class="pre">builtins</span></code></a> (встроенные функции, исключения и <code class="docutils literal notranslate"><span class="pre">None</span></code>) и <a class="reference internal" href="../library/__main__.html#module-__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py py-mod docutils literal notranslate"><span class="pre">__main__</span></code></a>. Последний используется для предоставления локального и глобального пространств имён при выполнении полной программы.</p>
+<p>Синтаксис полной программы Python совпадает с синтаксисом файлового ввода, описанным в следующем разделе.</p>
+<p id="index-3">Интерпретатор также может быть вызван в интерактивном режиме. В этом случае он не считывает и не выполняет полную программу, а считывает и выполняет по одной инструкции (возможно, составной) за раз. Начальное окружение идентично окружению полной программы — каждая инструкция выполняется в пространстве имён <a class="reference internal" href="../library/__main__.html#module-__main__" title="__main__: The environment where top-level code is run. Covers command-line interfaces, import-time behavior, and ``__name__ == '__main__'``."><code class="xref py py-mod docutils literal notranslate"><span class="pre">__main__</span></code></a>.</p>
+<p id="index-4">Полная программа может быть передана интерпретатору в одной из трёх форм: с помощью параметра командной строки <a class="reference internal" href="../using/cmdline.html#cmdoption-c"><code class="xref std std-option docutils literal notranslate"><span class="pre">-c</span></code></a> <em>string</em>, в виде файла, переданного первым аргументом командной строки, либо через стандартный ввод. Если файл или стандартный ввод являются tty-устройством, интерпретатор переходит в интерактивный режим; в противном случае он выполняет файл как полную программу.</p>
+</section>
+<section id="file-input">
+<span id="id1"></span><h2><span class="section-number">9.2. </span>Файловый ввод<a class="headerlink" href="#file-input" title="Link to this heading">¶</a></h2>
+<p>Весь ввод, считываемый из неинтерактивных файлов, имеет одну и ту же форму:</p>
+<pre>
+<strong id="grammar-token-python-grammar-file_input">file_input</strong> ::=  (NEWLINE | <a class="reference internal" href="compound_stmts.html#grammar-token-python-grammar-statement"><code class="xref docutils literal notranslate"><span class="pre">statement</span></code></a>)*
+</pre>
+<p>Этот синтаксис используется в следующих ситуациях:</p>
+<ul class="simple">
+<li><p>при разборе полной программы Python (из файла или из строки);</p></li>
+<li><p>при разборе модуля;</p></li>
+<li><p>при разборе строки, переданной функции <a class="reference internal" href="../library/functions.html#exec" title="exec"><code class="xref py py-func docutils literal notranslate"><span class="pre">exec()</span></code></a>;</p></li>
+</ul>
+</section>
+<section id="interactive-input">
+<span id="interactive"></span><h2><span class="section-number">9.3. </span>Интерактивный ввод<a class="headerlink" href="#interactive-input" title="Link to this heading">¶</a></h2>
+<p>Ввод в интерактивном режиме разбирается с использованием следующей грамматики:</p>
+<pre>
+<strong id="grammar-token-python-grammar-interactive_input">interactive_input</strong> ::=  [<a class="reference internal" href="compound_stmts.html#grammar-token-python-grammar-stmt_list"><code class="xref docutils literal notranslate"><span class="pre">stmt_list</span></code></a>] NEWLINE | <a class="reference internal" href="compound_stmts.html#grammar-token-python-grammar-compound_stmt"><code class="xref docutils literal notranslate"><span class="pre">compound_stmt</span></code></a> NEWLINE
+</pre>
+<p>Обратите внимание, что в интерактивном режиме за составной инструкцией (верхнего уровня) должна следовать пустая строка. Это необходимо, чтобы помочь синтаксическому анализатору обнаружить конец ввода.</p>
+</section>
+<section id="expression-input">
+<span id="id2"></span><h2><span class="section-number">9.4. </span>Ввод выражения<a class="headerlink" href="#expression-input" title="Link to this heading">¶</a></h2>
+<p id="index-6"><span id="index-5"></span>Функция <a class="reference internal" href="../library/functions.html#eval" title="eval"><code class="xref py py-func docutils literal notranslate"><span class="pre">eval()</span></code></a> используется для ввода выражений. Она игнорирует ведущие пробельные символы. Строковый аргумент <a class="reference internal" href="../library/functions.html#eval" title="eval"><code class="xref py py-func docutils literal notranslate"><span class="pre">eval()</span></code></a> должен иметь следующую форму:</p>
+<pre>
+<strong id="grammar-token-python-grammar-eval_input">eval_input</strong> ::=  <a class="reference internal" href="expressions.html#grammar-token-python-grammar-expression_list"><code class="xref docutils literal notranslate"><span class="pre">expression_list</span></code></a> NEWLINE*
+</pre>
+</section>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="compound_stmts.html"><span>Предыдущий раздел</span><span class="section-number">8. </span>Составные инструкции</a>
+    <a class="next" href="grammar.html"><span>Следующий раздел</span><span class="section-number">10. </span>Полная спецификация грамматики</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

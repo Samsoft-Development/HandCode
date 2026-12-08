@@ -103,3 +103,5 @@ print(f"Цена: {price:.2f}")
 ```
 
 Это удобно для денег: `7.5` превращается в `7.50`, а `3.3333333333333335` — в `3.33`.
+
+**Справочник:** [f-строки](docs:tutorial/inputoutput.html#formatted-string-literals).

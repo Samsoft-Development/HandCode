@@ -14,6 +14,11 @@ val OpenSourceComponents = listOf(
     Component("HandCode", "GNU GPL 3.0", "gpl-3.0.txt"),
     Component("Курс «Python с нуля»", "CC BY-SA 4.0", "course-cc-by-sa-4.0.txt"),
     Component("Python 3.11", "PSF License", "python.txt"),
+    // Справочник: документация Python, её русский перевод и то, чем она собрана (tools/docs).
+    Component("Документация Python 3.11", "PSF License", "python.txt"),
+    Component("Русский перевод документации Python", "CC0 1.0", "cc0-1.0.txt"),
+    Component("Sphinx (оформление и поиск справочника)", "BSD 2-Clause", "sphinx-bsd.txt"),
+    Component("Snowball (поиск по-русски в справочнике)", "BSD 3-Clause", "snowball-bsd.txt"),
     Component("Chaquopy", "MIT", "chaquopy.txt"),
     Component("Montserrat", "SIL Open Font License 1.1", "montserrat-ofl.txt"),
     Component("JetBrains Mono", "SIL Open Font License 1.1", "jetbrains-mono-ofl.txt"),

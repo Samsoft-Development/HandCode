@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>16. Приложение &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="Установка и использование Python" href="../using/index.html" />
+    <link rel="prev" title="15. Floating Point Arithmetic: Issues and Limitations" href="floatingpoint.html" />
+    <link rel="canonical" href="https://docs.python.org/3/tutorial/appendix.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="appendix">
+<span id="tut-appendix"></span><h1><span class="section-number">16. </span>Приложение<a class="headerlink" href="#appendix" title="Link to this heading">¶</a></h1>
+<section id="interactive-mode">
+<span id="tut-interac"></span><h2><span class="section-number">16.1. </span>Интерактивный режим<a class="headerlink" href="#interactive-mode" title="Link to this heading">¶</a></h2>
+<section id="error-handling">
+<span id="tut-error"></span><h3><span class="section-number">16.1.1. </span>Обработка ошибок<a class="headerlink" href="#error-handling" title="Link to this heading">¶</a></h3>
+<p>Когда возникает ошибка, интерпретатор выводит сообщение об ошибке и трассировку стека. В интерактивном режиме он затем возвращается к основному приглашению. Если ввод осуществляется из файла, интерпретатор завершает работу с ненулевым кодом возврата после вывода трассировки стека. (Исключения, обрабатываемые блоком <a class="reference internal" href="../reference/compound_stmts.html#except"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">except</span></code></a> в инструкции <a class="reference internal" href="../reference/compound_stmts.html#try"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">try</span></code></a>, не являются ошибками в этом контексте.) Некоторые ошибки являются фатальными и приводят к завершению работы с ненулевым кодом возврата. Это относится к внутренним несоответствиям и некоторым случаям исчерпания памяти. Все сообщения об ошибках выводятся в стандартный поток ошибок, а нормальный вывод команд — в стандартный поток вывода.</p>
+<p>Ввод символа прерывания (обычно <kbd class="kbd compound docutils literal notranslate"><kbd class="kbd docutils literal notranslate">Control</kbd>-<kbd class="kbd docutils literal notranslate">C</kbd></kbd> или <kbd class="kbd docutils literal notranslate">Delete</kbd>) в основном или вторичном приглашении отменяет ввод и возвращает к основному приглашению. <a class="footnote-reference brackets" href="#id2" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> Ввод прерывания во время выполнения команды вызывает исключение <a class="reference internal" href="../library/exceptions.html#KeyboardInterrupt" title="KeyboardInterrupt"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyboardInterrupt</span></code></a>, которое может быть обработано инструкцией <a class="reference internal" href="../reference/compound_stmts.html#try"><code class="xref std std-keyword docutils literal notranslate"><span class="pre">try</span></code></a>.</p>
+</section>
+<section id="executable-python-scripts">
+<span id="tut-scripts"></span><h3><span class="section-number">16.1.2. </span>Исполняемые Python скрипты<a class="headerlink" href="#executable-python-scripts" title="Link to this heading">¶</a></h3>
+<p>В BSD-подобных Unix системах скрипты Python можно сделать исполняемыми, как скрипты командной оболочки, добавив строку</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python3.5</span>
+</pre></div>
+</div>
+<p>(предполагается, что интерпретатор находится в <span class="target" id="index-11"></span><code class="xref std std-envvar docutils literal notranslate"><span class="pre">PATH</span></code>) в начало скрипта и дав файлу права на выполнение. Символы <code class="docutils literal notranslate"><span class="pre">#!</span></code> должны быть первыми двумя в файле. На некоторых платформах первая строка должна заканчиваться символом новой строки в стиле Unix (<code class="docutils literal notranslate"><span class="pre">'\n'</span></code>), а не в стиле Windows (<code class="docutils literal notranslate"><span class="pre">'\r\n'</span></code>). Обратите внимание, что символ хэша или решетки, <code class="docutils literal notranslate"><span class="pre">'#'</span></code>, используется для начала комментария в Python.</p>
+<p>Скрипту можно назначить права на исполнение или режим исполнения с помощью команды <strong class="program">chmod</strong>.</p>
+<div class="highlight-shell-session notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>chmod<span class="w"> </span>+x<span class="w"> </span>myscript.py
+</pre></div>
+</div>
+<p>В системах Windows нет понятия «режима исполнения». Установщик Python автоматически ассоциирует файлы с расширением <code class="docutils literal notranslate"><span class="pre">.py</span></code> с <code class="docutils literal notranslate"><span class="pre">python.exe</span></code>, так что двойной щелчок по файлу Python запустит его как скрипт. Расширение также может быть <code class="docutils literal notranslate"><span class="pre">.pyw</span></code>, в этом случае окно консоли, которое обычно появляется, будет скрыто.</p>
+</section>
+<section id="the-interactive-startup-file">
+<span id="tut-startup"></span><h3><span class="section-number">16.1.3. </span>Файл интерактивного запуска<a class="headerlink" href="#the-interactive-startup-file" title="Link to this heading">¶</a></h3>
+<p>При работе с Python в интерактивном режиме часто бывает удобно, чтобы некоторые стандартные команды выполнялись при каждом запуске интерпретатора. Для этого можно задать переменную окружения <span class="target" id="index-12"></span><a class="reference internal" href="../using/cmdline.html#envvar-PYTHONSTARTUP"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">PYTHONSTARTUP</span></code></a>, указав в ней путь к файлу с вашими стартовыми командами. Это похоже на использование <code class="file docutils literal notranslate"><span class="pre">.profile</span></code> в оболочках Unix.</p>
+<p>Этот файл исполняется только в интерактивных сессиях, а не при исполнении других файлов или при использовании <code class="file docutils literal notranslate"><span class="pre">/dev/tty</span></code> в качестве источника команд (который в других случаях работает как интерактивная сессия). Файл исполняется в том же пространстве имён, что и интерактивные команды, таким образом любые объекты, определённые или импортированные в нём, доступны напрямую в интерактивной сессии. Вы также можете поменять вид основного <code class="docutils literal notranslate"><span class="pre">sys.ps1</span></code> и вторичного <code class="docutils literal notranslate"><span class="pre">sys.ps2</span></code> приглашений в этом файле.</p>
+<p>Если вы хотите прочитать дополнительный стартовый файл из текущей директории, это можно запрограммировать в глобальном стартовом файле с помощью кода <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">os.path.isfile('.pythonrc.py'):</span> <span class="pre">exec(open('.pythonrc.py').read())</span></code>. Если вы хотите использовать стартовый файл напрямую в вашей программе, то вы можете сделать это явно таким образом:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'PYTHONSTARTUP'</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">filename</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">as</span> <span class="n">fobj</span><span class="p">:</span>
+        <span class="n">startup_file</span> <span class="o">=</span> <span class="n">fobj</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="n">exec</span><span class="p">(</span><span class="n">startup_file</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="the-customization-modules">
+<span id="tut-customize"></span><h3><span class="section-number">16.1.4. </span>Модули настройки<a class="headerlink" href="#the-customization-modules" title="Link to this heading">¶</a></h3>
+<p>Python предоставляет два механизма, позволяющих настроить его: <span class="target" id="index-13"></span>sitecustomize`и :index:`usercustomize. Чтобы увидеть, как это работает, сначала нужно узнать расположение пользовательского каталога site-package. Запустите Python и выполните код:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">site</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span><span class="o">.</span><span class="n">getusersitepackages</span><span class="p">()</span>
+<span class="go">'/home/user/.local/lib/python3.5/site-packages'</span>
+</pre></div>
+</div>
+<p>Теперь вы можете создать в этом каталоге файл <code class="file docutils literal notranslate"><span class="pre">usercustomize.py</span></code> и добавить в него любой желаемый код. Он будет выполняться при каждом запуске Python, если только интерпретатор не запущен с опцией <a class="reference internal" href="../using/cmdline.html#cmdoption-s"><code class="xref std std-option docutils literal notranslate"><span class="pre">-s</span></code></a> для отключения автоматического импорта.</p>
+<p>Аналогично работает и <span class="target" id="index-14"></span>sitecustomize, хотя обычно создаётся администратором компьютера в глобальном каталоге site-packages и импортируется перед <span class="target" id="index-15"></span>usercustomize. Дополнительную информацию смотрите в документации модуля <a class="reference internal" href="../library/site.html#module-site" title="site: Module responsible for site-specific configuration."><code class="xref py py-mod docutils literal notranslate"><span class="pre">site</span></code></a>.</p>
+<p class="rubric">Примечания</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id2" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Проблема с пакетом GNU Readline может этому воспрепятствовать.</p>
+</aside>
+</aside>
+</section>
+</section>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="floatingpoint.html"><span>Предыдущий раздел</span><span class="section-number">15. </span>Floating Point Arithmetic:  Issues and Limitations</a>
+    <a class="next" href="../using/index.html"><span>Следующий раздел</span>Установка и использование Python</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

@@ -200,3 +200,5 @@ print(random.randint(1, 100), random.randint(1, 100))
 ```
 
 Для игр это не страшно. А вот для паролей такая предсказуемость опасна — об этом урок про модуль `secrets`.
+
+**Справочник:** [модуль random](docs:library/random.html#module-random).

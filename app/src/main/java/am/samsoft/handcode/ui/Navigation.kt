@@ -1,16 +1,20 @@
 package am.samsoft.handcode.ui
 
 import am.samsoft.handcode.course.Lesson
+import am.samsoft.handcode.docs.Docs
 import am.samsoft.handcode.ui.about.AboutScreen
 import am.samsoft.handcode.ui.about.LicenseScreen
 import am.samsoft.handcode.ui.about.OpenSourceComponents
 import am.samsoft.handcode.ui.course.LessonScreen
 import am.samsoft.handcode.ui.course.ModuleScreen
 import am.samsoft.handcode.ui.course.TaskScreen
+import am.samsoft.handcode.ui.docs.DocsScreen
+import am.samsoft.handcode.ui.docs.LocalOpenDocs
 import am.samsoft.handcode.ui.home.HomeScreen
 import am.samsoft.handcode.ui.sandbox.SandboxScreen
 import am.samsoft.handcode.ui.settings.SettingsScreen
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
@@ -31,6 +35,9 @@ sealed interface Route {
     data class Task(val key: String) : Route
     data object Settings : Route
     data object About : Route
+
+    /** Справочник на странице [page], например «library/functions.html#print». */
+    data class Docs(val page: String = am.samsoft.handcode.docs.Docs.INDEX) : Route
 
     /** Текст лицензии; [name] — название программы из списка OpenSourceComponents. */
     data class License(val name: String) : Route
@@ -72,6 +79,15 @@ fun HandCodeNavigation() {
     // Стек экранов переживает поворот телефона и закрытие приложения системой в фоне.
     val backStack = rememberSaveable(saver = BackStackSaver) { mutableStateListOf<Route>(Route.Home) }
     val navigator = remember(backStack) { Navigator(backStack) }
+    // Ссылки «docs:…» в уроках открывают справочник (см. MarkdownView).
+    val openDocs = remember(navigator) { { page: String -> navigator.open(Route.Docs(page)) } }
+    CompositionLocalProvider(LocalOpenDocs provides openDocs) {
+        AppScreens(backStack, navigator)
+    }
+}
+
+@Composable
+private fun AppScreens(backStack: SnapshotStateList<Route>, navigator: Navigator) {
     NavDisplay(
         backStack = backStack,
         onBack = navigator::back,
@@ -86,6 +102,7 @@ fun HandCodeNavigation() {
             entry<Route.Module> { ModuleScreen(it.id, navigator) }
             entry<Route.Lesson> { LessonScreen(it.key, navigator) }
             entry<Route.Task> { TaskScreen(it.key, navigator) }
+            entry<Route.Docs> { DocsScreen(it.page, onBack = navigator::back) }
             entry<Route.Settings> {
                 SettingsScreen(onBack = navigator::back, onAbout = { navigator.open(Route.About) })
             }
@@ -119,6 +136,7 @@ private fun routeToString(route: Route): String = when (route) {
     Route.Settings -> "settings"
     Route.About -> "about"
     is Route.License -> "license:${route.name}"
+    is Route.Docs -> "docs:${route.page}"
 }
 
 private fun routeFromString(text: String): Route? {
@@ -132,6 +150,7 @@ private fun routeFromString(text: String): Route? {
         "settings" -> Route.Settings
         "about" -> Route.About
         "license" -> Route.License(value)
+        "docs" -> Route.Docs(value.ifEmpty { Docs.INDEX })
         else -> null
     }
 }

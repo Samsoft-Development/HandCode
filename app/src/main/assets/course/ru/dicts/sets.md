@@ -125,3 +125,5 @@ print(sorted(anya - borya))
 - `&` — общее: кто дружит и с Аней, и с Борей;
 - `|` — всё вместе: все их друзья без повторов;
 - `-` — разность: друзья Ани, которых нет у Бори.
+
+**Справочник:** [множества](docs:tutorial/datastructures.html#sets) и [методы множеств](docs:library/stdtypes.html#types-set).

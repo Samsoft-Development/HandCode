@@ -47,6 +47,15 @@
     <string name="home_course">Курс</string>
     <string name="home_sandbox">Песочница</string>
     <string name="home_sandbox_text">Свои программы: пишите и запускайте что угодно</string>
+    <string name="home_docs">Справочник</string>
+    <string name="home_docs_text">Официальная документация Python — без интернета</string>
+
+    <!-- Справочник: официальная документация Python -->
+    <string name="docs_title">Справочник</string>
+    <string name="docs_contents">Оглавление</string>
+    <string name="docs_search">Поиск</string>
+    <string name="action_open_docs">Открыть справочник</string>
+
     <string name="course_loading">Загружаю курс…</string>
     <string name="course_failed">Не удалось загрузить курс: %1$s</string>
     <string name="course_missing">Этого урока больше нет в курсе. Вернитесь назад и выберите урок из списка.</string>

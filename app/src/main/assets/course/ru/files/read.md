@@ -172,3 +172,5 @@ except FileNotFoundError:
     record = 0
 print("Рекорд:", record)
 ```
+
+**Справочник:** [методы файлов](docs:tutorial/inputoutput.html#methods-of-file-objects).

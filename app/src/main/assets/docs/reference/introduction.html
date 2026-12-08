@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1. Введение &#8212; Документация Python 3.11.17</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e72c8e07" />
+    <link rel="stylesheet" type="text/css" href="../_static/handcode.css?v=1822f6b4" />
+    <script src="../_static/documentation_options.js?v=eb0be668"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=29b1f277"></script>
+    <link rel="author" title="Об этих документах" href="../about.html" />
+    <link rel="index" title="Алфавитный указатель" href="../genindex.html" />
+    <link rel="search" title="Поиск" href="../search.html" />
+    <link rel="copyright" title="Авторские права" href="../copyright.html" />
+    <link rel="next" title="2. Лексический анализ" href="lexical_analysis.html" />
+    <link rel="prev" title="Справочник по языку Python" href="index.html" />
+    <link rel="canonical" href="https://docs.python.org/3/reference/introduction.html" />
+    
+      
+    
+
+    
+    <style>
+      @media only screen {
+        table.full-width-table {
+            width: 100%;
+        }
+      }
+    </style>
+ 
+
+  </head><body>
+
+  <div class="document">
+    <div class="body" role="main">
+      
+  <section id="introduction">
+<span id="id1"></span><h1><span class="section-number">1. </span>Введение<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h1>
+<p>Это справочное руководство описывает язык программирования Python. Оно не предназначено для использования в качестве учебного пособия.</p>
+<p>Хотя я стараюсь быть максимально точным, я решил использовать описание на естественном языке, а не формальные спецификации, для всего, кроме синтаксиса и лексического анализа. Это должно сделать документ более понятным для среднего читателя, но оставит пространство для неоднозначностей. Следовательно, если бы вы прибыли с Марса и попытались заново реализовать Python, опираясь только на этот документ, вам пришлось бы многое угадывать, и в итоге вы, вероятно, реализовали бы совсем другой язык. С другой стороны, если вы используете Python и задаётесь вопросом, каковы точные правила в какой-то конкретной области языка, вы определённо сможете найти их здесь. Если же вы хотели бы увидеть более формальное определение языка, возможно, вы могли бы пожертвовать своим временем — или изобрести машину для клонирования :-).</p>
+<p>Опасно добавлять слишком много деталей реализации в справочник по языку — реализация может измениться, и другие реализации того же языка могут работать иначе. С другой стороны, CPython является одной реализацией Python, находящейся в широком использовании (хотя альтернативные реализации продолжают получать поддержку), и её конкретные особенности иногда заслуживают упоминания, особенно там, где реализация накладывает дополнительные ограничения. Поэтому по всему тексту вы найдёте короткие «примечания по реализации».</p>
+<p>Каждая реализация Python поставляется с рядом встроенных и стандартных модулей. Они документированы в <a class="reference internal" href="../library/index.html#library-index"><span class="std std-ref">The Python Standard Library</span></a>. Некоторые встроенные модули упоминаются тогда, когда они существенно взаимодействуют с определением языка.</p>
+<section id="alternate-implementations">
+<span id="implementations"></span><h2><span class="section-number">1.1. </span>Альтернативные реализации<a class="headerlink" href="#alternate-implementations" title="Link to this heading">¶</a></h2>
+<p>Хотя существует одна реализация Python, которая безусловно наиболее популярна, существуют и альтернативные реализации, представляющие особый интерес для разных аудиторий.</p>
+<p>Известные реализации включают:</p>
+<dl class="simple">
+<dt>CPython</dt><dd><p>Это оригинальная и самая поддеживаемая реализация Python, написанная на C. Новые возможности языка обычно появляются здесь в первую очередь.</p>
+</dd>
+<dt>Jython</dt><dd><p>Python, реализованный на Java. Эта реализация может использоваться в качестве скриптового языка для приложений Java или для создания приложений с использованием библиотек классов Java. Она также часто используется для создания тестов для библиотек Java. Более подробная информация доступна на <a class="reference external" href="https://www.jython.org/">сайте Jython</a>.</p>
+</dd>
+<dt>Python для .NET</dt><dd><p>Эта реализация фактически использует CPython, но является управляемым приложением .NET и делает доступными библиотеки .NET. Она была создана Брайаном Ллойдом. Для дополнительной информации см. <a class="reference external" href="https://pythonnet.github.io/">главную страницу Python для .NET</a>.</p>
+</dd>
+<dt>IronPython</dt><dd><p>Альтернативная реализация Python для .NET. В отличие от Python.NET, это полноценная реализация Python, которая генерирует IL и компилирует код Python непосредственно в сборки .NET. Она была создана Джимом Хьюгинином, первоначальным создателем Jython. Дополнительную информацию можно найти на <a class="reference external" href="https://ironpython.net/">сайте IronPython</a>.</p>
+</dd>
+<dt>PyPy</dt><dd><p>An implementation of Python written completely in Python. It supports several
+advanced features not found in other implementations like stackless support
+and a Just in Time compiler. One of the goals of the project is to encourage
+experimentation with the language itself by making it easier to modify the
+interpreter (since it is written in Python).  Additional information is
+available on <a class="reference external" href="https://www.pypy.org/">the PyPy project’s home page</a>.</p>
+</dd>
+</dl>
+<p>Каждая из этих реализаций в той или иной степени отличается от языка, описанного в этом справочном руководстве, или вводит специфическую информацию, выходящую за рамки стандартной документации Python. Пожалуйста, обращайтесь к документации конкретной реализации, чтобы узнать, что ещё необходимо учитывать при работе с выбранной реализацией.</p>
+</section>
+<section id="notation">
+<span id="id2"></span><h2><span class="section-number">1.2. </span>Нотация<a class="headerlink" href="#notation" title="Link to this heading">¶</a></h2>
+<p id="index-0">The descriptions of lexical analysis and syntax use a modified
+<a class="reference external" href="https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form">Backus–Naur form (BNF)</a> grammar
+notation.  This uses the following style of definition:</p>
+<pre>
+<strong id="grammar-token-notation-name">name     </strong> ::=  <a class="reference internal" href="#grammar-token-notation-lc_letter"><code class="xref docutils literal notranslate"><span class="pre">lc_letter</span></code></a> (<a class="reference internal" href="#grammar-token-notation-lc_letter"><code class="xref docutils literal notranslate"><span class="pre">lc_letter</span></code></a> | &quot;_&quot;)*
+<strong id="grammar-token-notation-lc_letter">lc_letter</strong> ::=  &quot;a&quot;...&quot;z&quot;
+</pre>
+<p>The first line says that a <code class="docutils literal notranslate"><span class="pre">name</span></code> is an <code class="docutils literal notranslate"><span class="pre">lc_letter</span></code> followed by a sequence
+of zero or more <code class="docutils literal notranslate"><span class="pre">lc_letter</span></code>s and underscores.  An <code class="docutils literal notranslate"><span class="pre">lc_letter</span></code> in turn is
+any of the single characters <code class="docutils literal notranslate"><span class="pre">'a'</span></code> through <code class="docutils literal notranslate"><span class="pre">'z'</span></code>.  (This rule is actually
+adhered to for the names defined in lexical and grammar rules in this document.)</p>
+<p>Each rule begins with a name (which is the name defined by the rule) and
+<code class="docutils literal notranslate"><span class="pre">::=</span></code>.  A vertical bar (<code class="docutils literal notranslate"><span class="pre">|</span></code>) is used to separate alternatives; it is the
+least binding operator in this notation.  A star (<code class="docutils literal notranslate"><span class="pre">*</span></code>) means zero or more
+repetitions of the preceding item; likewise, a plus (<code class="docutils literal notranslate"><span class="pre">+</span></code>) means one or more
+repetitions, and a phrase enclosed in square brackets (<code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">]</span></code>) means zero or
+one occurrences (in other words, the enclosed phrase is optional).  The <code class="docutils literal notranslate"><span class="pre">*</span></code>
+and <code class="docutils literal notranslate"><span class="pre">+</span></code> operators bind as tightly as possible; parentheses are used for
+grouping.  Literal strings are enclosed in quotes.  White space is only
+meaningful to separate tokens. Rules are normally contained on a single line;
+rules with many alternatives may be formatted alternatively with each line after
+the first beginning with a vertical bar.</p>
+<p id="index-1">In lexical definitions (as the example above), two more conventions are used:
+Two literal characters separated by three dots mean a choice of any single
+character in the given (inclusive) range of ASCII characters.  A phrase between
+angular brackets (<code class="docutils literal notranslate"><span class="pre">&lt;...&gt;</span></code>) gives an informal description of the symbol
+defined; e.g., this could be used to describe the notion of „control character“
+if needed.</p>
+<p>Even though the notation used is almost the same, there is a big difference
+between the meaning of lexical and syntactic definitions: a lexical definition
+operates on the individual characters of the input source, while a syntax
+definition operates on the stream of tokens generated by the lexical analysis.
+All uses of BNF in the next chapter («Lexical Analysis») are lexical
+definitions; uses in subsequent chapters are syntactic definitions.</p>
+</section>
+</section>
+
+
+    </div>
+  </div>
+  <nav class="pager">
+    <a class="prev" href="index.html"><span>Предыдущий раздел</span>Справочник по языку Python</a>
+    <a class="next" href="lexical_analysis.html"><span>Следующий раздел</span><span class="section-number">2. </span>Лексический анализ</a>
+  </nav>
+  <footer class="footer">
+    <p>&copy; 2001-2026, Python Software Foundation. Документация Python распространяется по <a href="../license.html">лицензии PSF</a>.</p>
+    <p>Русский перевод — официальный проект переводов документации Python (CC0). Справочник собран SamSoft для HandCode: изменено оформление, а перевод взят из версии для Python 3.15 там, где английский текст совпадает с версией 3.11.</p>
+  </footer>
+  </body>
+</html>

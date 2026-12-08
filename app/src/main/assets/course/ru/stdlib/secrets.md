@@ -214,3 +214,5 @@ print(code)
 ```
 
 Каждый запуск — новый код, и угадать его нельзя.
+
+**Справочник:** [модуль secrets](docs:library/secrets.html#module-secrets).

@@ -5,8 +5,10 @@ import am.samsoft.handcode.course.InlineStyle
 import am.samsoft.handcode.course.MarkdownBlock
 import am.samsoft.handcode.course.StyledText
 import am.samsoft.handcode.course.isWebLink
+import am.samsoft.handcode.docs.Docs
 import am.samsoft.handcode.editor.CodeColors
 import am.samsoft.handcode.editor.highlightPython
+import am.samsoft.handcode.ui.docs.LocalOpenDocs
 import am.samsoft.handcode.ui.theme.JetBrainsMono
 import am.samsoft.handcode.ui.theme.codeTextStyle
 import androidx.compose.foundation.background
@@ -142,22 +144,31 @@ fun CodeBlock(block: MarkdownBlock.Code, onRunCode: ((String) -> Unit)?, modifie
 /**
  * Текст с выделениями из Markdown → текст Compose. Ссылка на сайт нажимается:
  * Compose передаёт адрес браузеру телефона (как на экране «О приложении»).
+ * Ссылка «docs:…» открывает справочник на нужной странице.
  */
 @Composable
 fun styled(text: StyledText): AnnotatedString {
     // Фон кода — полупрозрачный цвет текста: заметен и на белом, и на чёрном, и на сером фоне подсказки.
     val codeBackground = LocalContentColor.current.copy(alpha = 0.1f)
     val linkColor = MaterialTheme.colorScheme.primary
-    return remember(text, codeBackground, linkColor) {
+    val openDocs = LocalOpenDocs.current
+    return remember(text, codeBackground, linkColor, openDocs) {
         buildAnnotatedString {
             append(text.text)
             for (range in text.styles) {
                 val style = spanStyle(range.style, codeBackground, linkColor)
                 val url = range.url
-                if (range.style == InlineStyle.Link && url != null && isWebLink(url)) {
-                    addLink(LinkAnnotation.Url(url.trim(), TextLinkStyles(style = style)), range.start, range.end)
-                } else {
-                    addStyle(style, range.start, range.end)
+                val docsPage = url?.let(Docs::linkPage)
+                when {
+                    range.style != InlineStyle.Link || url == null -> addStyle(style, range.start, range.end)
+                    isWebLink(url) ->
+                        addLink(LinkAnnotation.Url(url.trim(), TextLinkStyles(style = style)), range.start, range.end)
+                    docsPage != null -> addLink(
+                        LinkAnnotation.Clickable(url, TextLinkStyles(style = style)) { openDocs(docsPage) },
+                        range.start,
+                        range.end,
+                    )
+                    else -> addStyle(style, range.start, range.end)
                 }
             }
         }
