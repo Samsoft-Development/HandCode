@@ -41,3 +41,20 @@ modules:
       - break
       - sum
       - guess
+  - id: lists
+    title: Списки и строки
+    lessons:
+      - lists
+      - loop
+      - slices
+      - methods
+      - tools
+      - shopping
+  - id: functions
+    title: Функции
+    lessons:
+      - def
+      - params
+      - return
+      - scope
+      - toolkit
